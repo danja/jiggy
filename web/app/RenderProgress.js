@@ -1,5 +1,5 @@
 // web/app/RenderProgress.js
-import { BIT_DEPTHS, FILE_TYPES, MOST_TAIL_SECONDS, SAMPLE_RATES } from '../../src/engine/ExportFormat.js'
+import { BITRATES, BIT_DEPTHS, FILE_TYPES, LOSSY, MOST_TAIL_SECONDS, SAMPLE_RATES, rateOf } from '../../src/engine/ExportFormat.js'
 
 /**
  * A preview of the samples rendered so far, with a text equivalent for progress.
@@ -135,8 +135,9 @@ export function formatFields (document, format, { withLevel = true, legend: word
     for (const [key, x] of Object.entries({ min, max, step, value })) input.setAttribute(key, x)
     return row(words, input)
   }
-  const type = choice('fileType', 'Type', FILE_TYPES.map(t => [t, { wav: 'WAV', flac: 'FLAC, the same sound in a smaller file', aiff: 'AIFF, for programs that want one' }[t]]), format.fileType)
+  const type = choice('fileType', 'Type', FILE_TYPES.map(t => [t, { wav: 'WAV', flac: 'FLAC, the same sound in a smaller file', aiff: 'AIFF, for programs that want one', mp3: 'MP3, small and plays anywhere', ogg: 'Ogg Vorbis, small, and better than an MP3 of its size' }[t]]), format.fileType)
   const bits = choice('bitDepth', 'Bit depth', BIT_DEPTHS.map(n => [String(n), n === 32 ? '32 bit float' : `${n} bit`]), String(format.bitDepth))
+  const bitrate = choice('bitrate', 'Bitrate', BITRATES.map(n => [String(n), `${n} kbit/s`]), String(format.bitrate))
   const box = document.createElement('input')
   Object.assign(box, { type: 'checkbox', name: 'dither', checked: format.dither })
   const dither = row('Dither, for a cleaner fade to silence', box)
@@ -154,12 +155,24 @@ export function formatFields (document, format, { withLevel = true, legend: word
   const [most, float] = ['24', '32'].map(n => [...bits.control.options].find(o => o.value === n))
   // An empty field is no number, where Number('') is 0, which may be allowed.
   const typed = ({ control }) => control.value.trim() === '' ? NaN : Number(control.value)
+  const asProject = rate.control.options[0]
+  const tooFast = [...rate.control.options].filter(o => Number(o.value) > 48000)
   const update = () => {
+    const fileType = type.control.value
+    const lossy = LOSSY.includes(fileType)
     // Only a WAV has float, so the most the others hold stands in for it, where the person can see it.
-    float.hidden = float.disabled = type.control.value !== 'wav'
+    float.hidden = float.disabled = !lossy && fileType !== 'wav'
     if (float.disabled && bits.control.value === '32') most.selected = true
     show(level, withLevel)
-    show(dither, bits.control.value === '16')
+    show(bits, !lossy)
+    show(bitrate, lossy)
+    show(dither, !lossy && bits.control.value === '16')
+    // An MP3 goes no higher, so a rate that does is taken back to the project's, or to the highest where that does too.
+    const mp3 = fileType === 'mp3'
+    for (const option of tooFast) option.hidden = option.disabled = mp3
+    if (mp3 && Number(rate.control.value) > 48000) asProject.selected = true
+    const written = rateOf({ fileType, sampleRate: null }, format.projectRate)
+    asProject.textContent = written === format.projectRate ? `${kilohertz(written)}, as the project` : `${kilohertz(written)}, the most an MP3 has`
     show(target, level.control.value === 'loudness')
     show(ceiling, level.control.value !== 'none')
     show(tail, whole)
@@ -175,7 +188,7 @@ export function formatFields (document, format, { withLevel = true, legend: word
       const normalize = level.control.value
       const bitDepth = Number(bits.control.value)
       return {
-        fileType: type.control.value, bitDepth, dither: bitDepth === 16 && box.checked, sampleRate: rate.control.value === '' ? null : Number(rate.control.value),
+        fileType: type.control.value, bitDepth, dither: bitDepth === 16 && box.checked, bitrate: Number(bitrate.control.value), sampleRate: rate.control.value === '' ? null : Number(rate.control.value),
         channels: Number(channels.control.value),
         ...(withLevel ? { normalize } : {}),
         ...(normalize === 'loudness' ? { targetLufs: typed(target) } : {}),

@@ -11,6 +11,7 @@ import { createPalette } from '../../src/ui/Palette.js'
 import { menuAround } from '../../src/ui/ContextMenu.js'
 import { STEP_LABELS, drawnAt } from '../../src/ui/Show.js'
 import { MAX_RESULTS } from '../../src/catalogue/limits.js'
+import { withConsent } from './Consent.js'
 
 /** The shortcut of a button, by its id or its icon. tests/web/Palette.test.js presses each and checks that it is that button's. */
 export const CONTROL_KEYS = Object.freeze({
@@ -211,7 +212,8 @@ export function createPaletteOpener (ctx, { actions }) {
     detail: 'kept chain, new track',
     about: plugins.join(', '),
     async run () {
-      const result = await ctx.chains.use(await ctx.runtime.ensureRunning(), name)
+      const d = await ctx.runtime.ensureRunning()
+      const result = await withConsent(document, d, () => ctx.chains.use(d, name))
       if (!result.ok) throw new Error(`${name} was not added: ${result.message}`)
       ctx.selection.set('track', [result.trackId])
       log(`added ${name}`, 'ok')

@@ -13353,6 +13353,8 @@ var vocabulary = Object.freeze({
     loopEnd: `${JIG}loopEnd`,
     loopEnabled: `${JIG}loopEnabled`,
     alignTracks: `${JIG}alignTracks`,
+    keyRoot: `${JIG}keyRoot`,
+    keyScale: `${JIG}keyScale`,
     launchQuantise: `${JIG}launchQuantise`,
     Master: `${JIG}Master`,
     master: `${JIG}master`,
@@ -13399,6 +13401,7 @@ var vocabulary = Object.freeze({
     exportFileType: `${JIG}exportFileType`,
     exportBitDepth: `${JIG}exportBitDepth`,
     exportDither: `${JIG}exportDither`,
+    exportBitrate: `${JIG}exportBitrate`,
     exportSampleRate: `${JIG}exportSampleRate`,
     exportChannels: `${JIG}exportChannels`,
     exportLevel: `${JIG}exportLevel`,
@@ -21860,7 +21863,9 @@ var HOST_CONFIG_KEYS = Object.freeze({
   // forgotten, so a piece left over from last week is not offered as if it were what was just open.
   handoffMinutes: "a whole number of minutes, at least 1",
   // How often the studio page keeps a recovery copy of the open session, when it has changed (src/host/Recovery.js).
-  recoverySeconds: "a whole number of seconds, at least 1"
+  recoverySeconds: "a whole number of seconds, at least 1",
+  // How long after the last change the simple page keeps the open song (web/app/Songs.js).
+  songSaveMs: "a whole number of milliseconds, at least 1"
 });
 var BOOLEAN_KEYS = /* @__PURE__ */ new Set(["alignTracks"]);
 function readHostConfig(json) {

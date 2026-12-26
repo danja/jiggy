@@ -17,6 +17,7 @@
     --line:#2a2f38; --accent:#2c78c2; --ok:#7ddc8e; --err:#ff8a8a; --err-ink:#ff8a8a;
     --controls:#222c3a; --controls-line:#34445a;
     --play:#1b7f35; --play-hover:#166a2c; --rec:#b3261e; --rec-hover:#951d17;
+    --part-drums:#a84a08; --part-bass:#6d3fc4; --part-chords:#0f766e; --part-tune:#b8327a;
     --link:#8fc0ff; --focus:#7fb3ff; --control:#242a33; --control-hover:#2d343f; --track-bg:#232a33; --notice-info:#1d2a3d; --field:#0e1013;
   }
   html[data-theme="light"] {
@@ -25,6 +26,7 @@
     --line:#c9d0da; --accent:#2b6cb0; --ok:#1a7f37; --err:#b42318; --err-ink:#b42318;
     --link:#1d4ed8; --focus:#1d4ed8; --control:#dde3ea; --control-hover:#cfd7e1; --track-bg:#d5dbe3; --notice-info:#e1edfb; --field:#ffffff;
     --controls:#dbe6f4; --controls-line:#a9bdd6;
+    --part-drums:#a84a08; --part-bass:#6d3fc4; --part-chords:#0f766e; --part-tune:#b8327a;
   }
   * { box-sizing:border-box; }
   body { margin:0; font:18px/1.5 system-ui,sans-serif; background:var(--bg); color:var(--fg); }
@@ -59,6 +61,20 @@
   /* The tunes: big buttons in a grid. */
   .tunes { list-style:none; margin:0; padding:0; display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(13rem, 1fr)); }
   .tune { width:100%; min-height:48px; font-size:19px; text-align:left; }
+  .songs { list-style:none; margin:0; padding:0; display:grid; gap:12px; }
+  .songs li { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; padding:8px 12px; background:var(--panel); border:2px solid var(--line); border-radius:12px; }
+  .song-open, .song-name { flex:1 1 12rem; min-width:0; overflow-wrap:anywhere; font-size:19px; text-align:left; }
+  .song-open[aria-current="true"] { border-color:var(--accent); text-decoration:underline; }
+  #new-song { width:100%; min-height:64px; font-size:24px; font-weight:700; background:var(--accent); border-color:var(--accent); color:#fff; }
+  #starts { margin-top:28px; }
+  #songs summary, #starts summary, #grown-ups summary { min-height:44px; padding-top:10px; cursor:pointer; }
+  #grown-ups { margin-top:32px; padding-top:12px; border-top:2px solid var(--line); }
+  #home-back { margin:0 0 12px; }
+  #songs details { margin-top:12px; }
+  #song-open { margin-top:12px; }
+  .song-title { display:flex; flex-wrap:wrap; align-items:center; gap:4px 12px; margin:0 0 12px; }
+  .song-title input { flex:1 1 12rem; min-width:0; min-height:44px; padding:0 12px; font:inherit; color:var(--fg); background:var(--field); border:2px solid var(--line); border-radius:12px; }
+  button:disabled { opacity:.5; cursor:default; }
   /* Playing: one big button. */
   .player { display:flex; flex-direction:column; gap:12px; padding:16px; background:var(--panel);
     border:2px solid var(--line); border-radius:16px; }
@@ -78,6 +94,14 @@
   #voice[aria-pressed="true"] { background:var(--rec-hover); border-color:var(--rec-hover); }
   .speed { display:flex; align-items:center; gap:12px; flex:1 1 16rem; }
   .speed input { flex:1; min-height:44px; }
+  .key { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+  .key select { min-width:5rem; padding:0 12px; }
+  .key [role="group"] { display:flex; gap:8px; }
+  .player .key button { flex:none; min-width:4.5rem; min-height:44px; padding:0 14px; font-size:18px; }
+  #rack-sounds { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+  #rack-sounds[hidden] { display:none; }
+  #rack-controls summary { min-height:44px; padding:10px 0; cursor:pointer; }
+  #rack-sounds button { flex:1 1 40%; min-height:56px; padding:0 8px; }
   .level { display:inline-flex; align-items:center; gap:8px; }
   .level .clip { align-self:center; height:44px; min-height:44px; min-width:44px; }
   .meter { display:flex; gap:4px; align-items:flex-end; height:36px; }
@@ -90,13 +114,51 @@
   .card.off { opacity:.7; }
   .card-head { display:flex; align-items:center; gap:12px; }
   .card-head h3 { margin:0; flex:1; font-size:22px; }
+  .part { flex:none; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:12px; background:var(--part); color:#fff; }
+  [hidden] { display:none !important; }
+  .part svg { width:28px; height:28px; }
+  [data-part="drums"] { --part:var(--part-drums); }
+  [data-part="bass"] { --part:var(--part-bass); }
+  [data-part="chords"] { --part:var(--part-chords); }
+  [data-part="tune"] { --part:var(--part-tune); }
+  [data-part="voice"] { --part:var(--rec); }
   .switch { min-width:6rem; font-weight:600; }
-  .card-open { width:100%; min-height:48px; margin-top:6px; color:var(--link); }
+  .card-open, .card-beat { width:100%; min-height:48px; margin-top:6px; color:var(--link); }
   /* The rack for one track replaces the instruments while it is open. */
   #rack[hidden] { display:none; }
   #rack-back { min-height:48px; margin:8px 0 0; }
   #rack-title { margin-top:16px; }
   #rack-title:focus { outline:none; }
+  /* The beat fills the page: the parts of the page that are not for writing it are put away while it is open. */
+  :is([data-screen="beat"], [data-screen="rack"]) :is(#home-back, .song-title, .player-status, #voice, .actions, #grown-ups) { display:none; }
+  :is([data-screen="beat"], [data-screen="rack"]) .player { padding:0; border:0; background:none; }
+  :is([data-screen="beat"], [data-screen="rack"]) .player-controls { flex-wrap:nowrap; gap:6px; padding:8px; }
+  :is([data-screen="beat"], [data-screen="rack"]) .player button { flex:1 1 0; min-width:0; padding:0 2px; font-size:18px; }
+  body:has(:is([data-screen="beat"], [data-screen="rack"])) header { display:none; }
+  :is([data-screen="beat"], [data-screen="rack"]) #status { margin:0 0 6px; }
+  .blocks ol { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; }
+  .blocks li button { min-width:56px; min-height:56px; padding:0 12px; font-size:22px; font-weight:700; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+  .blocks li button.now { box-shadow:0 0 0 4px var(--focus); }
+  .block-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .block-actions button { flex:1 1 40%; min-height:56px; padding:0 8px; }
+  #parts-mount { display:flex; flex-wrap:wrap; gap:12px; }
+  #parts-mount button { flex:1 1 9rem; min-height:60px; display:flex; align-items:center; justify-content:center; gap:10px; padding:0 8px; }
+  .beat { max-width:34rem; }
+  #beat-surprise { width:100%; min-height:56px; margin-top:12px; }
+  .beat[hidden] { display:none; }
+  .beat-head { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px 0 8px; }
+  .beat-head h2 { flex:1; margin:0; }
+  .beat-head h2:focus { outline:none; }
+  .beat-bars { display:flex; gap:8px; margin:0 0 8px; }
+  .beat-bars button { flex:1; min-width:0; padding:0 4px; }
+  .steps { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:4px; }
+  .steps th { font-size:14px; font-weight:600; overflow:hidden; }
+  .steps .step-name { width:1.4rem; font-size:16px; }
+  .steps td { padding:0; }
+  .steps button { display:block; width:100%; height:44px; min-height:44px; padding:0; border-radius:8px; font-size:20px; line-height:1; }
+  .steps tr.on-beat button { border-color:var(--dim); }
+  .steps tr.now th { background:var(--accent); color:#fff; border-radius:6px; }
+  .steps tr.now button { box-shadow:0 0 0 2px var(--focus); }
   .loud { display:flex; align-items:center; gap:12px; margin:8px 0; flex-wrap:wrap; }
   .loud input { flex:1 1 10rem; min-height:44px; }
   .value { font-variant-numeric:tabular-nums; color:var(--dim); font-size:15px; }
@@ -109,7 +171,7 @@
   #status.error { color:var(--err); }
   @media (max-width:520px) {
     body { font-size:18px; }
-    .player button { flex:1 1 40%; }
+    .player button { flex:1 1 40%; min-width:0; padding:0 8px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition-duration:.01ms !important; } }
 </style>
@@ -117,12 +179,11 @@
 <body>
 <header>
   <h1>Jiggy</h1>
-  <a id="studio-link" href="./?studio">Full studio</a>
   <button id="install" type="button" hidden>Install app</button>
   <span id="net-state" class="note" role="status"></span>
 </header>
 
-<main>
+<main id="main">
   <p id="update-notice" class="note" role="status" hidden></p>
   <div id="carry" role="status" hidden>
     <span id="carry-text"></span>
@@ -131,14 +192,30 @@
   </div>
   <p id="status" role="status"></p>
 
-  <section aria-labelledby="pick">
-    <h2 id="pick">Pick a tune</h2>
-    <div id="tunes-mount"></div>
-    <p class="note">Choosing one starts a new piece. Then press Play.</p>
+  <div id="home">
+  <button id="new-song" type="button">New song</button>
+
+  <section id="songs" aria-labelledby="my-songs" hidden>
+    <h2 id="my-songs">My songs</h2>
+    <div id="songs-mount"></div>
+    <p id="songs-note" class="note" hidden>This browser may clear them if it runs out of room. Send the ones you want to be sure of.</p>
   </section>
 
+  <section id="starts" aria-label="Other ways to start">
+    <details>
+      <summary>Start from a tune</summary>
+      <p class="note">Choosing one starts a new song. Your last one is kept. Then press Play.</p>
+      <div id="tunes-mount"></div>
+    </details>
+    <button id="song-open" type="button">Open a song file</button>
+    <input type="file" id="song-file" class="visually-hidden" tabindex="-1" aria-label="Song file to open">
+  </section>
+  </div>
+
   <section id="now" aria-labelledby="playing" hidden>
-    <h2 id="playing">Now playing</h2>
+    <button id="home-back" type="button">All songs</button>
+    <h2 id="playing" class="visually-hidden">Now playing</h2>
+    <label class="song-title">Name of the song <input id="song-name" type="text" maxlength="60" autocomplete="off"></label>
     <div class="player">
       <div class="player-status">
         <div class="speed">
@@ -146,41 +223,64 @@
           <input type="range" id="tempo" min="50" max="200" step="1" value="120">
           <span id="tempo-value" class="value"></span>
         </div>
+        <div class="key" id="key" hidden>
+          <label for="key-root">Key</label>
+          <select id="key-root"></select>
+          <span role="group" aria-label="How it feels">
+            <button id="key-major" type="button" aria-pressed="false">Happy</button>
+            <button id="key-minor" type="button" aria-pressed="false">Sad</button>
+          </span>
+        </div>
         <span class="level"><span class="meter" id="meter" role="img" aria-label="How loud it is"></span> <button type="button" id="clip" class="clip" hidden aria-label="The output clipped. Press to clear" title="The output clipped. Press to clear">Clip</button></span>
         <span id="position" class="visually-hidden"></span>
       </div>
       <div class="player-controls">
         <button id="play" type="button" aria-pressed="false">Play</button>
         <button id="stop" type="button">Stop</button>
+        <button id="undo" type="button" disabled>Undo</button>
+        <button id="redo" type="button" disabled>Redo</button>
         <button id="voice" type="button" aria-pressed="false" hidden>Record my voice</button>
       </div>
     </div>
 
-    <div id="tabs-mount"></div>
-    <div class="tabpanel" id="music-panel">
     <div id="instruments">
+      <div id="blocks" hidden>
+        <h2>The song</h2>
+        <p class="note">It plays these in order. Blocks with the same letter are the same: change one and you change them all.</p>
+        <div id="blocks-mount"></div>
+      </div>
       <h2>The instruments</h2>
       <p class="note">Turn one off to hear the rest. Press "Change the sound" on one to play with it while the music goes.</p>
       <div id="cards-mount"></div>
+      <div id="parts" hidden>
+        <h2>Add a part</h2>
+        <div id="parts-mount"></div>
+      </div>
     </div>
     <div id="rack-mount"></div>
-    </div>
+    <div id="beat-mount"></div>
 
-    <div class="tabpanel" id="script-panel" hidden>
+    <div class="actions">
+      <button id="send" type="button">Send my song</button>
+      <button id="export" type="button" aria-haspopup="dialog">Make a sound file</button>
+      <button id="visuals-open" type="button" aria-expanded="false" title="Pictures that move with the music">Visuals</button>
+    </div>
+  </section>
+
+  <details id="grown-ups">
+    <summary>For grown-ups</summary>
+    <p class="note">Everything made here opens in the full studio, and comes back.</p>
+    <div class="actions">
+      <a id="studio-link" href="./?studio">Open the full studio</a>
+      <a href="https://strandz.it/jig-spec/">Jig specification</a>
+      <a href="https://strandz.it/jig-essentials/">Jig Essentials</a>
+    </div>
+    <div id="script-panel" hidden>
       <h2>Script</h2>
       <p class="note">Write a few lines to change the sound while the music plays. The new script takes over at the next bar line.</p>
       <div id="script-mount" class="script"></div>
     </div>
-
-    <div class="actions">
-      <button id="save" type="button">Save my piece</button>
-      <button id="export" type="button" aria-haspopup="dialog">Make a sound file</button>
-      <button id="visuals-open" type="button" aria-expanded="false" title="Pictures that move with the music">Visuals</button>
-      <a href="./?studio">Open the full studio</a>
-      <a href="https://strandz.it/jig-spec/">Jig specification</a>
-      <a href="https://strandz.it/jig-essentials/">Jig Essentials</a>
-    </div>
-  </section>
+  </details>
 </main>
 
 <script type="module" src="simple.bundle.js"></script>

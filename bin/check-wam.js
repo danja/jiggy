@@ -10,6 +10,7 @@
 //   4. the notes one plays reach a plugin of ours
 //   5. a session reopened by a page that has not agreed keeps their places and runs nothing; Load again asks, and the piece
 //      sounds as it did, with what the plugin was holding
+//   6. undo, a copied track and a kept chain bring one back as it was, and on another visit a chain asks
 //
 //   npm run check:wam   exit 0 all of that holds, 1 it does not or the page failed, 3 there is no Chrome or no wam-examples
 import assert from 'node:assert/strict'
@@ -171,7 +172,10 @@ async function check (page, host) {
   await agree('WamExample')
   await agree('randomnote')
   // Agreed to, so they load again on tracks of their own without a question. The synthesizer begins with what it was holding elsewhere.
-  const holding = encodeState({ parameterValues: { drive: { id: 'drive', value: 0.5, normalized: false } } })
+  // Two voices chosen, since the one it starts with is any of them at random.
+  const holding = encodeState({
+    parameterValues: Object.fromEntries(Object.entries({ drive: 0.5, leftVoiceMode: 1, rightVoiceMode: 2 }).map(([id, value]) => [id, { id, value, normalized: false }]))
+  })
   const { whole, state, notes } = await evaluate(inPage(`
     const [, ...rest] = d.project.nodes
     must(d.apply(rest.map(({ id }) => ({ op: 'removeNode', id }))))
@@ -194,7 +198,7 @@ async function check (page, host) {
       notes: { quiet: rms(quiet, 0, 48000), joined: rms(joined, 0, 48000) } }`))
   assert.ok(Math.abs(whole.onset - 48000) <= 256, `the note begins when it is written: ${whole.onset}`)
   assert.ok(whole.sounding > 0.01 && whole.over < whole.sounding / 100, `it sounds for as long as it is held: ${whole.sounding} then ${whole.over}`)
-  assert.equal(state.parameterValues.drive.value, 0.5, 'and the synthesizer took what it was given to hold')
+  assert.deepEqual([state.parameterValues.drive.value, state.parameterValues.leftVoiceMode.value], [0.5, 1], 'and the synthesizer took what it was given to hold')
   console.log(`A note at one second is heard at sample ${whole.onset}`)
   assert.equal(notes.quiet, 0)
   assert.ok(notes.joined > 0.001, `the notes it plays reach a plugin of ours: ${notes.joined}`)
@@ -234,6 +238,28 @@ async function check (page, host) {
     return { undone: undone.ok, there: !!d.engineNode(id), state: await d.getNodeState(id) }`))
   assert.deepEqual([back.undone, back.there], [true, true], 'undo brings one back without a question')
   console.log('Undo brings a removed one back')
+
+  const copies = await evaluate(inPage(`
+    const call = async (name, args) => must(await window.jigdaw.mcp.call(name, args))
+    const one = d.project.nodes.find(n => n.track === 'synth').id
+    const { nodeIds } = await call('track_duplicate', { trackId: 'synth' })
+    await call('chain_keep', { trackId: 'synth', name: 'Two voices' })
+    const used = await call('chain_use', { name: 'Two voices' })
+    const [placed] = d.project.nodes.filter(n => n.track === used.trackId)
+    return Promise.all([one, Object.values(nodeIds)[0], placed.id].map(id => d.getNodeState(id)))`))
+  assert.deepEqual(copies.map(held => held.parameterValues.drive.value), [0.5, 0.5, 0.5])
+  assert.deepEqual([copies[1], copies[2]], [copies[0], copies[0]], 'a copied track and a kept chain hold what it holds')
+  console.log('A copied track and a kept chain hold what the first one holds')
+
+  // On another visit nothing is agreed to.
+  await open(page)
+  await evaluate(`document.querySelector('#palette-open').click()`, { gesture: true })
+  await waitFor('the kept chain in the palette', () => evaluate(`(() => { const f = document.querySelector('#palette-find'); f.value = 'add two voices'; f.dispatchEvent(new Event('input')); return /^Add Two voices/.test(document.querySelector('.palette [aria-selected=true]')?.textContent) })()`))
+  await evaluate(`document.querySelector('.palette [aria-selected=true]').click()`, { gesture: true })
+  assert.equal((await answer(page, 'Run it with full access')).title, 'Run WamExample?')
+  await waitFor('the chain', async () => await nodes() === 1)
+  assert.equal(await evaluate('window.__jigdaw.dispatcher.history().done.length'), 1, 'asking leaves one step to undo')
+  console.log('On another visit a kept chain asks before it runs one')
   return { code: 0, lines: [] }
 }
 

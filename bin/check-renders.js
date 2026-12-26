@@ -54,8 +54,7 @@ const result = await withChrome(async ({ send, session, evaluate, base }) => {
     await call('node_remove', { nodeId: swapped })
   }
   const generator = await call('plugin_load', { iri: `${base}/plugins/melgen/` })
-  const voice = await call('plugin_load', { iri: `${base}/plugins/pulse/`, track: generator.trackId })
-  await call('connection_add', { from: generator.nodeId, to: voice.nodeId, signalKind: 'Midi' })
+  await call('plugin_load', { iri: `${base}/plugins/pulse/`, track: generator.trackId })
   await call('track_set_channel', { trackId, muted: true })
   const played = (await call('audio_measure', { fromBeat: 0, toBeat: 8 })).master.rmsDbFS
   assert.ok(played > -50, `what a generator plays is in the render: ${played} dB`)

@@ -4,7 +4,7 @@
 // "Microphone" track carries the live stream so it is not heard in the
 // speakers, and is recorded before its fader (so its mute does not silence the
 // take). When the take ends the carrier track is removed and the sound is
-// kept as a new track, "Recording N", holding one audio clip, in one changeset.
+// kept as a new track, "Recording N", holding one audio clip, as one step to undo.
 import { TrackRecorder } from '../../src/engine/TrackRecorder.js'
 import { openMicrophone } from '../../src/host/Microphone.js'
 
@@ -24,6 +24,8 @@ export function createVoice (ctx, { getUserMedia, processorUrl = null, WorkletNo
   let live = null
 
   const recording = () => live !== null
+  // The track that carries the stream is the page's doing and not the person's, so it is no step to undo.
+  const unrecorded = changes => ctx.dispatcher.withoutRecording(d => d.apply(changes))
 
   async function start () {
     if (live) return
@@ -33,7 +35,7 @@ export function createVoice (ctx, { getUserMedia, processorUrl = null, WorkletNo
     const stream = await openMicrophone(getUserMedia)
     const carrier = dispatcher.project.nextId('track')
     try {
-      const added = dispatcher.apply([{ op: 'addTrack', id: carrier, label: 'Microphone', channel: { muted: true } }])
+      const added = await unrecorded([{ op: 'addTrack', id: carrier, label: 'Microphone', channel: { muted: true } }])
       if (!added.ok) throw new Error(added.message)
       engine.openInput(carrier, stream)
       recorder ??= new TrackRecorder({ engine, context: engine.context, processorUrl: resolvedUrl, WorkletNode })
@@ -45,7 +47,7 @@ export function createVoice (ctx, { getUserMedia, processorUrl = null, WorkletNo
     } catch (error) {
       engine.closeInput(carrier)
       stream.getTracks().forEach(t => t.stop())
-      if (dispatcher.project.track(carrier)) dispatcher.apply([{ op: 'removeTrack', id: carrier }])
+      if (dispatcher.project.track(carrier)) await unrecorded([{ op: 'removeTrack', id: carrier }])
       throw error
     }
     onState(true)
@@ -61,7 +63,8 @@ export function createVoice (ctx, { getUserMedia, processorUrl = null, WorkletNo
     const { takes } = await recorder.stop()
     engine.closeInput(carrier)
     const silent = takes.isSilent(carrier)
-    let changes = [{ op: 'removeTrack', id: carrier }]
+    await unrecorded([{ op: 'removeTrack', id: carrier }])
+    let changes = []
     let made = null
     if (silent) {
       log('Nothing was heard, so nothing was kept. Check the microphone is not muted.', 'error')
@@ -80,13 +83,13 @@ export function createVoice (ctx, { getUserMedia, processorUrl = null, WorkletNo
       // Both in one changeset: one undo takes back the pair.
       changes = [
         { op: 'addTrack', id: made, label: `Recording ${count}` },
-        { op: 'addClip', track: made, kind: 'audio', startBeat, lengthBeats, source: iri, offsetSeconds: 0 },
-        ...changes
+        { op: 'addClip', track: made, kind: 'audio', startBeat, lengthBeats, source: iri, offsetSeconds: 0 }
       ]
     }
+    if (made === null) return null
     const result = dispatcher.apply(changes)
     if (!result.ok) throw new Error(result.message)
-    if (made) log('Kept your recording as a new track.', 'ok')
+    log('Kept your recording as a new track.', 'ok')
     return made
   }
 

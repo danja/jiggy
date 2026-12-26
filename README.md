@@ -71,4 +71,5 @@ npm test
 
 ## Licence
 
-Apache 2.0. See [LICENSE](LICENSE).
+Apache 2.0. See [LICENSE](LICENSE). The MP3 and OGG encoders in `web/encoders/` are other people's, under
+[licences of their own](web/encoders/LICENCES.txt).

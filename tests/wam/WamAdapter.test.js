@@ -32,7 +32,8 @@ function stubWam (over = {}) {
   const calls = { setParameterValues: [], scheduleEvents: [], destroy: 0, getState: 0, setState: [], connectEvents: [] }
   const listeners = new Map()
   const made = []
-  const context = { currentTime: 1.5, sampleRate: 48000, destination: audioNode(), createGain () { const g = audioNode(); made.push(g); return g } }
+  const quiet = {}
+  const context = { currentTime: 1.5, sampleRate: 48000, destination: audioNode(), createConstantSource () { return Object.assign(quiet, audioNode(), { offset: { value: 1 }, start () { quiet.running = true }, stop () { quiet.running = false } }) }, createGain () { const g = audioNode(); made.push(g); return g } }
   const own = { port: {}, parameters: new Map() }
   const node = {
     ...audioNode(),
@@ -71,7 +72,7 @@ function stubWam (over = {}) {
     }
   }
   return {
-    wam, node, calls, context, place, heard, made,
+    quiet, wam, node, calls, context, place, heard, made,
     adopt: state => adoptWamNode(wam, { place, state }),
     emit: (type, detail) => { for (const fn of listeners.get(type) ?? []) fn({ detail }) }
   }
@@ -105,6 +106,10 @@ describe('a WAM adopted as an engine node', () => {
 
   it('gives the WAM two channels whatever arrives, since one may not run on fewer', () => {
     expect([node.channelCount, node.channelCountMode]).toEqual([2, 'explicit'])
+    // And when nothing arrives, which passes on no channels unless a silence does.
+    expect([stub.quiet.to, stub.quiet.offset.value, stub.quiet.running]).toEqual([[node], 0, true])
+    node.port.postMessage({ type: 'dispose' })
+    expect(stub.quiet.running).toBe(false)
   })
 
   it('gives back what the plugin was holding, and only when there is something', async () => {
@@ -277,17 +282,15 @@ describe('the profile the panel is drawn from', () => {
   })
 
   it('runs a plugin that says it has no audio, silently', async () => {
-    // Web Audio runs only what leads to the destination. The engine feeds a node
-    // marked as needing it, and the plugin's own output has to lead somewhere.
+    // Web Audio runs only what leads to the destination, so the plugin's own output has to lead somewhere.
     const silent = stubWam({ descriptor: { name: 'Gen', hasAudioInput: false, hasAudioOutput: false } })
     const node = await silent.adopt()
-    expect(node.jigdawNeedsDriving).toBe(true)
     expect(node.numberOfOutputs).toBe(0)
     const [out] = silent.node.to
     expect([out.gain.value, out.to]).toEqual([0, [silent.context.destination]])
 
     const sounding = stubWam()
-    expect((await sounding.adopt()).jigdawNeedsDriving).toBe(false)
+    await sounding.adopt()
     expect(sounding.node.to[0].gain.value).toBe(1)
   })
 

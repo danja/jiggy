@@ -10,6 +10,8 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import vm from 'node:vm'
 import { buildPrecache, shellFiles } from '../../bin/build-precache.js'
+import { PARTS } from '../../src/model/SongParts.js'
+import { PROFILE_ACCEPT } from '../../src/host/PluginLoader.js'
 import { digestOf, verifyIntegrity } from '../../src/host/Integrity.js'
 
 const root = resolve(import.meta.dirname, '../..')
@@ -177,7 +179,10 @@ describe('the service worker, installing and activating', () => {
     const w = loadWorker({ network: async r => basic(content[r.url]) })
     await w.install()
     const shell = [...w.caches.stores.keys()].find(n => n.startsWith('jiggy-shell-'))
-    expect([...w.caches.stores.get(shell).keys()].sort()).toEqual(Object.keys(content).sort())
+    // A profile is kept under its address and the form it was asked for in; the rest by address alone.
+    const keys = shellFiles().map(([path, , accept]) => new URL(path, SCOPE).href + (accept ? `?__accept=${encodeURIComponent(accept)}` : ''))
+    expect([...w.caches.stores.get(shell).keys()].sort()).toEqual(keys.sort())
+    expect(w.fetched.find(r => r.url.endsWith('/plugins/drumkit/')).headers.get('accept')).toBe(PROFILE_ACCEPT)
     expect(w.fetched.every(r => r.cache === 'reload')).toBe(true)
   })
 
@@ -237,6 +242,20 @@ describe('the service worker, answering', () => {
     online = false
     const { response } = await w.fetch(get('plugins/p/', { accept: 'text/turtle' }))
     expect(await response.text()).toBe('@prefix ttl')
+  })
+
+  it('has the instruments of a new song with no signal, though nobody has opened one, and only in the form a host asks for', async () => {
+    online = false
+    for (const { plugin } of PARTS) {
+      const { response } = await w.fetch(get(`plugins/${plugin}/`, { accept: PROFILE_ACCEPT }))
+      expect(await response.text()).toBe(`body of plugins/${plugin}/`)
+      const profile = JSON.parse(read(`../plugins/${plugin}/profile.json`))
+      const text = read(`../plugins/${plugin}/profile.ttl`)
+      const named = [...text.matchAll(/<([\w./-]+\.(?:js|wasm|html|svg|css))>/g)].map(m => m[1])
+      expect(named.length, profile.label).toBeGreaterThan(1)
+      for (const file of named) expect((await w.fetch(get(`plugins/${plugin}/${file}`))).response.status, file).toBe(200)
+      await expect(w.fetch(get(`plugins/${plugin}/`, { accept: 'text/html' }))).rejects.toThrow(/Failed to fetch/)
+    }
   })
 
   it('never hands a copy kept for one Accept to a request with another', async () => {

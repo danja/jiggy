@@ -6,10 +6,11 @@
 import { createHandoff } from '../../src/host/Handoff.js'
 
 /**
- * `self` is this page ('studio' or 'simple'); `offerText` what the bar says when the other page left a piece.
+ * `self` is this page ('studio' or 'simple'); `offerText` what the bar says when the other page left a piece. `open(bytes)` opens it, and `before()` is
+ * waited for on the way out.
  * Elements: `#carry` (the bar), `#carry-text`, `#carry-open`, `#carry-dismiss`.
  */
-export function createCarry (ctx, { self, offerText }) {
+export function createCarry (ctx, { self, offerText, open = bytes => ctx.sessions.openBytes(bytes), before = async () => {} }) {
   const { document, $, log } = ctx
   let handoff = null
 
@@ -28,6 +29,7 @@ export function createCarry (ctx, { self, offerText }) {
   async function leave (href) {
     if (ctx.dispatcher && ctx.dispatcher.project.nodes.length > 0) log('Taking your piece with you...')
     try {
+      await before()
       const d = ctx.dispatcher
       if (d && d.project.nodes.length > 0) {
         const packed = await ctx.sessions.pack()
@@ -60,7 +62,7 @@ export function createCarry (ctx, { self, offerText }) {
       try {
         const piece = await (await store()).take()
         if (!piece) { log('the piece is no longer there', 'error'); return }
-        await ctx.sessions.openBytes(piece.bytes)
+        await open(piece.bytes)
       } catch (error) { log(error.message, 'error') }
     }
     $('carry-dismiss').onclick = async () => {

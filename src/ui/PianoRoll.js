@@ -77,7 +77,7 @@ export { STEPS_PER_BEAT, noteName, spokenName } from './RollNotes.js'
  * without it the transform buttons are left out, not shown doing nothing. It returns a message when it refuses.
  * Returns `{ element, show, draw, hide, playhead, clipId }`.
  */
-export function createPianoRoll (document, { onChange, onClose, onAudition = () => {}, onTransform = null, onEuclid = null, onControllers = null, onLoop = null, now = () => Date.now() }) {
+export function createPianoRoll (document, { onChange, onClose, onAudition = () => {}, onKey = () => {}, onTransform = null, onEuclid = null, onControllers = null, onLoop = null, now = () => Date.now() }) {
   if (typeof onChange !== 'function' || typeof onClose !== 'function') {
     throw new Error('createPianoRoll needs onChange and onClose')
   }
@@ -158,7 +158,7 @@ export function createPianoRoll (document, { onChange, onClose, onAudition = () 
   // A rhythm to lay into the clip, left out for a host that cannot edit notes.
   const euclid = onEuclid ? createRollEuclid(document, { onEuclid: options => onEuclid(clip.id, options), nameOf: noteName }) : null
   // With a scale chosen, rows outside it are marked and drawn or dragged notes land inside it.
-  const rollScale = createRollScale(document, { onChange: () => { fitButton.hidden = rollScale.current === null; draw() } })
+  const rollScale = createRollScale(document, { onChange: () => { fitButton.hidden = rollScale.current === null; onKey(rollScale.current); draw() } })
   const snap = pitch => (rollScale.current ? snapPitch(pitch, rollScale.current.root, rollScale.current.scale) : pitch)
   // Step input: notes entered one at a time at the cursor, which moves on by the chosen length (see RollStep.js).
   const stepInput = createRollStep(document, {
@@ -385,9 +385,13 @@ export function createPianoRoll (document, { onChange, onClose, onAudition = () 
   return {
     element,
     get clipId () { return clip?.id ?? null },
+    /** The key of the session, or null where it states none. */
+    setKey (key) { rollScale.set(key); fitButton.hidden = key === null },
     /** Open on a clip. The cursor starts on its first note, or middle C. */
-    show (next, { beatsPerBar, label }) {
+    show (next, { beatsPerBar, label, key }) {
       options = { beatsPerBar }
+      // The key of the session, or null where it states none. Left as it is for a host that does not say.
+      if (key !== undefined) this.setKey(key)
       heading.textContent = `Notes of the clip at ${barBeat(next.startBeat, beatsPerBar)} on ${label}`
       close.setAttribute('aria-label', `Close the notes of the clip on ${label}`)
       abandon?.()

@@ -647,6 +647,21 @@ describe('the scale', () => {
     expect(document.querySelectorAll('.off-scale')).toHaveLength(0)
   })
 
+  it('opens with the key of the session chosen, says when another is, and has none for a session without one', () => {
+    const keys = []
+    const roll = createPianoRoll(document, { onChange: () => {}, onClose: () => {}, onTransform: () => {}, onKey: key => keys.push(key) })
+    document.body.replaceChildren(roll.element)
+    const next = { id: 'k', kind: 'midi', startBeat: 0, lengthBeats: 4, notes: [], controllers: [] }
+    roll.show(next, { beatsPerBar: 4, label: 'Lead', key: { root: 9, scale: 'minor' } })
+    expect(['roll-scale', 'roll-scale-key'].map(id => [...document.getElementById(id).options].find(o => o.selected).textContent)).toEqual(['Minor', 'A'])
+    expect(document.querySelectorAll('.off-scale').length).toBeGreaterThan(0)
+    choose('roll-scale', 1)
+    expect(keys).toEqual([{ root: 9, scale: 'major' }])
+    roll.show(next, { beatsPerBar: 4, label: 'Lead', key: null })
+    expect(document.querySelectorAll('.off-scale')).toHaveLength(0)
+    expect(keys).toHaveLength(1)
+  })
+
   it('marks the rows outside the chosen scale in words and a dot, and offers the key and Fit', () => {
     open()
     choose('roll-scale', 1) // major

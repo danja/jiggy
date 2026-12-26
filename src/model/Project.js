@@ -115,6 +115,8 @@ export class Project {
   /** The clips in the clip launcher, by scene and then track. */
   get launcherClips () { return this.clips.filter(c => c.scene !== undefined).sort((a, b) => a.scene - b.scene || a.track.localeCompare(b.track)) }
   get transport () { return this.#state.transport }
+  /** The key the music is in, `{ root, scale }`, or null where the session does not say. */
+  get key () { return this.#state.key }
   get master () { return this.#state.master }
   get sends () { return [...this.#state.sends.values()] }
   get markers () { return [...this.#state.markers.values()] }
@@ -260,6 +262,7 @@ export class Project {
         tempoPoints: this.#state.transport.tempoPoints.map(p => ({ ...p })),
         signaturePoints: this.#state.transport.signaturePoints.map(p => ({ ...p }))
       },
+      key: this.#state.key === null ? null : { ...this.#state.key },
       master: { ...this.#state.master },
       sends: [...this.#state.sends.values()].map(x => ({ ...x })),
       markers: [...this.#state.markers.values()].map(x => ({ ...x })),

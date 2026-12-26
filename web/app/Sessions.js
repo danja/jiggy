@@ -9,6 +9,7 @@
 // is not the default, or that carries a script, saves as a zip with editor.ttl,
 // scripts.ttl and those files beside session.ttl; anything else is one Turtle
 // file. A script in a session is text and is never run by opening it.
+import { EMPTY_SETTINGS } from '../../src/model/ProjectSettings.js'
 import { parseText } from '../../src/rdf/parse.js'
 import { writeProject, writeEditor, writeScripts } from '../../src/rdf/ProjectWriter.js'
 import { readProject, readEditor, readScripts } from '../../src/rdf/ProjectReader.js'
@@ -198,7 +199,7 @@ export function createSessions (ctx) {
     // Replaced even when the file has none, as the layout and scripts are: the last session's title is not this one's.
     try { d.project.setInfo(read.info) } catch (error) { d.project.setInfo({ title: null, author: null, notes: null }); log(`project info ignored: ${error.message}`, 'error') }
     // Replaced even when the file says nothing: the last session's setting is not this one's.
-    try { d.project.setSettings(read.settings) } catch (error) { d.project.setSettings({ alignTracks: null }); log(`project settings ignored: ${error.message}`, 'error') }
+    try { d.project.setSettings(read.settings) } catch (error) { d.project.setSettings(EMPTY_SETTINGS); log(`project settings ignored: ${error.message}`, 'error') }
     ctx.align?.fromSession()
     // Not on the simple page or the reel page, which have no Project section.
     ctx.projectInfo?.refresh()

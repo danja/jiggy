@@ -174,10 +174,12 @@ class ForeignPort {
   #node
 
   #stopListening
+  #onDispose
 
-  constructor (node, place) {
+  constructor (node, place, onDispose) {
     this.#node = node
     this.onmessage = null
+    this.#onDispose = onDispose
     this.#stopListening = listenForNotes(node, place, message => this.#deliver(message))
   }
 
@@ -222,6 +224,7 @@ class ForeignPort {
 
       case 'dispose':
         this.#stopListening()
+        this.#onDispose()
         try { this.#node.destroy?.() } catch { /* already gone */ }
         return
 
@@ -268,10 +271,15 @@ export async function adoptWamNode (wam, { state = null, place }) {
 
   const node = context.createGain()
   const out = context.createGain()
-  const { audioInputs, audioOutputs } = ends(wam)
-  // Two channels whatever arrives, and when nothing does: a plugin may not run where its input has fewer than its output.
+  const { audioOutputs } = ends(wam)
+  // Two channels whatever arrives, and when nothing does: a plugin may not run where its input has fewer than its output. A node
+  // nothing arrives at passes on no channels at all, so a silence is sent into it; Chrome does without, and Firefox does not.
   node.channelCount = 2
   node.channelCountMode = 'explicit'
+  const quiet = context.createConstantSource()
+  quiet.offset.value = 0
+  quiet.connect(node)
+  quiet.start()
   if (inner.numberOfInputs > 0) node.connect(inner)
   if (inner.numberOfOutputs > 0) inner.connect(out)
   // Web Audio runs only what leads to the destination, and one that plays notes and says it makes no sound still has to be run.
@@ -287,12 +295,8 @@ export async function adoptWamNode (wam, { state = null, place }) {
     disconnect: { value: (...args) => out.disconnect(...args) },
     numberOfOutputs: { value: audioOutputs },
     parameters: { value: new Map(Object.entries(infos).map(([id, info]) => [id, new ForeignParam(inner, id, info, values[id].value)])) },
-    port: { value: new ForeignPort(inner, place) }
+    port: { value: new ForeignPort(inner, place, () => quiet.stop()) }
   })
-
-  // A plugin with no audio ports is never pulled by Web Audio, so the engine
-  // drives it with a constant source.
-  node.jigdawNeedsDriving = audioInputs === 0 && audioOutputs === 0
   return node
 }
 

@@ -252,6 +252,15 @@ describe('a project survives being written and read back', () => {
     expect((await reopen(bare)).read.info).toEqual({ title: null, author: null, notes: null })
   })
 
+  it('keeps the key, and refuses half of one', async () => {
+    const original = builtProject()
+    original.apply([{ op: 'setKey', key: { root: 9, scale: 'minorPentatonic' } }])
+    const turtle = writeProject(original, { iri: IRI })
+    expect((await reopen(turtle)).project.key).toEqual({ root: 9, scale: 'minorPentatonic' })
+    await expect(reopen(turtle.replace(/ jig:keyScale "\w+" ;/, ''))).rejects.toThrow(/no such scale/)
+    await expect(reopen(turtle.replace('jig:keyRoot 9 ;', ''))).rejects.toThrow(/root must be/)
+  })
+
   it('keeps whether tracks are lined up, writing it only once the session says, and refuses a value that is not true or false', async () => {
     const original = builtProject()
     const bare = writeProject(original, { iri: IRI })

@@ -6,37 +6,43 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { pageFiles } from '../ui/appSource.js'
 
 const read = file => readFileSync(resolve(import.meta.dirname, '../..', file), 'utf8')
 const html = read('web/simple.html')
 const idsInMarkup = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]))
 
-// What the simple page and the modules it shares look up with $('id'), minus the ones that are the studio's alone.
-const sources = ['web/simple.js', 'web/app/Script.js']
+// The page, the modules only it loads, and the Script tab. The others it shares with the studio, and they look up ids that are the studio's alone.
+const studio = pageFiles('web/app.js')
+const sources = [...pageFiles('web/simple.js').filter(file => !studio.includes(file)), 'web/app/Script.js']
 
 describe('the simple page markup', () => {
+  it('is held to the modules only this page loads too', () => {
+    expect(sources).toEqual(expect.arrayContaining(['web/simple.js', 'web/app/Songs.js', 'web/app/Strokes.js']))
+    expect(studio.length).toBeGreaterThan(20)
+    // A module may look up none (web/app/Voice.js), but the page looks up plenty.
+    expect([...read('web/simple.js').matchAll(/\$\('([^']+)'\)/g)].length).toBeGreaterThan(20)
+  })
+
   for (const file of sources) {
     it(`has every id that ${file} looks up`, () => {
       const wanted = [...read(file).matchAll(/\$\('([^']+)'\)/g)].map(m => m[1])
-      expect(wanted.length).toBeGreaterThan(0)
       expect(wanted.filter(id => !idsInMarkup.has(id))).toEqual([])
     })
   }
 
-  it('has a panel for each tab, with the script panel hidden to begin with', () => {
-    expect(idsInMarkup.has('music-panel')).toBe(true)
-    expect(html).toMatch(/id="script-panel"[^>]*hidden/)
-  })
-
-  it('has the script panel inside the part of the page shown once a tune is open', () => {
-    const now = html.slice(html.indexOf('id="now"'), html.indexOf('</main>'))
-    expect(now).toContain('id="script-panel"')
+  it('keeps the script and every link out of the page behind For grown-ups', () => {
+    const grownUps = html.slice(html.indexOf('<details id="grown-ups">'), html.indexOf('</main>'))
+    expect(grownUps).toMatch(/id="script-panel"[^>]*hidden/)
+    const links = html.slice(html.indexOf('<body')).match(/<a /g)
+    expect(links.length).toBeGreaterThan(2)
+    expect(grownUps.match(/<a /g)).toHaveLength(links.length)
   })
 })
 
 // The transport block: the readouts first, the controls on a band of their own below them, Play green and Record red.
 describe('the transport block of the simple page', () => {
-  const player = html.slice(html.indexOf('<div class="player">'), html.indexOf('id="tabs-mount"'))
+  const player = html.slice(html.indexOf('<div class="player">'), html.indexOf('id="instruments"'))
   const at = needle => player.indexOf(needle)
 
   it('puts the speed and level line before the line of controls, so Tab follows what is seen', () => {

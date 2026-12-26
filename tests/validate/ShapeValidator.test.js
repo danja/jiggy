@@ -1,4 +1,5 @@
 // tests/validate/ShapeValidator.test.js
+import { SCALE_NAMES } from '../../src/model/Scale.js'
 import { describe, it, expect, beforeAll } from 'vitest'
 import { resolve } from 'node:path'
 import { shapeValidatorFromFile, validateFile } from '../../src/validate/files.js'
@@ -36,12 +37,12 @@ const EXPECTED = {
   'examples/counterexample-composite-wiring.ttl': 0,
   'examples/reference-editor.ttl': 0,
   'examples/counterexample-profile.ttl': 31,
-  'examples/counterexample-project.ttl': 62,
+  'examples/counterexample-project.ttl': 64,
   'examples/counterexample-provenance.ttl': 11,
   'examples/counterexample-foreign.ttl': 11,
   'examples/counterexample-collection.ttl': 6,
   'examples/counterexample-composite.ttl': 20,
-  'examples/counterexample-editor.ttl': 38
+  'examples/counterexample-editor.ttl': 39
 }
 
 describe('ShapeValidator', () => {
@@ -61,6 +62,12 @@ describe('ShapeValidator', () => {
     const report = await validateFile(validator, at('examples/counterexample-project.ttl'))
     const named = report.violations.filter(v => String(v.focusNode).endsWith('#audio-clip') && v.path === 'http://www.w3.org/2000/01/rdf-schema#label')
     expect(named).toHaveLength(1)
+  })
+
+  it('allows the scales the model knows, and no others', () => {
+    const shapes = readFileSync(at('vocabs/shapes.ttl'), 'utf8')
+    const listed = shapes.match(/sh:path jig:keyScale ;[^\]]*sh:in \( ([^)]+) \)/)[1].match(/\w+/g)
+    expect(listed).toEqual([...SCALE_NAMES])
   })
 
   it('allows the clip name the model allows, and no longer', () => {

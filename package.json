@@ -54,8 +54,11 @@
     "check:plugin-presets": "npm run build:web && node bin/check-plugin-presets.js",
     "check:palette": "npm run build:web && node bin/check-palette.js",
     "check:pages": "npm run build:web && node bin/check-pages.js",
+    "check:songs": "npm run build:web && node bin/check-songs.js",
+    "check:offline": "npm run build:web && node bin/check-offline.js",
     "check:visuals": "npm run build:web && node bin/check-visuals.js",
     "check:missing-audio": "npm run build:web && node bin/check-missing-audio.js",
+    "check:wam": "npm run build:web && node bin/check-wam.js",
     "check:missing-plugin": "npm run build:web && node bin/check-missing-plugin.js",
     "check:together": "npm run build:web && node bin/check-together.js"
   },
@@ -72,6 +75,7 @@
     "linkedom": "^0.18.15",
     "marked": "^18.0.13",
     "sparqljs": "^3.7.4",
-    "vitest": "^4.1.12"
+    "vitest": "^4.1.12",
+    "wasm-media-encoders": "0.7.0"
   }
 }

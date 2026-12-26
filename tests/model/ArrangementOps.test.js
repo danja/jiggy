@@ -13,6 +13,25 @@ beforeEach(() => {
 })
 const refused = (changes, pattern) => expect(() => project.apply(changes)).toThrow(pattern)
 
+describe('the key of a session', () => {
+  it('is a root and a scale together, or null, and is an edit', () => {
+    expect(project.key).toBeNull()
+    const { revision } = project
+    project.apply([{ op: 'setKey', key: { root: 9, scale: 'minor' } }])
+    expect([project.key, project.snapshot().key, project.revision]).toEqual([{ root: 9, scale: 'minor' }, { root: 9, scale: 'minor' }, revision + 1])
+    for (const key of [{ root: 12, scale: 'major' }, { root: 0, scale: 'loud' }, { root: 0 }, { scale: 'major' }, 'C', true, undefined]) refused([{ op: 'setKey', key }], /root|scale|key/)
+    project.apply([{ op: 'setKey', key: null }])
+    expect(project.key).toBeNull()
+  })
+
+  it('is copied with the rest of a project', () => {
+    project.apply([{ op: 'setKey', key: { root: 2, scale: 'dorian' } }])
+    const copy = new Project()
+    copy.apply(changesFor(project.snapshot()))
+    expect(copy.key).toEqual({ root: 2, scale: 'dorian' })
+  })
+})
+
 describe('the master', () => {
   it('starts at unity and takes gain, pan and mute', () => {
     expect(project.master).toEqual({ gain: 1, pan: 0, muted: false, audioInput: null })

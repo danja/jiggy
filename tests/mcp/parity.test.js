@@ -68,6 +68,7 @@ const CLASSIFIED = {
   foreignTrust: { kind: 'plumbing', why: 'the trust prompt for a foreign plugin is a person\'s decision' },
   foreignSupport: { kind: 'plumbing', why: 'what the host can run, read by the loader' },
   sendTransport: { kind: 'plumbing', why: 'the transport clock, one message per quantum' },
+  setLoopNow: { kind: 'plumbing', why: 'what comes round while a block of the simple page is open; an agent sets the loop of the session with transport_configure' },
   midiActivity: { kind: 'plumbing', why: 'a meter for the editor' },
   audioParams: { kind: 'plumbing', why: 'the envelope player finding the AudioParams a parameter is, one per member parameter for a composite' },
   sendEvents: { kind: 'plumbing', why: 'the scheduler sending notes, at stream positions' },

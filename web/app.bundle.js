@@ -2579,12 +2579,12 @@ var require_events = __commonJS({
         m2 = _getMaxListeners(target2);
         if (m2 > 0 && existing.length > m2 && !existing.warned) {
           existing.warned = true;
-          var w = new Error("Possible EventEmitter memory leak detected. " + existing.length + " " + String(type) + " listeners added. Use emitter.setMaxListeners() to increase limit");
-          w.name = "MaxListenersExceededWarning";
-          w.emitter = target2;
-          w.type = type;
-          w.count = existing.length;
-          ProcessEmitWarning(w);
+          var w2 = new Error("Possible EventEmitter memory leak detected. " + existing.length + " " + String(type) + " listeners added. Use emitter.setMaxListeners() to increase limit");
+          w2.name = "MaxListenersExceededWarning";
+          w2.emitter = target2;
+          w2.type = type;
+          w2.count = existing.length;
+          ProcessEmitWarning(w2);
         }
       }
       return target2;
@@ -3846,11 +3846,11 @@ var require_destroy = __commonJS({
     var { kIsDestroyed, isDestroyed, isFinished, isServerRequest } = require_utils();
     var kDestroy = Symbol2("kDestroy");
     var kConstruct = Symbol2("kConstruct");
-    function checkError(err, w, r) {
+    function checkError(err, w2, r) {
       if (err) {
         err.stack;
-        if (w && !w.errored) {
-          w.errored = err;
+        if (w2 && !w2.errored) {
+          w2.errored = err;
         }
         if (r && !r.errored) {
           r.errored = err;
@@ -3859,17 +3859,17 @@ var require_destroy = __commonJS({
     }
     function destroy(err, cb) {
       const r = this._readableState;
-      const w = this._writableState;
-      const s = w || r;
-      if (w !== null && w !== void 0 && w.destroyed || r !== null && r !== void 0 && r.destroyed) {
+      const w2 = this._writableState;
+      const s = w2 || r;
+      if (w2 !== null && w2 !== void 0 && w2.destroyed || r !== null && r !== void 0 && r.destroyed) {
         if (typeof cb === "function") {
           cb();
         }
         return this;
       }
-      checkError(err, w, r);
-      if (w) {
-        w.destroyed = true;
+      checkError(err, w2, r);
+      if (w2) {
+        w2.destroyed = true;
       }
       if (r) {
         r.destroyed = true;
@@ -3891,10 +3891,10 @@ var require_destroy = __commonJS({
         }
         called = true;
         const r = self2._readableState;
-        const w = self2._writableState;
-        checkError(err2, w, r);
-        if (w) {
-          w.closed = true;
+        const w2 = self2._writableState;
+        checkError(err2, w2, r);
+        if (w2) {
+          w2.closed = true;
         }
         if (r) {
           r.closed = true;
@@ -3920,25 +3920,25 @@ var require_destroy = __commonJS({
     }
     function emitCloseNT(self2) {
       const r = self2._readableState;
-      const w = self2._writableState;
-      if (w) {
-        w.closeEmitted = true;
+      const w2 = self2._writableState;
+      if (w2) {
+        w2.closeEmitted = true;
       }
       if (r) {
         r.closeEmitted = true;
       }
-      if (w !== null && w !== void 0 && w.emitClose || r !== null && r !== void 0 && r.emitClose) {
+      if (w2 !== null && w2 !== void 0 && w2.emitClose || r !== null && r !== void 0 && r.emitClose) {
         self2.emit("close");
       }
     }
     function emitErrorNT(self2, err) {
       const r = self2._readableState;
-      const w = self2._writableState;
-      if (w !== null && w !== void 0 && w.errorEmitted || r !== null && r !== void 0 && r.errorEmitted) {
+      const w2 = self2._writableState;
+      if (w2 !== null && w2 !== void 0 && w2.errorEmitted || r !== null && r !== void 0 && r.errorEmitted) {
         return;
       }
-      if (w) {
-        w.errorEmitted = true;
+      if (w2) {
+        w2.errorEmitted = true;
       }
       if (r) {
         r.errorEmitted = true;
@@ -3947,7 +3947,7 @@ var require_destroy = __commonJS({
     }
     function undestroy() {
       const r = this._readableState;
-      const w = this._writableState;
+      const w2 = this._writableState;
       if (r) {
         r.constructed = true;
         r.closed = false;
@@ -3959,32 +3959,32 @@ var require_destroy = __commonJS({
         r.ended = r.readable === false;
         r.endEmitted = r.readable === false;
       }
-      if (w) {
-        w.constructed = true;
-        w.destroyed = false;
-        w.closed = false;
-        w.closeEmitted = false;
-        w.errored = null;
-        w.errorEmitted = false;
-        w.finalCalled = false;
-        w.prefinished = false;
-        w.ended = w.writable === false;
-        w.ending = w.writable === false;
-        w.finished = w.writable === false;
+      if (w2) {
+        w2.constructed = true;
+        w2.destroyed = false;
+        w2.closed = false;
+        w2.closeEmitted = false;
+        w2.errored = null;
+        w2.errorEmitted = false;
+        w2.finalCalled = false;
+        w2.prefinished = false;
+        w2.ended = w2.writable === false;
+        w2.ending = w2.writable === false;
+        w2.finished = w2.writable === false;
       }
     }
     function errorOrDestroy(stream, err, sync) {
       const r = stream._readableState;
-      const w = stream._writableState;
-      if (w !== null && w !== void 0 && w.destroyed || r !== null && r !== void 0 && r.destroyed) {
+      const w2 = stream._writableState;
+      if (w2 !== null && w2 !== void 0 && w2.destroyed || r !== null && r !== void 0 && r.destroyed) {
         return this;
       }
-      if (r !== null && r !== void 0 && r.autoDestroy || w !== null && w !== void 0 && w.autoDestroy)
+      if (r !== null && r !== void 0 && r.autoDestroy || w2 !== null && w2 !== void 0 && w2.autoDestroy)
         stream.destroy(err);
       else if (err) {
         err.stack;
-        if (w && !w.errored) {
-          w.errored = err;
+        if (w2 && !w2.errored) {
+          w2.errored = err;
         }
         if (r && !r.errored) {
           r.errored = err;
@@ -4001,12 +4001,12 @@ var require_destroy = __commonJS({
         return;
       }
       const r = stream._readableState;
-      const w = stream._writableState;
+      const w2 = stream._writableState;
       if (r) {
         r.constructed = false;
       }
-      if (w) {
-        w.constructed = false;
+      if (w2) {
+        w2.constructed = false;
       }
       stream.once(kConstruct, cb);
       if (stream.listenerCount(kConstruct) > 1) {
@@ -4023,13 +4023,13 @@ var require_destroy = __commonJS({
         }
         called = true;
         const r = stream._readableState;
-        const w = stream._writableState;
-        const s = w || r;
+        const w2 = stream._writableState;
+        const s = w2 || r;
         if (r) {
           r.constructed = true;
         }
-        if (w) {
-          w.constructed = true;
+        if (w2) {
+          w2.constructed = true;
         }
         if (s.destroyed) {
           stream.emit(kDestroy, err);
@@ -6297,8 +6297,8 @@ var require_writable = __commonJS({
       writable: {
         __proto__: null,
         get() {
-          const w = this._writableState;
-          return !!w && w.writable !== false && !w.destroyed && !w.errored && !w.ending && !w.ended;
+          const w2 = this._writableState;
+          return !!w2 && w2.writable !== false && !w2.destroyed && !w2.errored && !w2.ending && !w2.ended;
         },
         set(val) {
           if (this._writableState) {
@@ -6639,9 +6639,9 @@ var require_duplexify = __commonJS({
     }
     function _duplexify(pair) {
       const r = pair.readable && typeof pair.readable.read !== "function" ? Readable.wrap(pair.readable) : pair.readable;
-      const w = pair.writable;
+      const w2 = pair.writable;
       let readable2 = !!isReadable(r);
-      let writable = !!isWritable(w);
+      let writable = !!isWritable(w2);
       let ondrain;
       let onfinish;
       let onreadable;
@@ -6659,12 +6659,12 @@ var require_duplexify = __commonJS({
       d2 = new Duplexify({
         // TODO (ronag): highWaterMark?
         readableObjectMode: !!(r !== null && r !== void 0 && r.readableObjectMode),
-        writableObjectMode: !!(w !== null && w !== void 0 && w.writableObjectMode),
+        writableObjectMode: !!(w2 !== null && w2 !== void 0 && w2.writableObjectMode),
         readable: readable2,
         writable
       });
       if (writable) {
-        eos(w, (err) => {
+        eos(w2, (err) => {
           writable = false;
           if (err) {
             destroyer(r, err);
@@ -6672,24 +6672,24 @@ var require_duplexify = __commonJS({
           onfinished(err);
         });
         d2._write = function(chunk, encoding, callback) {
-          if (w.write(chunk, encoding)) {
+          if (w2.write(chunk, encoding)) {
             callback();
           } else {
             ondrain = callback;
           }
         };
         d2._final = function(callback) {
-          w.end();
+          w2.end();
           onfinish = callback;
         };
-        w.on("drain", function() {
+        w2.on("drain", function() {
           if (ondrain) {
             const cb = ondrain;
             ondrain = null;
             cb();
           }
         });
-        w.on("finish", function() {
+        w2.on("finish", function() {
           if (onfinish) {
             const cb = onfinish;
             onfinish = null;
@@ -6739,7 +6739,7 @@ var require_duplexify = __commonJS({
           callback(err);
         } else {
           onclose = callback;
-          destroyer(w, err);
+          destroyer(w2, err);
           destroyer(r, err);
         }
       };
@@ -8746,7 +8746,7 @@ var require_NQuads = __commonJS({
        *
        * @return {string} the N-Quad.
        */
-      static serializeQuadComponents(s, p, o2, g) {
+      static serializeQuadComponents(s, p, o2, g2) {
         let nquad = "";
         if (s.termType === TYPE_NAMED_NODE) {
           nquad += `<${s.value}>`;
@@ -8768,10 +8768,10 @@ var require_NQuads = __commonJS({
             nquad += `^^<${o2.datatype.value}>`;
           }
         }
-        if (g.termType === TYPE_NAMED_NODE) {
-          nquad += ` <${g.value}>`;
-        } else if (g.termType === TYPE_BLANK_NODE) {
-          nquad += ` ${g.value}`;
+        if (g2.termType === TYPE_NAMED_NODE) {
+          nquad += ` <${g2.value}>`;
+        } else if (g2.termType === TYPE_BLANK_NODE) {
+          nquad += ` ${g2.value}`;
         }
         nquad += " .\n";
         return nquad;
@@ -11872,11 +11872,11 @@ var init_Context = __esm({
         object = object || [null];
         graph = graph || [null];
         const matches = [];
-        for (const g of graph) {
+        for (const g2 of graph) {
           for (const s of subject) {
             for (const p of predicate) {
               for (const o2 of object) {
-                for (const quad3 of this.dataset.match(s, p, o2, g)) {
+                for (const quad3 of this.dataset.match(s, p, o2, g2)) {
                   matches.push(quad3);
                 }
               }
@@ -13399,6 +13399,8 @@ var init_Vocabulary = __esm({
         loopEnd: `${JIG}loopEnd`,
         loopEnabled: `${JIG}loopEnabled`,
         alignTracks: `${JIG}alignTracks`,
+        keyRoot: `${JIG}keyRoot`,
+        keyScale: `${JIG}keyScale`,
         launchQuantise: `${JIG}launchQuantise`,
         Master: `${JIG}Master`,
         master: `${JIG}master`,
@@ -13445,6 +13447,7 @@ var init_Vocabulary = __esm({
         exportFileType: `${JIG}exportFileType`,
         exportBitDepth: `${JIG}exportBitDepth`,
         exportDither: `${JIG}exportDither`,
+        exportBitrate: `${JIG}exportBitrate`,
         exportSampleRate: `${JIG}exportSampleRate`,
         exportChannels: `${JIG}exportChannels`,
         exportLevel: `${JIG}exportLevel`,
@@ -16313,7 +16316,7 @@ var require_ms = __commonJS({
     var m2 = s * 60;
     var h2 = m2 * 60;
     var d2 = h2 * 24;
-    var w = d2 * 7;
+    var w2 = d2 * 7;
     var y2 = d2 * 365.25;
     module.exports = function(val, options) {
       options = options || {};
@@ -16350,7 +16353,7 @@ var require_ms = __commonJS({
         case "weeks":
         case "week":
         case "w":
-          return n2 * w;
+          return n2 * w2;
         case "days":
         case "day":
         case "d":
@@ -16604,7 +16607,7 @@ var require_browser4 = __commonJS({
   "node_modules/debug/src/browser.js"(exports, module) {
     exports.formatArgs = formatArgs;
     exports.save = save;
-    exports.load = load;
+    exports.load = load2;
     exports.useColors = useColors;
     exports.storage = localstorage();
     exports.destroy = /* @__PURE__ */ (() => {
@@ -16740,7 +16743,7 @@ var require_browser4 = __commonJS({
       } catch (error2) {
       }
     }
-    function load() {
+    function load2() {
       let r;
       try {
         r = exports.storage.getItem("debug") || exports.storage.getItem("DEBUG");
@@ -17840,9 +17843,13 @@ async function adoptWamNode(wam, { state = null, place }) {
   if (state !== null) await inner.setState(state);
   const node = context.createGain();
   const out = context.createGain();
-  const { audioInputs, audioOutputs } = ends(wam);
+  const { audioOutputs } = ends(wam);
   node.channelCount = 2;
   node.channelCountMode = "explicit";
+  const quiet = context.createConstantSource();
+  quiet.offset.value = 0;
+  quiet.connect(node);
+  quiet.start();
   if (inner.numberOfInputs > 0) node.connect(inner);
   if (inner.numberOfOutputs > 0) inner.connect(out);
   if (audioOutputs === 0) {
@@ -17856,9 +17863,8 @@ async function adoptWamNode(wam, { state = null, place }) {
     disconnect: { value: (...args) => out.disconnect(...args) },
     numberOfOutputs: { value: audioOutputs },
     parameters: { value: new Map(Object.entries(infos).map(([id, info]) => [id, new ForeignParam(inner, id, info, values2[id].value)])) },
-    port: { value: new ForeignPort(inner, place) }
+    port: { value: new ForeignPort(inner, place, () => quiet.stop()) }
   });
-  node.jigdawNeedsDriving = audioInputs === 0 && audioOutputs === 0;
   return node;
 }
 async function foreignProfile(declared, wam) {
@@ -17984,9 +17990,11 @@ var init_WamAdapter = __esm({
     ForeignPort = class {
       #node;
       #stopListening;
-      constructor(node, place) {
+      #onDispose;
+      constructor(node, place, onDispose) {
         this.#node = node;
         this.onmessage = null;
+        this.#onDispose = onDispose;
         this.#stopListening = listenForNotes(node, place, (message) => this.#deliver(message));
       }
       #deliver(message) {
@@ -18030,6 +18038,7 @@ var init_WamAdapter = __esm({
             return;
           case "dispose":
             this.#stopListening();
+            this.#onDispose();
             try {
               this.#node.destroy?.();
             } catch {
@@ -18090,8 +18099,8 @@ async function loadForeignPlugin(profile, context, {
     STEPS.fetchResource,
     openForeign(profile, { trust, fetch: fetchImpl })
   );
-  const load = adapters[opened.adapter];
-  if (!load) {
+  const load2 = adapters[opened.adapter];
+  if (!load2) {
     throw new LoadError(
       STEPS.constructNode,
       `no adapter module for "${opened.adapter}"`
@@ -18107,7 +18116,7 @@ async function loadForeignPlugin(profile, context, {
     STEPS.registerProcessor,
     served.install(opened.origin, opened.digest)
   );
-  const { adoptWamNode: adoptWamNode2, foreignProfile: foreignProfile2 } = await load();
+  const { adoptWamNode: adoptWamNode2, foreignProfile: foreignProfile2 } = await load2();
   let module;
   try {
     module = await stage(
@@ -19326,6 +19335,42 @@ function voicing(tree, prefix2 = []) {
 init_ProfileReader();
 init_Integrity();
 
+// src/model/Scale.js
+var SCALES = Object.freeze({
+  major: [0, 2, 4, 5, 7, 9, 11],
+  minor: [0, 2, 3, 5, 7, 8, 10],
+  dorian: [0, 2, 3, 5, 7, 9, 10],
+  mixolydian: [0, 2, 4, 5, 7, 9, 10],
+  majorPentatonic: [0, 2, 4, 7, 9],
+  minorPentatonic: [0, 3, 5, 7, 10],
+  blues: [0, 3, 5, 6, 7, 10]
+});
+var KEY_NAMES = Object.freeze(["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]);
+var SCALE_NAMES = Object.freeze(Object.keys(SCALES));
+function degrees(root, scale) {
+  if (!Number.isInteger(root) || root < 0 || root > 11) throw new Error(`root must be a whole number from 0 to 11: ${root}`);
+  const steps = SCALES[scale];
+  if (!steps) throw new Error(`no such scale: ${scale}; use one of ${SCALE_NAMES.join(", ")}`);
+  return steps.map((step) => (step + root) % 12);
+}
+function checkKey(key) {
+  if (key === null || typeof key !== "object") throw new Error("a key is a root and a scale");
+  degrees(key.root, key.scale);
+  return Object.freeze({ root: key.root, scale: key.scale });
+}
+function inScale(pitch, root, scale) {
+  return degrees(root, scale).includes((pitch % 12 + 12) % 12);
+}
+function snapPitch(pitch, root, scale) {
+  const set = new Set(degrees(root, scale));
+  for (let distance = 0; distance <= 12; distance++) {
+    for (const candidate of [pitch - distance, pitch + distance]) {
+      if (candidate >= 0 && candidate <= 127 && set.has(candidate % 12)) return candidate;
+    }
+  }
+  throw new Error(`no pitch of the scale near ${pitch}`);
+}
+
 // src/model/ArrangementOps.js
 var MASTER_TRACK = "master";
 var DEFAULT_MASTER = Object.freeze({ gain: 1, pan: 0, muted: false, audioInput: null });
@@ -19346,10 +19391,12 @@ function checkNoteRange({ lowNote, highNote }, what = "a note range") {
   };
 }
 function emptyArrangement() {
-  return { master: { ...DEFAULT_MASTER }, sends: /* @__PURE__ */ new Map(), markers: /* @__PURE__ */ new Map(), regions: /* @__PURE__ */ new Map(), envelopes: /* @__PURE__ */ new Map() };
+  return { key: null, master: { ...DEFAULT_MASTER }, sends: /* @__PURE__ */ new Map(), markers: /* @__PURE__ */ new Map(), regions: /* @__PURE__ */ new Map(), envelopes: /* @__PURE__ */ new Map() };
 }
 function cloneArrangement(state) {
   return {
+    // Frozen, and replaced whole.
+    key: state.key,
     master: { ...state.master },
     sends: new Map([...state.sends].map(([id, s]) => [id, { ...s }])),
     markers: new Map([...state.markers].map(([id, m2]) => [id, { ...m2 }])),
@@ -19420,6 +19467,12 @@ function checkTarget(state, target2) {
   return { node: target2.node, symbol: target2.symbol };
 }
 var ARRANGEMENT_OPERATIONS = {
+  /** The key the music is in, `{ root, scale }`, or null for not stated. It moves no note: that is `src/model/KeyChange.js`. */
+  setKey(state, change2) {
+    if (change2.key === void 0) throw new Error("needs a key, or null for none");
+    state.key = change2.key === null ? null : checkKey(change2.key);
+    return "key";
+  },
   setMaster(state, change2) {
     const next = { ...state.master };
     if (change2.gain !== void 0) {
@@ -19588,6 +19641,7 @@ function checkSignaturePoints(initialBeatsPerBar, points) {
 }
 function arrangementChanges(snapshot) {
   return [
+    { op: "setKey", key: snapshot.key },
     { op: "setMaster", ...snapshot.master },
     ...snapshot.tracks.filter((t) => t.output).map((t) => ({ op: "setTrack", id: t.id, output: t.output })),
     ...snapshot.sends.map((s) => ({ op: "addSend", ...s })),
@@ -19614,6 +19668,7 @@ function arrangementReconcile(current, target2) {
   for (const t of target2.tracks) {
     if (outputs(currentTracks.get(t.id) ?? {}) !== outputs(t)) changes.push({ op: "setTrack", id: t.id, output: outputs(t) });
   }
+  if (!same6(current.key, target2.key)) changes.push({ op: "setKey", key: target2.key });
   if (!same6(current.master, target2.master)) changes.push({ op: "setMaster", ...target2.master });
   for (const [key, , add] of table) {
     const live = new Map(current[key].map((x2) => [x2.id, x2]));
@@ -20969,8 +21024,8 @@ var ClipPlayer = class {
   load(iri5) {
     if (this.#buffers.has(iri5)) return Promise.resolve(this.#buffers.get(iri5));
     if (this.#loading.has(iri5)) return this.#loading.get(iri5);
-    const wanted = () => this.#loading.get(iri5) === loading2;
-    const loading2 = (async () => {
+    const wanted = () => this.#loading.get(iri5) === loading3;
+    const loading3 = (async () => {
       try {
         const bytes = await Promise.resolve().then(() => this.#fetchBytes(iri5));
         const buffer = await this.#context.decodeAudioData(bytes);
@@ -20986,8 +21041,8 @@ var ClipPlayer = class {
         if (wanted()) this.#loading.delete(iri5);
       }
     })();
-    this.#loading.set(iri5, loading2);
-    return loading2;
+    this.#loading.set(iri5, loading3);
+    return loading3;
   }
   /**
    * The loudest sample in each of `count` equal stretches of the first
@@ -21187,8 +21242,10 @@ function createAutomationHost(ctx2) {
 }
 
 // src/model/ExportOptions.js
-var FILE_TYPES = Object.freeze(["wav", "flac", "aiff"]);
+var FILE_TYPES = Object.freeze(["wav", "flac", "aiff", "mp3", "ogg"]);
+var LOSSY = Object.freeze(["mp3", "ogg"]);
 var BIT_DEPTHS = Object.freeze([16, 24, 32]);
+var BITRATES = Object.freeze([128, 192, 256, 320]);
 var SAMPLE_RATES = Object.freeze([44100, 48e3, 96e3]);
 var NORMALIZE = Object.freeze(["none", "loudness", "peak"]);
 var MOST_TAIL_SECONDS = 30;
@@ -21196,6 +21253,7 @@ var EXPORT_FORMAT = Object.freeze({
   fileType: "wav",
   bitDepth: 16,
   dither: false,
+  bitrate: 256,
   sampleRate: null,
   channels: 2,
   normalize: "none",
@@ -21212,6 +21270,7 @@ var RULES = {
   fileType: [(value2) => FILE_TYPES.includes(value2), `is one of ${FILE_TYPES.join(", ")}`],
   bitDepth: [(value2) => BIT_DEPTHS.includes(value2), "is 16, 24 or 32"],
   dither: [(value2) => typeof value2 === "boolean", "is true or false"],
+  bitrate: [(value2) => BITRATES.includes(value2), `is one of ${BITRATES.join(", ")}`],
   sampleRate: [(value2) => value2 === null || SAMPLE_RATES.includes(value2), `is one of ${SAMPLE_RATES.join(", ")}`],
   channels: [(value2) => value2 === 1 || value2 === 2, "is 1 or 2"],
   normalize: [(value2) => NORMALIZE.includes(value2), `is one of ${NORMALIZE.join(", ")}`],
@@ -21253,9 +21312,19 @@ function filesWithFormats(files) {
   checkFileFormats(files);
   return files.length === 0 ? EXPORT_CHOICES.files : Object.freeze(files.map(({ part, source, format }) => Object.freeze({ part, source, format: Object.freeze({ ...FILE_FORMAT, ...format }) })));
 }
+var MOST_MP3_RATE = 48e3;
+function rateOf({ fileType, sampleRate }, projectRate) {
+  const rate = sampleRate ?? projectRate;
+  return fileType === "mp3" && ![44100, MOST_MP3_RATE].includes(rate) ? MOST_MP3_RATE : rate;
+}
 function exportFormat(given = {}) {
   check(RULES, given);
   const format = { ...EXPORT_FORMAT, ...given };
+  if (LOSSY.includes(format.fileType)) {
+    if (format.fileType === "mp3" && format.sampleRate > MOST_MP3_RATE) throw new Error(`an MP3 file is at most ${MOST_MP3_RATE} Hz`);
+    return { ...format, bitDepth: null, dither: false };
+  }
+  format.bitrate = null;
   if (format.dither && format.bitDepth !== 16) throw new Error("dither is for 16 bits");
   if (format.fileType !== "wav" && format.bitDepth === 32) throw new Error(`${format.fileType === "flac" ? "a FLAC" : "an AIFF"} file is 16 or 24 bits, and 32 bit float is for WAV`);
   return format;
@@ -22467,6 +22536,10 @@ var Project = class {
   get transport() {
     return this.#state.transport;
   }
+  /** The key the music is in, `{ root, scale }`, or null where the session does not say. */
+  get key() {
+    return this.#state.key;
+  }
   get master() {
     return this.#state.master;
   }
@@ -22613,6 +22686,7 @@ var Project = class {
         tempoPoints: this.#state.transport.tempoPoints.map((p) => ({ ...p })),
         signaturePoints: this.#state.transport.signaturePoints.map((p) => ({ ...p }))
       },
+      key: this.#state.key === null ? null : { ...this.#state.key },
       master: { ...this.#state.master },
       sends: [...this.#state.sends.values()].map((x2) => ({ ...x2 })),
       markers: [...this.#state.markers.values()].map((x2) => ({ ...x2 })),
@@ -22806,6 +22880,7 @@ function compileGraph(project, { latencyOf = () => 0, quantum = 128 } = {}) {
     }
   }
   const loopDelays = closing(nodes, (id) => outgoing.get(id) ?? []).map((c3) => ({ connection: c3.id, delayFrames: quantum }));
+  const unheardLoops = cycles.filter((cycle) => !crossing.some((c3) => cycle.includes(c3.from.node)));
   const arrival = new Map(nodes.map((id) => [id, componentArrival[componentIndex.get(id)]]));
   const order = componentOrder.flatMap((i2) => components[i2]);
   const sinks = componentOrder.filter((i2) => compOutgoing[i2].length === 0);
@@ -22818,6 +22893,7 @@ function compileGraph(project, { latencyOf = () => 0, quantum = 128 } = {}) {
     arrival,
     compensation,
     loopDelays,
+    unheardLoops,
     totalLatency
   };
 }
@@ -24881,9 +24957,10 @@ var Transport = class _Transport {
       loop: this.#loop.enabled ? { start: this.#loop.start, end: this.#loop.end } : null
     };
   }
-  /** Build one from a project's transport, so the two cannot disagree. */
-  static fromProject(project, sampleRate) {
+  /** Build one from a project's transport, so the two cannot disagree. `loop`, `{ start, end, enabled }`, stands in for the project's own while something else comes round. */
+  static fromProject(project, sampleRate, { loop = null } = {}) {
     const t = project.transport;
+    const { start, end, enabled } = loop ?? { start: t.loopStart, end: t.loopEnd, enabled: t.loopEnabled };
     const tempoPoints = tempoMap(project);
     return new _Transport({
       tempoPoints,
@@ -24891,9 +24968,9 @@ var Transport = class _Transport {
       beatsPerBar: t.beatsPerBar,
       beatUnit: t.beatUnit,
       signaturePoints: t.signaturePoints,
-      loopStart: t.loopStart,
-      loopEnd: t.loopEnd,
-      loopEnabled: t.loopEnabled
+      loopStart: start,
+      loopEnd: end,
+      loopEnabled: enabled
     });
   }
 };
@@ -24954,9 +25031,23 @@ var Inspections = class {
   }
 };
 
+// src/ops/UnheardLoops.js
+var UnheardLoops = class {
+  // As of the last edit, so that each is said once.
+  #known = /* @__PURE__ */ new Set();
+  /** In words, each loop in `compiled` that was not there or was heard at the last edit. */
+  said(compiled, { project, labelOf: labelOf2 }) {
+    const loops = new Map(compiled.unheardLoops.filter((loop) => loop.every((id) => project.node(id))).map((loop) => [[...loop].sort().join(" "), loop]));
+    const fresh = [...loops].filter(([key]) => !this.#known.has(key)).map(([, loop]) => loop);
+    this.#known = new Set(loops.keys());
+    const name2 = (id) => project.node(id).label ?? labelOf2(id) ?? id;
+    return fresh.map((loop) => loop.length === 1 ? `${name2(loop[0])} feeds only itself, so it is not heard. Connect it to a plugin outside the loop as well.` : `${loop.map(name2).join(" and ")} feed only each other, so they are not heard. Connect one of them to a plugin outside the loop as well.`);
+  }
+};
+
 // src/ops/SnapshotMerge.js
 var COLLECTIONS = Object.freeze(["tracks", "nodes", "connections", "clips", "sends", "markers", "regions", "envelopes"]);
-var SINGLES = Object.freeze(["transport", "master"]);
+var SINGLES = Object.freeze(["transport", "master", "key"]);
 var same = (a2, b2) => a2 === b2 || JSON.stringify(a2) === JSON.stringify(b2);
 var isObject = (v2) => v2 !== null && typeof v2 === "object" && !Array.isArray(v2);
 var plain = ({ position: position2, ...entity }) => entity;
@@ -25630,6 +25721,7 @@ var WORDS = Object.freeze({
   addSend: "Add a send",
   setSend: "Change a send",
   removeSend: "Remove a send",
+  setKey: "Change the key",
   setMaster: "Change the master",
   setTransport: "Change tempo, loop or time signature"
 });
@@ -25684,6 +25776,7 @@ function stampedDispatcher(dispatcher, stamp) {
 // src/ops/OpDispatcher.js
 var isOpen = (group) => group !== null && !group.closed;
 var OpDispatcher = class {
+  #loopNow = null;
   #project;
   #engine;
   #listeners = /* @__PURE__ */ new Set();
@@ -25706,6 +25799,7 @@ var OpDispatcher = class {
   // What may refuse an agent's edit, or null (guardEdits).
   #guard = null;
   // The last snapshot taken, which is still the project while the revision is the same.
+  #unheard = new UnheardLoops();
   #lastSnapshot = null;
   // The undo or redo in progress. A second waits for it.
   #stepping = null;
@@ -25893,7 +25987,14 @@ var OpDispatcher = class {
   }
   /** The musical clock, built from the project so the two cannot disagree. */
   transport(sampleRate = this.#engine?.context?.sampleRate ?? 48e3) {
-    return Transport.fromProject(this.#project, sampleRate);
+    return Transport.fromProject(this.#project, sampleRate, { loop: this.#loopNow });
+  }
+  /**
+   * Have something else come round than the session's own loop, `{ start, end, enabled }` in beats, or null for the session's again. It is what is
+   * heard now and no part of the session, so there is nothing to save or to undo.
+   */
+  setLoopNow(loop) {
+    this.#loopNow = loop;
   }
   /**
    * Send the transport position to every plugin.
@@ -26044,7 +26145,9 @@ var OpDispatcher = class {
     else if (before) group.spans.push({ before, after });
     this.#emit({ type: "changed", revision: result.revision, results: result.results, compiled });
     if (alone) this.#emitEdited("edit", label, by, touched);
-    return { ok: true, applied: true, revision: result.revision, results: result.results, compiled };
+    const warnings = this.#unheard.said(compiled, { project: this.#project, labelOf: (id) => this.engineNode(id)?.profile?.label });
+    for (const message of warnings) this.#emit({ type: "warning", message });
+    return { ok: true, applied: true, revision: result.revision, results: result.results, compiled, ...warnings.length > 0 ? { warnings } : {} };
   }
   /** The project as it is, not taken again while nothing has changed. For the history: a node's drawn position may be stale. */
   #snapshot() {
@@ -26918,10 +27021,10 @@ var Weighting = class {
     const y2 = c3[0] * x2 + z[0];
     z[0] = c3[1] * x2 - c3[3] * y2 + z[1];
     z[1] = c3[2] * x2 - c3[4] * y2;
-    const w = c3[5] * y2 + z[2];
-    z[2] = c3[6] * y2 - c3[8] * w + z[3];
-    z[3] = c3[7] * y2 - c3[9] * w;
-    return w;
+    const w2 = c3[5] * y2 + z[2];
+    z[2] = c3[6] * y2 - c3[8] * w2 + z[3];
+    z[3] = c3[7] * y2 - c3[9] * w2;
+    return w2;
   }
   reset() {
     this.z.fill(0);
@@ -27237,7 +27340,7 @@ function prepareExport(rendered, format) {
   const channels = Array.from({ length: rendered.numberOfChannels }, (_2, c3) => rendered.getChannelData(c3));
   const [left, right] = channels;
   const mixed = format.channels === 1 && right ? [left.map((x2, i2) => (x2 + right[i2]) / 2)] : channels;
-  const sampleRate = format.sampleRate ?? rendered.sampleRate;
+  const sampleRate = rateOf(format, rendered.sampleRate);
   const converted = resample(mixed, rendered.sampleRate, sampleRate);
   const levels = levelsOf2(converted, sampleRate);
   const { integratedLufs, truePeakDbTP } = levels.loudness;
@@ -27846,6 +27949,30 @@ function consolidateChanges(project, clips, range, transport2) {
   });
 }
 
+// web/app/Encoders.js
+var loading = /* @__PURE__ */ new Map();
+function load(url) {
+  if (!loading.has(url)) {
+    const module = (async () => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`${url} answered ${response.status}`);
+      return WebAssembly.compile(await response.arrayBuffer());
+    })();
+    loading.set(url, module);
+    module.catch(() => loading.delete(url));
+  }
+  return loading.get(url);
+}
+async function encodersFor(document2, formats) {
+  const types = [...new Set(formats.map((f2) => f2.fileType))].filter((type) => LOSSY.includes(type));
+  return Object.fromEntries(await Promise.all(types.map(async (type) => [
+    type,
+    await load(new URL(`encoders/${type}.wasm`, document2.baseURI).href).catch((error2) => {
+      throw new Error(`The ${type.toUpperCase()} encoder did not load: ${error2.message}`);
+    })
+  ])));
+}
+
 // src/host/Wav.js
 function toInt16(sample) {
   const clamped = Math.max(-1, Math.min(1, sample));
@@ -27981,21 +28108,21 @@ function md5() {
     let [a2, b2, c3, d2] = state;
     for (let i2 = 0; i2 < 64; i2++) {
       const round3 = i2 >> 4;
-      let f2, g;
+      let f2, g2;
       if (round3 === 0) {
         f2 = b2 & c3 | ~b2 & d2;
-        g = i2;
+        g2 = i2;
       } else if (round3 === 1) {
         f2 = d2 & b2 | ~d2 & c3;
-        g = 5 * i2 + 1 & 15;
+        g2 = 5 * i2 + 1 & 15;
       } else if (round3 === 2) {
         f2 = b2 ^ c3 ^ d2;
-        g = 3 * i2 + 5 & 15;
+        g2 = 3 * i2 + 5 & 15;
       } else {
         f2 = c3 ^ (b2 | ~d2);
-        g = 7 * i2 & 15;
+        g2 = 7 * i2 & 15;
       }
-      const sum = a2 + f2 + CONSTANTS[i2] + words2[g] | 0;
+      const sum = a2 + f2 + CONSTANTS[i2] + words2[g2] | 0;
       const shift = SHIFTS[round3][i2 & 3];
       a2 = d2;
       d2 = c3;
@@ -28035,6 +28162,16 @@ function md5() {
     }
   };
 }
+
+// src/host/Pause.js
+var pause = () => new Promise((resolve) => {
+  const { port1, port2 } = new MessageChannel();
+  port1.onmessage = () => {
+    port1.close();
+    resolve();
+  };
+  port2.postMessage(null);
+});
 
 // src/host/Flac.js
 var BLOCK = 4096;
@@ -28266,14 +28403,6 @@ function writeFrame(out, { number: number7, length, sampleRate, bits, assignment
   out.put(out.written().reduce((crc, byte) => crc << 8 & 65535 ^ CRC16[crc >> 8 ^ byte], 0), 16);
   return out.written().slice();
 }
-var pause = () => new Promise((resolve) => {
-  const { port1, port2 } = new MessageChannel();
-  port1.onmessage = () => {
-    port1.close();
-    resolve();
-  };
-  port2.postMessage(null);
-});
 async function encodeFlac(channels, sampleRate, { bits = 16, dither = false, signal } = {}) {
   if (channels.length !== 1 && channels.length !== 2) throw new Error(`encodeFlac writes one or two channels: ${channels.length}`);
   const frames = channels[0].length;
@@ -28338,20 +28467,240 @@ async function encodeFlac(channels, sampleRate, { bits = 16, dither = false, sig
   return file;
 }
 
+// node_modules/wasm-media-encoders/dist/esnext/index.mjs
+var A = { mimeType: "audio/mpeg", parseParams: function(A4) {
+  switch (A4.bitrate) {
+    case void 0:
+    case 8:
+    case 16:
+    case 24:
+    case 32:
+    case 40:
+    case 48:
+    case 64:
+    case 80:
+    case 96:
+    case 112:
+    case 128:
+    case 160:
+    case 192:
+    case 224:
+    case 256:
+    case 320:
+      break;
+    default:
+      throw Error(`Invalid constant bitrate ${A4.bitrate}`);
+  }
+  switch (A4.outputSampleRate) {
+    case void 0:
+    case 8e3:
+    case 11025:
+    case 12e3:
+    case 16e3:
+    case 22050:
+    case 24e3:
+    case 32e3:
+    case 44100:
+    case 48e3:
+      break;
+    default:
+      throw Error(`Invalid output sample rate ${A4.outputSampleRate}`);
+  }
+  if (void 0 !== A4.vbrQuality && (A4.vbrQuality < 0 || A4.vbrQuality >= 10)) throw Error(`Invalid VBR quality: ${A4.vbrQuality}`);
+  let C3 = new Int32Array(3);
+  return C3[0] = A4.bitrate ?? 0, new Float32Array(C3.buffer)[1] = A4.vbrQuality ?? (void 0 !== A4.bitrate ? -1 : 4), C3[2] = A4.outputSampleRate ?? 0, C3;
+} };
+var C = { mimeType: "audio/ogg", parseParams: function(A4) {
+  let C3 = A4.vbrQuality ?? 3, Q3 = void 0 !== A4.oggSerialNo ? Math.min(Math.max(Math.floor(A4.oggSerialNo), -2147483648), 2147483647) : Math.floor(4294967296 * Math.random()) + -2147483648;
+  if (C3 < -1 || C3 > 10) throw Error(`Invalid VBR quality ${C3}`);
+  let g2 = new Int32Array(2);
+  return new Float32Array(g2.buffer)[0] = C3, g2[1] = Q3, g2;
+} };
+async function Q(A4) {
+  let C3 = { wasi_snapshot_preview1: { proc_exit: (A5) => {
+    throw Error(`fatal error exit(${A5})`);
+  } }, env: { emscripten_notify_memory_growth: () => {
+  } } };
+  "string" != typeof A4 || WebAssembly.instantiateStreaming || (A4 = "undefined" == typeof fetch ? await (function(A5) {
+    let C4 = A5.split(",");
+    if (2 !== C4.length || false === /^data:application\/(octet-stream|wasm);base64$/.test(C4[0])) throw Error("Passed non-data URI");
+    return Buffer.from(C4[1], "base64");
+  })(A4) : await (await fetch(A4)).arrayBuffer());
+  let Q3 = await ("string" == typeof A4 ? WebAssembly.instantiateStreaming(fetch(A4), C3) : WebAssembly.instantiate(A4, C3)), g2 = { ...(Q3.instance || Q3).exports, module: Q3.module || A4, getInt32Array(A5, C4) {
+    return new Int32Array(this.memory.buffer, A5, C4);
+  }, getFloat32Array(A5, C4) {
+    return new Float32Array(this.memory.buffer, A5, C4);
+  }, getUint8Array(A5, C4) {
+    return new Uint8Array(this.memory.buffer, A5, C4);
+  }, getString(A5) {
+    let C4 = this.getUint8Array(A5), Q4 = C4.indexOf(0);
+    return String.fromCharCode(...C4.slice(0, Q4));
+  } };
+  return g2._initialize(), g2;
+}
+var g = { [A.mimeType]: A, [C.mimeType]: C };
+var D = class A2 {
+  mimeType;
+  module;
+  parseParams;
+  ref;
+  channelCount;
+  get_pcm(A4) {
+    let C3 = this.module.enc_get_pcm(this.ref, A4);
+    if (!C3) throw Error("PCM buffer allocation failed");
+    let Q3 = this.module.getInt32Array(C3, this.channelCount);
+    return Array.from({ length: this.channelCount }, (C4, g2) => this.module.getFloat32Array(Q3[g2], A4));
+  }
+  get_out_buf(A4) {
+    let C3 = this.module.enc_get_out_buf(this.ref);
+    return this.module.getUint8Array(C3, A4);
+  }
+  get_common_params(A4) {
+    switch (A4.channels) {
+      case 1:
+      case 2:
+        break;
+      default:
+        throw Error(`Invalid channel count: ${A4.channels}. ${this.mimeType} supports 1 or 2 channels.`);
+    }
+    if ("number" != typeof A4.sampleRate) throw Error(`Invalid sample rate: ${A4.sampleRate}`);
+    return new Uint32Array([A4.channels, A4.sampleRate]);
+  }
+  constructor(A4, C3, Q3, g2) {
+    this.mimeType = A4, this.module = C3, this.parseParams = Q3;
+    let D3 = this.module.version ? this.module.getString(this.module.version()) : "unknown (< 0.7.0)", w2 = this.module.getString(this.module.mime_type()), E2 = B();
+    if (null == g2 || g2(C3.module, D3, w2), E2 != D3) throw Error(`JS and WASM version mismatch. JS version: ${E2} WASM version: ${D3}`);
+    if (A4 != w2) throw Error(`Loaded incorrect WASM for MIME type. JS expected ${A4}, WASM is ${w2}`);
+  }
+  static async create(C3, D3, w2) {
+    return new A2(C3, await Q(D3), g[C3].parseParams, w2);
+  }
+  configure(A4) {
+    this.ref && (this.module.enc_free(this.ref), this.ref = 0);
+    let C3 = this.get_common_params(A4), Q3 = this.parseParams(A4), g2 = this.module.malloc(C3.byteLength + Q3.byteLength);
+    if (!g2) throw Error("Failed to allocate parameter buffer");
+    this.module.getInt32Array(g2, C3.length).set(C3), this.module.getInt32Array(g2 + C3.byteLength, Q3.length).set(Q3), this.channelCount = A4.channels;
+    try {
+      if (this.ref = this.module.enc_init(g2), !this.ref) throw Error("Encoder initialization failed");
+    } finally {
+      this.module.free(g2);
+    }
+  }
+  encode(A4) {
+    if (A4.length !== this.channelCount) throw Error(`encode must be called with channel number (${this.channelCount}) of Float32Arrays`);
+    let C3 = this.get_pcm(A4[0].length);
+    C3.forEach((C4, Q4) => C4.set(A4[Q4]));
+    let Q3 = this.module.enc_encode(this.ref, C3[0].length);
+    if (Q3 < 0) throw Error(`Error while encoding: ${Q3}`);
+    return this.get_out_buf(Q3);
+  }
+  finalize() {
+    let A4 = this.module.enc_flush(this.ref);
+    if (A4 < 0) throw Error(`Error while encoding: ${A4}`);
+    return this.get_out_buf(A4);
+  }
+};
+var w = D.create;
+var B = function() {
+  return "wasm-media-encoders-0.7.0";
+};
+
+// src/host/Mp3Info.js
+var FRAME_SAMPLES = 1152;
+var ENCODER_DELAY = 576;
+var BITRATES2 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
+var RATES2 = [44100, 48e3, 32e3];
+var CRC = Uint16Array.from({ length: 256 }, (_2, n2) => {
+  for (let k = 0; k < 8; k++) n2 = n2 & 1 ? n2 >> 1 ^ 40961 : n2 >> 1;
+  return n2;
+});
+var crcOf = (bytes) => bytes.reduce((crc, byte) => crc >> 8 ^ CRC[(crc ^ byte) & 255], 0);
+function headerAt(bytes, at2) {
+  const bitrate = BITRATES2[bytes[at2 + 2] >> 4];
+  const rate = RATES2[bytes[at2 + 2] >> 2 & 3];
+  if (bytes[at2] !== 255 || bytes[at2 + 1] !== 251 || !bitrate || !rate) throw new Error(`there is no MP3 frame at byte ${at2}`);
+  const size = Math.floor(144e3 * bitrate / rate);
+  return { bitrate, mono: bytes[at2 + 3] >> 6 === 3, size, whole: size + (bytes[at2 + 2] >> 1 & 1) };
+}
+function infoFrame(music, length) {
+  let frames = 0;
+  for (let at2 = 0; at2 < music.length; at2 += headerAt(music, at2).whole) frames++;
+  const { bitrate, mono, size } = headerAt(music, 0);
+  const padding = frames * FRAME_SAMPLES - ENCODER_DELAY - length;
+  if (padding < 0 || padding > 4095) throw new Error(`${frames} MP3 frames do not hold ${length} samples`);
+  const bytes = new Uint8Array(size);
+  const view = new DataView(bytes.buffer);
+  const ascii = (at2, text) => {
+    for (let i2 = 0; i2 < text.length; i2++) bytes[at2 + i2] = text.charCodeAt(i2);
+  };
+  bytes.set(music.subarray(0, 4));
+  bytes[2] &= ~2;
+  const xing = 4 + (mono ? 17 : 32);
+  ascii(xing, "Info");
+  view.setUint32(xing + 4, 15);
+  view.setUint32(xing + 8, frames);
+  view.setUint32(xing + 12, size + music.length);
+  for (let i2 = 0; i2 < 100; i2++) bytes[xing + 16 + i2] = Math.floor(i2 * 256 / 100);
+  const lame = xing + 120;
+  ascii(lame, "LAME3.100");
+  bytes[lame + 9] = 1;
+  bytes[lame + 20] = Math.min(bitrate, 255);
+  bytes[lame + 21] = ENCODER_DELAY >> 4;
+  bytes[lame + 22] = (ENCODER_DELAY & 15) << 4 | padding >> 8;
+  bytes[lame + 23] = padding & 255;
+  view.setUint32(lame + 28, size + music.length);
+  view.setUint16(lame + 32, crcOf(music));
+  view.setUint16(lame + 34, crcOf(bytes.subarray(0, lame + 34)));
+  return bytes;
+}
+
+// src/host/LossyEncoder.js
+var VORBIS_QUALITY = Object.freeze({ 128: 4, 192: 6, 256: 8, 320: 9 });
+var SETTINGS = {
+  mp3: { mimeType: "audio/mpeg", settings: (bitrate) => ({ bitrate }) },
+  // The number tells streams in one file apart, and there is one. Left out it is random, and no two exports would be alike.
+  ogg: { mimeType: "audio/ogg", settings: (bitrate) => ({ vbrQuality: VORBIS_QUALITY[bitrate], oggSerialNo: 1 }) }
+};
+var STRETCH2 = 65536;
+async function encodeLossy(channels, sampleRate, { type, bitrate, module, signal }) {
+  const { mimeType, settings } = SETTINGS[type];
+  const frames = channels[0].length;
+  if (channels.some((channel) => channel.length !== frames)) throw new Error("every channel must be the same length");
+  const encoder3 = await w(mimeType, module);
+  encoder3.configure({ sampleRate, channels: channels.length, ...settings(bitrate) });
+  const pieces = [];
+  for (let start = 0; start < frames; start += STRETCH2) {
+    if (start > 0) await pause();
+    signal?.throwIfAborted();
+    pieces.push(encoder3.encode(channels.map((channel) => channel.subarray(start, start + STRETCH2))).slice());
+  }
+  pieces.push(encoder3.finalize().slice());
+  const music = new Uint8Array(await new Blob(pieces).arrayBuffer());
+  if (type !== "mp3") return music;
+  const info = infoFrame(music, frames);
+  const file = new Uint8Array(info.length + music.length);
+  file.set(info);
+  file.set(music, info.length);
+  return file;
+}
+
 // web/app/RenderedAudio.js
 var channelsOf = (buffer) => Array.from({ length: buffer.numberOfChannels }, (_2, i2) => buffer.getChannelData(i2));
 var wavOf = (buffer, options) => encodeWav(channelsOf(buffer), buffer.sampleRate, options);
-var MEDIA_TYPES = Object.freeze({ wav: "audio/wav", flac: "audio/flac", aiff: "audio/aiff" });
-async function fileOf(rendered, format, { signal } = {}) {
+var MEDIA_TYPES = Object.freeze({ wav: "audio/wav", flac: "audio/flac", aiff: "audio/aiff", mp3: "audio/mpeg", ogg: "audio/ogg" });
+async function fileOf(rendered, format, { signal, encoders }) {
   const prepared = prepareExport(rendered, format);
   if (prepared.levels.nonFinite) throw new Error("The render contains non-finite samples");
-  const { bitDepth: bits, dither } = format;
+  const { bitDepth: bits, dither, bitrate, fileType: type } = format;
   const { buffer } = prepared;
+  const lossy = () => encodeLossy(channelsOf(buffer), buffer.sampleRate, { type, bitrate, module: encoders[type], signal });
   const bytes = await {
     wav: () => wavOf(buffer, { float: bits === 32, bits, dither }),
     flac: () => encodeFlac(channelsOf(buffer), buffer.sampleRate, { bits, dither, signal }),
-    aiff: () => encodeAiff(channelsOf(buffer), buffer.sampleRate, { bits, dither })
-  }[format.fileType]();
+    aiff: () => encodeAiff(channelsOf(buffer), buffer.sampleRate, { bits, dither }),
+    mp3: lossy,
+    ogg: lossy
+  }[type]();
   return { ...prepared, bytes };
 }
 function between2(buffer, seconds, endSeconds = buffer.length / buffer.sampleRate) {
@@ -28511,8 +28860,9 @@ function formatFields(document2, format, { withLevel = true, legend: words2 = "F
     for (const [key, x2] of Object.entries({ min, max, step, value: value2 })) input.setAttribute(key, x2);
     return row(words3, input);
   };
-  const type = choice("fileType", "Type", FILE_TYPES.map((t) => [t, { wav: "WAV", flac: "FLAC, the same sound in a smaller file", aiff: "AIFF, for programs that want one" }[t]]), format.fileType);
+  const type = choice("fileType", "Type", FILE_TYPES.map((t) => [t, { wav: "WAV", flac: "FLAC, the same sound in a smaller file", aiff: "AIFF, for programs that want one", mp3: "MP3, small and plays anywhere", ogg: "Ogg Vorbis, small, and better than an MP3 of its size" }[t]]), format.fileType);
   const bits = choice("bitDepth", "Bit depth", BIT_DEPTHS.map((n2) => [String(n2), n2 === 32 ? "32 bit float" : `${n2} bit`]), String(format.bitDepth));
+  const bitrate = choice("bitrate", "Bitrate", BITRATES.map((n2) => [String(n2), `${n2} kbit/s`]), String(format.bitrate));
   const box = document2.createElement("input");
   Object.assign(box, { type: "checkbox", name: "dither", checked: format.dither });
   const dither = row("Dither, for a cleaner fade to silence", box);
@@ -28533,11 +28883,22 @@ function formatFields(document2, format, { withLevel = true, legend: words2 = "F
   };
   const [most, float] = ["24", "32"].map((n2) => [...bits.control.options].find((o2) => o2.value === n2));
   const typed = ({ control }) => control.value.trim() === "" ? NaN : Number(control.value);
+  const asProject = rate.control.options[0];
+  const tooFast = [...rate.control.options].filter((o2) => Number(o2.value) > 48e3);
   const update = () => {
-    float.hidden = float.disabled = type.control.value !== "wav";
+    const fileType = type.control.value;
+    const lossy = LOSSY.includes(fileType);
+    float.hidden = float.disabled = !lossy && fileType !== "wav";
     if (float.disabled && bits.control.value === "32") most.selected = true;
     show(level, withLevel);
-    show(dither, bits.control.value === "16");
+    show(bits, !lossy);
+    show(bitrate, lossy);
+    show(dither, !lossy && bits.control.value === "16");
+    const mp3 = fileType === "mp3";
+    for (const option of tooFast) option.hidden = option.disabled = mp3;
+    if (mp3 && Number(rate.control.value) > 48e3) asProject.selected = true;
+    const written = rateOf({ fileType, sampleRate: null }, format.projectRate);
+    asProject.textContent = written === format.projectRate ? `${kilohertz(written)}, as the project` : `${kilohertz(written)}, the most an MP3 has`;
     show(target2, level.control.value === "loudness");
     show(ceiling, level.control.value !== "none");
     show(tail, whole);
@@ -28559,6 +28920,7 @@ function formatFields(document2, format, { withLevel = true, legend: words2 = "F
         fileType: type.control.value,
         bitDepth,
         dither: bitDepth === 16 && box.checked,
+        bitrate: Number(bitrate.control.value),
         sampleRate: rate.control.value === "" ? null : Number(rate.control.value),
         channels: Number(channels.control.value),
         ...withLevel ? { normalize: normalize2 } : {},
@@ -28933,11 +29295,12 @@ function createStems(ctx2, { render, alone, loopRange, baseName, download, showP
     if (expectedRevision !== void 0 && expectedRevision !== d2.project.revision) throw new Error("Stale project revision");
     const range = loopRange(d2.project);
     const chosen = chosenFrom(d2, trackIds);
+    const encoders = await encodersFor(ctx2.document, [format]);
     const snapshot = await captureRenderSnapshot(d2);
     const entries = [];
     const silent = await renderEach(chosen, { besideMix: true, range, snapshot, tailSeconds: format.tailSeconds }, async ({ label, buffer, trackLatencySeconds, mixLatencySeconds }) => {
       const name3 = `${String(entries.length + 1).padStart(2, "0")}-${label.replace(/[^\w.-]+/g, "-")}.${format.fileType}`;
-      const { bytes, levels } = await fileOf(held(buffer, Math.round((mixLatencySeconds - trackLatencySeconds) * buffer.sampleRate)), format);
+      const { bytes, levels } = await fileOf(held(buffer, Math.round((mixLatencySeconds - trackLatencySeconds) * buffer.sampleRate)), format, { encoders });
       entries.push({ name: name3, bytes, over: format.bitDepth !== 32 && levels.peakDbFS > 0 });
     });
     const zip = writeZip(entries);
@@ -29031,13 +29394,13 @@ var WILDCARDS = Object.freeze({
 var cleanName = (text) => text.replace(/[^\p{L}\p{N}._-]+/gu, "-").replace(/-{2,}/g, "-").replace(/^[-.]+|[-.]+$/g, "");
 var dateName = (date) => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((n2) => String(n2).padStart(2, "0")).join("-");
 function fileNames(pattern, files) {
-  const unknown = (pattern.match(/\$[a-z]*/gi) ?? []).find((w) => !Object.hasOwn(WILDCARDS, w));
+  const unknown = (pattern.match(/\$[a-z]*/gi) ?? []).find((w2) => !Object.hasOwn(WILDCARDS, w2));
   if (unknown !== void 0) throw new Error(`no such wildcard: ${unknown}. There are ${Object.keys(WILDCARDS).join(", ")}`);
   const digits = Math.max(2, String(files.length).length);
   const taken = /* @__PURE__ */ new Set();
   return files.map((values2, i2) => {
     const all = { ...values2, filenumber: String(i2 + 1).padStart(digits, "0") };
-    const parts = pattern.trim().split("/").map((part) => cleanName(part.replace(/\$[a-z]+/g, (w) => all[w.slice(1)])));
+    const parts = pattern.trim().split("/").map((part) => cleanName(part.replace(/\$[a-z]+/g, (w2) => all[w2.slice(1)])));
     if (parts.includes("")) throw new Error(`The pattern leaves file ${i2 + 1} without a name.`);
     const name2 = `${parts.join("/")}.${values2.ending}`;
     const key = name2.normalize("NFC").toLowerCase();
@@ -29133,7 +29496,7 @@ function chooseBatch(document2, { parts, sources, format, fileFormats, pattern, 
   fields.element.append(element("p", { textContent: "Level is for files of the mix. A track is as it leaves its fader, so the tracks still add up." }));
   const own = ownFormats(document2, { fileFormats, common: () => ({ ...format, ...fields.read() }) });
   const typed = element("input", { type: "text", name: "pattern", required: true, maxLength: MOST_PATTERN, value: pattern, autocomplete: "off", spellcheck: false });
-  const wildcards = element("p", { id: "export-batch-wildcards", textContent: `${Object.entries(WILDCARDS).map(([w, means]) => `${w} is ${means}`).join(", ")}. A slash makes a folder.` });
+  const wildcards = element("p", { id: "export-batch-wildcards", textContent: `${Object.entries(WILDCARDS).map(([w2, means]) => `${w2} is ${means}`).join(", ")}. A slash makes a folder.` });
   const preview = element("p", { id: "export-batch-names" });
   typed.setAttribute("aria-describedby", "export-batch-names export-batch-wildcards");
   const naming = element("fieldset", { className: "render-format render-names" }, element("legend", { textContent: "Names" }), element("label", {}, "Pattern", typed), preview, wildcards);
@@ -29365,6 +29728,7 @@ function createBatch(ctx2, { render, alone, loopRange, namedRegions, stemTracks,
     const { signal } = controller;
     const progress = showProgress(ctx2.document, count(files.length, "file"), "Export several", { cancel: () => controller.abort(), by });
     try {
+      const encoders = await encodersFor(ctx2.document, files.map((f2) => f2.format));
       const snapshot = await captureRenderSnapshot(d2, signal);
       const timing = d2.transport();
       const untilBeat = Math.max(...files.map((f2) => f2.part.range?.toBeat ?? 0));
@@ -29396,7 +29760,7 @@ function createBatch(ctx2, { render, alone, loopRange, namedRegions, stemTracks,
             continue;
           }
           try {
-            written.set(file, await fileOf(part, file.format, { signal }));
+            written.set(file, await fileOf(part, file.format, { signal, encoders }));
           } catch (error2) {
             throw new Error(`${file.name}: ${error2.message}`);
           }
@@ -29425,6 +29789,7 @@ function createBatch(ctx2, { render, alone, loopRange, namedRegions, stemTracks,
           name: name3,
           fileType: format2.fileType,
           bitDepth: format2.bitDepth,
+          bitrate: format2.bitrate,
           sampleRate: buffer.sampleRate,
           channels: buffer.numberOfChannels,
           seconds: buffer.length / buffer.sampleRate,
@@ -29619,6 +29984,7 @@ function createBounce(ctx2, { download = defaultDownload, bounceFn = bounce, sho
         cancel: () => controller.abort(),
         by
       });
+      const encoders = await encodersFor(ctx2.document, [format]);
       const { buffer: rendered, errors } = await render({
         range,
         exactRange: Boolean(range),
@@ -29630,7 +29996,7 @@ function createBounce(ctx2, { download = defaultDownload, bounceFn = bounce, sho
       });
       if (ctx2.dispatcher.project !== project || project.revision !== revision) throw new Error("The project changed during mix export");
       if (errors.length) throw new Error(errors.join(". "));
-      const { buffer, bytes, levels, gainDb, shortByDb } = await fileOf(rendered, format, { signal });
+      const { buffer, bytes, levels, gainDb, shortByDb } = await fileOf(rendered, format, { signal, encoders });
       download(bytes, name2, MEDIA_TYPES[format.fileType]);
       const { integratedLufs, truePeakDbTP } = levels.loudness;
       const message = [
@@ -29644,7 +30010,7 @@ function createBounce(ctx2, { download = defaultDownload, bounceFn = bounce, sho
       ].join(", ") + (shortByDb > 0.05 ? `. That is ${shortByDb.toFixed(1)} dB quieter than asked for, to keep the peak under ${format.ceilingDbTP} dBTP` : "") + (format.bitDepth !== 32 && levels.peakDbFS > 0 ? ". It is over full scale, so the loudest peaks are cut off" : "");
       progress.finish(message, buffer);
       log2(message, "ok");
-      return { bytes, name: name2, revision, frames: buffer.length, sampleRate: buffer.sampleRate, fileType: format.fileType, bitDepth: format.bitDepth, channels: buffer.numberOfChannels, gainDb, shortByDb, levels };
+      return { bytes, name: name2, revision, frames: buffer.length, sampleRate: buffer.sampleRate, fileType: format.fileType, bitDepth: format.bitDepth, bitrate: format.bitrate, channels: buffer.numberOfChannels, gainDb, shortByDb, levels };
     } catch (error2) {
       if (signal.aborted) {
         progress.finish("Render cancelled.");
@@ -30596,17 +30962,17 @@ var lava = {
       const size = b2.size * (0.8 + 0.3 * b2.swollen);
       return [b2.home + b2.sway * Math.sin(0.7 * b2.at + b2.phase), 0.95 * Math.sin(b2.at), size * size];
     });
-    for (let row = 0, g = 0; row < down; row++) {
+    for (let row = 0, g2 = 0; row < down; row++) {
       const y2 = row / (down - 1) * 2 - 1;
-      for (let column = 0; column < across; column++, g += 2) {
+      for (let column = 0; column < across; column++, g2 += 2) {
         const x2 = (column / (across - 1) * 2 - 1) * pen.wide;
         let height = 0;
         for (const [bx, by, square] of places) height += square / ((x2 - bx) ** 2 + (y2 - by) ** 2 + 4e-3);
         const inside2 = Math.min(1, Math.max(0, (height - 0.7) / 0.5));
         const deep = Math.log(height + 0.01);
         const line2 = 0.5 + 0.5 * Math.cos(TAU * (1.3 * deep - cast.run));
-        cast.grid[g] = inside2 * (0.12 + 0.88 * line2 ** 3) + 0.05 * line2 * (1 - inside2);
-        cast.grid[g + 1] = 0.35 * deep;
+        cast.grid[g2] = inside2 * (0.12 + 0.88 * line2 ** 3) + 0.05 * line2 * (1 - inside2);
+        cast.grid[g2 + 1] = 0.35 * deep;
       }
     }
     pen.field(cast.grid, across, down, 0.14);
@@ -30821,13 +31187,13 @@ var mountain = {
       const cv = Math.cos(N2 * v2);
       const du = Math.cos(M2 * u2);
       const dv = Math.cos(M2 * v2);
-      const w = cu * dv + sign * du * cv;
-      const moving = Math.min(1, Math.abs(w));
+      const w2 = cu * dv + sign * du * cv;
+      const moving = Math.min(1, Math.abs(w2));
       const wu = -N2 * Math.sin(N2 * u2) * dv - sign * M2 * Math.sin(M2 * u2) * cv;
       const wv = -M2 * cu * Math.sin(M2 * v2) - sign * N2 * du * Math.sin(N2 * v2);
       const far = jump + shake * moving;
-      const x2 = Math.abs(u2 - slide * w * wu + far * (random() - 0.5));
-      const y2 = Math.abs(v2 - slide * w * wv + far * (random() - 0.5));
+      const x2 = Math.abs(u2 - slide * w2 * wu + far * (random() - 0.5));
+      const y2 = Math.abs(v2 - slide * w2 * wv + far * (random() - 0.5));
       sand[i2] = x2 > 1 ? 2 - x2 : x2;
       sand[i2 + 1] = y2 > 1 ? 2 - y2 : y2;
       pen.dot((sand[i2] * 2 - 1) * pen.wide * 0.97, (sand[i2 + 1] * 2 - 1) * 0.95, moving, 0.22);
@@ -31113,13 +31479,13 @@ function createVisualiser({ width, height, look, seed = 1, after = null }) {
   function bend(dt2) {
     const fade = current.keep ** dt2;
     const share = dt2 * 30;
-    for (let row = 0, g = 0; row < rows; row++) {
-      for (let column = 0; column < columns; column++, g += 2) {
+    for (let row = 0, g2 = 0; row < rows; row++) {
+      for (let column = 0; column < columns; column++, g2 += 2) {
         const x2 = (column * CELL - width / 2) / half;
         const y2 = (row * CELL - half) / half;
         mover.bend(x2, y2, Math.hypot(x2, y2), Math.atan2(y2, x2), moment, from);
-        grid2[g] = (x2 + (from[0] - x2) * share) * half + width / 2;
-        grid2[g + 1] = (y2 + (from[1] - y2) * share) * half + half;
+        grid2[g2] = (x2 + (from[0] - x2) * share) * half + width / 2;
+        grid2[g2 + 1] = (y2 + (from[1] - y2) * share) * half + half;
       }
     }
     const right = width - 1.001;
@@ -31223,12 +31589,12 @@ function createVisualiser({ width, height, look, seed = 1, after = null }) {
       for (let i2 = left; i2 <= right; i2++) {
         const dx = cx + i2 - x2;
         const dy = cy + j - y2;
-        const w = bright * Math.max(0, 1 - (dx * dx + dy * dy) / (2.25 * dot * dot));
-        if (w === 0) continue;
+        const w2 = bright * Math.max(0, 1 - (dx * dx + dy * dy) / (2.25 * dot * dot));
+        if (w2 === 0) continue;
         const p = ((cy + j) * width + cx + i2) * 3;
-        next[p] += colour[0] * w;
-        next[p + 1] += colour[1] * w;
-        next[p + 2] += colour[2] * w;
+        next[p] += colour[0] * w2;
+        next[p + 1] += colour[1] * w2;
+        next[p + 2] += colour[2] * w2;
       }
     }
   }
@@ -31299,10 +31665,10 @@ function createVisualiser({ width, height, look, seed = 1, after = null }) {
           const under = gains[below + k] + (gains[below + beside] - gains[below + k]) * across;
           const full = 255 * (over + (under - over) * down);
           const r = next[i2] * exposure;
-          const g = next[i2 + 1] * exposure;
+          const g2 = next[i2 + 1] * exposure;
           const b2 = next[i2 + 2] * exposure;
           pixels[o2] = full * r / (0.6 + r);
-          pixels[o2 + 1] = full * g / (0.6 + g);
+          pixels[o2 + 1] = full * g2 / (0.6 + g2);
           pixels[o2 + 2] = full * b2 / (0.6 + b2);
           if (channels === 4) pixels[o2 + 3] = 255;
         }
@@ -32134,6 +32500,11 @@ var ICONS = Object.freeze({
   tap: "M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z",
   click: "M9.5 2h5l4.5 20H5L9.5 2zm2.4 2L8.2 20h7.6L12.1 4zM11 8h2v8h-2z",
   midiIn: "M4 5h16v14H4V5zm2 2v10h2.2v-4H9V7H6zm4.2 0v6H11v4h2v-4h.8V7h-3.6zm5 0v6h.8v4h2V7h-2.8z",
+  // The parts of a song on the simple page: a drum with its sticks, a low wave, three notes together and one note.
+  partDrums: "M3.4 2.2l1.2-1.4 6 5.2H9zM20.6 2.2l-1.2-1.4-6 5.2H15zM12 7c-5 0-9 1.3-9 3v8c0 1.7 4 3 9 3s9-1.3 9-3v-8c0-1.7-4-3-9-3zm0 4.2c-3.7 0-6.2-.8-6.9-1.2.7-.4 3.2-1.2 6.9-1.2s6.2.8 6.9 1.2c-.7.4-3.2 1.2-6.9 1.2z",
+  partBass: "M2 13c0-4 2-7 5-7s4.500 3 5 6 1.500 4 3 4 3-1.700 3-5h4c0 5-3 9-7 9s-5.700-3-6.500-7C8 11 7.700 10 7 10s-1 1-1 3z",
+  partChords: "M4 4h16v4H4zM4 10h16v4H4zM4 16h16v4H4z",
+  partTune: "M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z",
   mic: "M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z",
   midiExport: "M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z",
   midiImport: "M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z",
@@ -32370,7 +32741,8 @@ function createHandoff({ indexedDB = globalThis.indexedDB, now = () => Date.now(
 }
 
 // web/app/Carry.js
-function createCarry(ctx2, { self: self2, offerText }) {
+function createCarry(ctx2, { self: self2, offerText, open = (bytes) => ctx2.sessions.openBytes(bytes), before = async () => {
+} }) {
   const { document: document2, $: $3, log: log2 } = ctx2;
   let handoff = null;
   async function store() {
@@ -32385,6 +32757,7 @@ function createCarry(ctx2, { self: self2, offerText }) {
   async function leave(href) {
     if (ctx2.dispatcher && ctx2.dispatcher.project.nodes.length > 0) log2("Taking your piece with you...");
     try {
+      await before();
       const d2 = ctx2.dispatcher;
       if (d2 && d2.project.nodes.length > 0) {
         const packed = await ctx2.sessions.pack();
@@ -32420,7 +32793,7 @@ function createCarry(ctx2, { self: self2, offerText }) {
           log2("the piece is no longer there", "error");
           return;
         }
-        await ctx2.sessions.openBytes(piece.bytes);
+        await open(piece.bytes);
       } catch (error2) {
         log2(error2.message, "error");
       }
@@ -35900,7 +36273,9 @@ var HOST_CONFIG_KEYS = Object.freeze({
   // forgotten, so a piece left over from last week is not offered as if it were what was just open.
   handoffMinutes: "a whole number of minutes, at least 1",
   // How often the studio page keeps a recovery copy of the open session, when it has changed (src/host/Recovery.js).
-  recoverySeconds: "a whole number of seconds, at least 1"
+  recoverySeconds: "a whole number of seconds, at least 1",
+  // How long after the last change the simple page keeps the open song (web/app/Songs.js).
+  songSaveMs: "a whole number of milliseconds, at least 1"
 });
 var BOOLEAN_KEYS = /* @__PURE__ */ new Set(["alignTracks"]);
 function readHostConfig(json) {
@@ -36520,7 +36895,7 @@ function sessionTools({ dispatcher, catalogue, loadPlugin, openCollection, curso
           return ok({
             label: collection.label,
             comment: collection.comment ?? null,
-            warnings: warnings.map((w) => w.message),
+            warnings: warnings.map((w2) => w2.message),
             members: members.map((m2) => m2.ok ? { iri: m2.iri, label: m2.profile.label, ok: true, notes: m2.notes } : { iri: m2.iri, label: m2.listedLabel, ok: false, step: m2.step, message: m2.message })
           });
         } catch (error2) {
@@ -37187,36 +37562,6 @@ function closeAutomation(project, { fromBeat, toBeat, trackIds }, { transport: t
   });
 }
 
-// src/model/Scale.js
-var SCALES = Object.freeze({
-  major: [0, 2, 4, 5, 7, 9, 11],
-  minor: [0, 2, 3, 5, 7, 8, 10],
-  dorian: [0, 2, 3, 5, 7, 9, 10],
-  mixolydian: [0, 2, 4, 5, 7, 9, 10],
-  majorPentatonic: [0, 2, 4, 7, 9],
-  minorPentatonic: [0, 3, 5, 7, 10],
-  blues: [0, 3, 5, 6, 7, 10]
-});
-var SCALE_NAMES = Object.freeze(Object.keys(SCALES));
-function degrees(root, scale) {
-  if (!Number.isInteger(root) || root < 0 || root > 11) throw new Error(`root must be a whole number from 0 to 11: ${root}`);
-  const steps = SCALES[scale];
-  if (!steps) throw new Error(`no such scale: ${scale}; use one of ${SCALE_NAMES.join(", ")}`);
-  return steps.map((step) => (step + root) % 12);
-}
-function inScale(pitch, root, scale) {
-  return degrees(root, scale).includes((pitch % 12 + 12) % 12);
-}
-function snapPitch(pitch, root, scale) {
-  const set = new Set(degrees(root, scale));
-  for (let distance = 0; distance <= 12; distance++) {
-    for (const candidate of [pitch - distance, pitch + distance]) {
-      if (candidate >= 0 && candidate <= 127 && set.has(candidate % 12)) return candidate;
-    }
-  }
-  throw new Error(`no pitch of the scale near ${pitch}`);
-}
-
 // src/model/NoteTransform.js
 function quantize(notes, { grid: grid2, strength = 1, ends: ends2 = false } = {}) {
   if (!(Number.isFinite(grid2) && grid2 > 0)) throw new Error(`grid must be a number of beats above zero: ${grid2}`);
@@ -37857,7 +38202,7 @@ function graphTools({ dispatcher }) {
           ...highNote === void 0 ? {} : { highNote }
         };
         const result = dispatcher.apply([change2]);
-        return result.ok ? ok({ revision: result.revision, connection: result.results[0] }) : failed(result.message, { kind: result.kind });
+        return result.ok ? ok({ revision: result.revision, connection: result.results[0], ...result.warnings ? { warnings: result.warnings } : {} }) : failed(result.message, { kind: result.kind });
       }
     },
     {
@@ -38135,10 +38480,11 @@ function graphTools({ dispatcher }) {
 var RENDER_MODES = Object.freeze(["freeze", "unfreeze", "replace", "adjacent", "consolidate"]);
 var LEVELS_SECONDS = Object.freeze({ usual: 3, most: 20 });
 var FORMAT_PROPERTIES = {
-  fileType: { type: "string", enum: [...FILE_TYPES], description: `${EXPORT_FORMAT.fileType} when left out. flac holds the same samples in fewer bytes, and aiff the same ones for a program that wants it, both at 16 or 24 bits` },
-  bitDepth: { type: "integer", enum: [...BIT_DEPTHS], description: `${EXPORT_FORMAT.bitDepth} when left out. 32 is float, for wav, which holds peaks above full scale` },
+  fileType: { type: "string", enum: [...FILE_TYPES], description: `${EXPORT_FORMAT.fileType} when left out. flac holds the same samples in fewer bytes, and aiff the same ones for a program that wants it, both at 16 or 24 bits. mp3 and ogg (Ogg Vorbis) are small and leave some of the sound out: use them to share a mix, not to work on it further` },
+  bitDepth: { type: "integer", enum: [...BIT_DEPTHS], description: `${EXPORT_FORMAT.bitDepth} when left out. 32 is float, for wav, which holds peaks above full scale. Nothing for mp3 and ogg` },
+  bitrate: { type: "integer", enum: [...BITRATES], description: `For mp3 and ogg, in kbit/s: ${EXPORT_FORMAT.bitrate} when left out. An ogg is about that in stereo, and less in mono` },
   dither: { type: "boolean", description: "For 16 bits only: a faint steady hiss in place of the error of rounding" },
-  sampleRate: { type: "integer", enum: [...SAMPLE_RATES], description: "Converted after the render. The rate the project plays at when left out" },
+  sampleRate: { type: "integer", enum: [...SAMPLE_RATES], description: "Converted after the render. The rate the project plays at when left out. An mp3 is at most 48000" },
   channels: { type: "integer", enum: [1, 2], description: "1 is both sides averaged" },
   normalize: { type: "string", enum: [...NORMALIZE], description: "loudness brings it to targetLufs and peak brings its true peak to ceilingDbTP, with one gain for the whole file and no limiter" },
   targetLufs: { type: "number", minimum: -40, maximum: -5, description: `For loudness: ${EXPORT_FORMAT.targetLufs} when left out` },
@@ -38314,7 +38660,7 @@ function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems
     },
     {
       name: "audio_export_mix",
-      description: "Render the stereo mix of the whole project, time selection, or a named region and download a WAV, FLAC or AIFF in the paired browser. Without options it is a 16 bit stereo WAV at the level of the mix. The result has the levels of the file, with integrated loudness in LUFS and true peak, the gainDb that normalize gave it, and shortByDb, how far under targetLufs the peak ceiling kept it.",
+      description: "Render the stereo mix of the whole project, time selection, or a named region and download a WAV, FLAC, AIFF, MP3 or OGG in the paired browser. Without options it is a 16 bit stereo WAV at the level of the mix. The result has the levels of the file, with integrated loudness in LUFS and true peak, the gainDb that normalize gave it, and shortByDb, how far under targetLufs the peak ceiling kept it.",
       inputSchema: {
         type: "object",
         properties: {
@@ -38338,13 +38684,13 @@ function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems
     },
     {
       name: "audio_export_several",
-      description: "Render several WAV, FLAC or AIFF files and download them in one ZIP in the paired browser: each of parts, of each of sources, named by pattern. Quicker than one export each, since every source is rendered once and cut. The options for the file are those of audio_export_mix. normalize sets each file of the mix by itself and leaves tracks as they leave their faders. Returns each file with its length and levels, and in silent the names of those of a track with no sound there, which are left out.",
+      description: "Render several WAV, FLAC, AIFF, MP3 or OGG files and download them in one ZIP in the paired browser: each of parts, of each of sources, named by pattern. Quicker than one export each, since every source is rendered once and cut. The options for the file are those of audio_export_mix. normalize sets each file of the mix by itself and leaves tracks as they leave their faders. Returns each file with its length and levels, and in silent the names of those of a track with no sound there, which are left out.",
       inputSchema: {
         type: "object",
         properties: {
           parts: { type: "array", minItems: 1, items: { type: "string" }, description: "Region ids, project for the whole of it and loop for the time selection. Every region when left out" },
           sources: { type: "array", minItems: 1, items: { type: "string" }, description: "mix, and track ids. The mix when left out" },
-          pattern: { type: "string", description: `The name of each file, without its ending. A slash makes a folder. ${FILE_PATTERN} when left out. ${Object.entries(WILDCARDS).map(([w, means]) => `${w} is ${means}`).join(", ")}` },
+          pattern: { type: "string", description: `The name of each file, without its ending. A slash makes a folder. ${FILE_PATTERN} when left out. ${Object.entries(WILDCARDS).map(([w2, means]) => `${w2} is ${means}`).join(", ")}` },
           fileFormats: {
             type: "array",
             description: "Files written otherwise than the rest, each named by its part and source, with only the options that are different",
@@ -38371,7 +38717,7 @@ function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems
     },
     {
       name: "audio_export_stems",
-      description: "Render tracks to a ZIP of stems, a WAV, FLAC or AIFF each, taken at the fader and before the master, and request a download in the paired browser. Without trackIds they are the tracks that play straight to the master and are not muted, which add up to the mix: a bus holds what feeds it. Returns the filename, the entry names, any track that was silent and so left out, the revision, and in overFullScale the files whose loudest peaks are cut off, which bitDepth 32 avoids.",
+      description: "Render tracks to a ZIP of stems, a WAV, FLAC, AIFF, MP3 or OGG each, taken at the fader and before the master, and request a download in the paired browser. Without trackIds they are the tracks that play straight to the master and are not muted, which add up to the mix: a bus holds what feeds it. Returns the filename, the entry names, any track that was silent and so left out, the revision, and in overFullScale the files whose loudest peaks are cut off, which bitDepth 32 avoids.",
       inputSchema: {
         type: "object",
         properties: { trackIds: { type: "array", minItems: 1, items: { type: "string" } }, expectedRevision: { type: "integer" }, ...STEM_FORMAT }
@@ -38558,7 +38904,7 @@ function performanceTools({ dispatcher, onPlay, onStop, onPanic, launcher, reel,
     },
     {
       name: "transport_configure",
-      description: "Set the tempo, time signature or loop.",
+      description: "Set the tempo, time signature, loop or key. The key is what the note roll and the grids of the simple page go by, `{ root, scale }` with root in semitones above C, or null for none. It moves no notes.",
       inputSchema: {
         type: "object",
         properties: {
@@ -38566,13 +38912,18 @@ function performanceTools({ dispatcher, onPlay, onStop, onPanic, launcher, reel,
           beatsPerBar: { type: "integer" },
           loopStart: { type: "number" },
           loopEnd: { type: "number" },
-          loopEnabled: { type: "boolean" }
+          loopEnabled: { type: "boolean" },
+          key: {
+            type: ["object", "null"],
+            required: ["root", "scale"],
+            properties: { root: { type: "integer", minimum: 0, maximum: 11 }, scale: { type: "string", enum: [...SCALE_NAMES] } }
+          }
         }
       },
-      async handler({ tempo, ...rest } = {}) {
+      async handler({ tempo, key, ...rest } = {}) {
         const change2 = { op: "setTransport", ...rest };
         if (tempo !== void 0) change2.tempoPoints = [{ atBeat: 0, bpm: tempo }];
-        const result = dispatcher.apply([change2]);
+        const result = dispatcher.apply([...key !== void 0 && Object.keys(change2).length === 1 ? [] : [change2], ...key === void 0 ? [] : [{ op: "setKey", key }]]);
         return result.ok ? ok({ revision: result.revision }) : failed(result.message);
       }
     },
@@ -38588,6 +38939,7 @@ function performanceTools({ dispatcher, onPlay, onStop, onPanic, launcher, reel,
           errors: compiled.errors,
           compensation: compiled.compensation,
           loopDelays: compiled.loopDelays,
+          unheardLoops: compiled.unheardLoops,
           totalLatencyFrames: compiled.totalLatency,
           nodes: dispatcher.project.nodes.map((n2) => {
             const entry = dispatcher.engineNode(n2.id);
@@ -40768,10 +41120,10 @@ var spokenValue = (port, value2) => {
 var CRAMPED_OVERLAP = 0.25;
 var MIN_TARGET = 44;
 function overlapFraction(a2, b2) {
-  const w = Math.min(a2.right, b2.right) - Math.max(a2.left, b2.left);
+  const w2 = Math.min(a2.right, b2.right) - Math.max(a2.left, b2.left);
   const h2 = Math.min(a2.bottom, b2.bottom) - Math.max(a2.top, b2.top);
-  if (w <= 0 || h2 <= 0) return 0;
-  return w * h2 / Math.min(a2.width * a2.height, b2.width * b2.height);
+  if (w2 <= 0 || h2 <= 0) return 0;
+  return w2 * h2 / Math.min(a2.width * a2.height, b2.width * b2.height);
 }
 function contentWidth(element) {
   const view = element?.ownerDocument?.defaultView;
@@ -40937,7 +41289,7 @@ function createSkinPanel(document2, skin, onChange, { scope, measure: measure2 =
       render(port.symbol, (v2) => {
         const index = Math.max(0, steps ? steps.indexOf(v2) : Math.round(v2 - port.minimum));
         input.value = String(index);
-        groups.forEach((g, i2) => g.setAttribute("display", i2 === index ? "inline" : "none"));
+        groups.forEach((g2, i2) => g2.setAttribute("display", i2 === index ? "inline" : "none"));
         input.setAttribute("aria-valuetext", port.scalePoints?.[index]?.label ?? String(valueOf(index)));
       });
     }
@@ -40966,11 +41318,11 @@ function createSkinPanel(document2, skin, onChange, { scope, measure: measure2 =
       if (!(width > 0) || known.length === 0) return;
       const scale = width / vw;
       const padded = known.map((h2) => {
-        const w = Math.max(MIN_TARGET, h2.width * scale);
+        const w2 = Math.max(MIN_TARGET, h2.width * scale);
         const t = Math.max(MIN_TARGET, h2.height * scale);
         const x2 = h2.x * scale;
         const y2 = h2.y * scale;
-        return { left: x2 - w / 2, right: x2 + w / 2, top: y2 - t / 2, bottom: y2 + t / 2, width: w, height: t };
+        return { left: x2 - w2 / 2, right: x2 + w2 / 2, top: y2 - t / 2, bottom: y2 + t / 2, width: w2, height: t };
       });
       cramped = padded.some((a2, i2) => padded.slice(i2 + 1).some((c3) => overlapFraction(a2, c3) > CRAMPED_OVERLAP));
       for (const fn of listeners) fn(cramped);
@@ -41623,7 +41975,7 @@ function createPanel(document2, profile, onChange, onLoadAsset, { scope = profil
     const groups = [];
     for (const port of ports) {
       if (port.group == null) continue;
-      const group = groups.find((g) => g.label === port.group);
+      const group = groups.find((g2) => g2.label === port.group);
       if (group) group.ports.push(port);
       else groups.push({ label: port.group, ports: [port] });
     }
@@ -46519,7 +46871,6 @@ function describeStart({ tunes, templates, run }) {
 }
 
 // src/ui/RollScale.js
-var KEYS = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 var words = (name2) => name2.replace(/([A-Z])/g, " $1").replace(/^./, (c3) => c3.toUpperCase());
 function createRollScale(document2, { onChange }) {
   const element = document2.createElement("div");
@@ -46544,7 +46895,7 @@ function createRollScale(document2, { onChange }) {
     return select;
   };
   const scale = make("roll-scale", "Scale", [["", "None"], ...SCALE_NAMES.map((name2) => [name2, words(name2)])]);
-  const key = make("roll-scale-key", "Key", KEYS.map((text, i2) => [String(i2), text]));
+  const key = make("roll-scale-key", "Key", KEY_NAMES.map((text, i2) => [String(i2), text]));
   const sync = () => {
     key.parentNode.hidden = scale.value === "";
   };
@@ -46555,6 +46906,12 @@ function createRollScale(document2, { onChange }) {
     /** The chosen scale as `{ root, scale }`, or null for none. */
     get current() {
       return scale.value === "" ? null : { root: Number(key.value), scale: scale.value };
+    },
+    /** Show a key, or none for null. */
+    set(chosen) {
+      [...scale.options].find((option) => option.value === (chosen?.scale ?? "")).selected = true;
+      if (chosen) [...key.options].find((option) => option.value === String(chosen.root)).selected = true;
+      sync();
     }
   };
 }
@@ -47234,7 +47591,7 @@ function noteAt(notes, pitch, beat) {
 // src/ui/RollPointer.js
 var same4 = (a2, b2) => a2.startBeat === b2.startBeat && a2.pitch === b2.pitch;
 var beatOf = (step) => step / STEPS_PER_BEAT;
-function attachRollPointer(grid2, { document: document2, g, now, onAudition, snap, draw: draw2, say: say2, send, remove, toggleChosen, where: where2 }) {
+function attachRollPointer(grid2, { document: document2, g: g2, now, onAudition, snap, draw: draw2, say: say2, send, remove, toggleChosen, where: where2 }) {
   let lastPress = null;
   const cellOf = (target2) => {
     const cell = target2?.closest?.("[data-step]");
@@ -47245,66 +47602,66 @@ function attachRollPointer(grid2, { document: document2, g, now, onAudition, sna
       const first4 = Math.min(from.step, to.step);
       const last = Math.max(from.step, to.step);
       const lengthBeats2 = first4 === last ? 1 : beatOf(last - first4 + 1);
-      return [...g.clip().notes, { startBeat: beatOf(first4), lengthBeats: lengthBeats2, pitch: snap(from.pitch), velocity: 100 }];
+      return [...g2.clip().notes, { startBeat: beatOf(first4), lengthBeats: lengthBeats2, pitch: snap(from.pitch), velocity: 100 }];
     }
     if (kind === "move") {
       const pitch = snap(Math.max(0, Math.min(127, note.pitch + to.pitch - from.pitch)));
       const startBeat = Math.max(0, note.startBeat + beatOf(to.step - from.step));
       if (pitch === note.pitch && startBeat === note.startBeat) return null;
-      return g.clip().notes.map((n2) => same4(n2, note) ? { ...n2, pitch, startBeat } : n2);
+      return g2.clip().notes.map((n2) => same4(n2, note) ? { ...n2, pitch, startBeat } : n2);
     }
     const lengthBeats = Math.max(beatOf(1), beatOf(to.step + 1) - note.startBeat);
     if (lengthBeats === note.lengthBeats) return null;
-    return g.clip().notes.map((n2) => same4(n2, note) ? { ...n2, lengthBeats } : n2);
+    return g2.clip().notes.map((n2) => same4(n2, note) ? { ...n2, lengthBeats } : n2);
   }
   function startBand(from) {
-    g.band = { from, to: from };
+    g2.band = { from, to: from };
     draw2();
     const over = (e) => {
       const at2 = cellOf(e.target);
-      if (!at2 || at2.pitch === g.band.to.pitch && at2.step === g.band.to.step) return;
-      g.band = { from, to: at2 };
+      if (!at2 || at2.pitch === g2.band.to.pitch && at2.step === g2.band.to.step) return;
+      g2.band = { from, to: at2 };
       draw2();
     };
     const release = () => {
       grid2.removeEventListener("pointerover", over);
       document2.removeEventListener("pointerup", up);
       document2.removeEventListener("pointercancel", cancel);
-      g.abandon = null;
+      g2.abandon = null;
     };
     const cancel = () => {
       release();
-      g.band = null;
+      g2.band = null;
       draw2();
     };
-    g.abandon = cancel;
+    g2.abandon = cancel;
     const up = () => {
       release();
-      const { from: a2, to: b2 } = g.band;
-      g.band = null;
+      const { from: a2, to: b2 } = g2.band;
+      g2.band = null;
       const low = Math.min(a2.pitch, b2.pitch);
       const high = Math.max(a2.pitch, b2.pitch);
       const first4 = beatOf(Math.min(a2.step, b2.step));
       const last = beatOf(Math.max(a2.step, b2.step) + 1);
-      g.chosen = new Set(g.clip().notes.filter((n2) => n2.pitch >= low && n2.pitch <= high && n2.startBeat < last && n2.startBeat + n2.lengthBeats > first4).map(keyOf3));
+      g2.chosen = new Set(g2.clip().notes.filter((n2) => n2.pitch >= low && n2.pitch <= high && n2.startBeat < last && n2.startBeat + n2.lengthBeats > first4).map(keyOf3));
       draw2();
-      say2(`${g.chosen.size} note${g.chosen.size === 1 ? "" : "s"} chosen`);
+      say2(`${g2.chosen.size} note${g2.chosen.size === 1 ? "" : "s"} chosen`);
     };
     grid2.addEventListener("pointerover", over);
     document2.addEventListener("pointerup", up);
     document2.addEventListener("pointercancel", cancel);
   }
   grid2.addEventListener("pointerdown", (event) => {
-    if (!g.clip() || event.button !== 0) return;
+    if (!g2.clip() || event.button !== 0) return;
     const from = cellOf(event.target);
     if (!from) return;
     event.preventDefault();
-    g.abandon?.();
-    const note = noteAt(g.clip().notes, from.pitch, beatOf(from.step));
+    g2.abandon?.();
+    const note = noteAt(g2.clip().notes, from.pitch, beatOf(from.step));
     if (note && event.shiftKey) {
-      g.cursor = { pitch: note.pitch, step: Math.round(note.startBeat * STEPS_PER_BEAT) };
+      g2.cursor = { pitch: note.pitch, step: Math.round(note.startBeat * STEPS_PER_BEAT) };
       toggleChosen(note);
-      document2.getElementById(`roll-${g.cursor.pitch}-${g.cursor.step}`)?.focus({ preventScroll: true });
+      document2.getElementById(`roll-${g2.cursor.pitch}-${g2.cursor.step}`)?.focus({ preventScroll: true });
       return;
     }
     if (!note && event.shiftKey) {
@@ -47320,11 +47677,11 @@ function attachRollPointer(grid2, { document: document2, g, now, onAudition, sna
     lastPress = note ? { note, at: at2 } : null;
     const lastStep = note ? Math.round((note.startBeat + note.lengthBeats) * STEPS_PER_BEAT) - 1 : null;
     const kind = !note ? "draw" : from.step === lastStep && note.lengthBeats > beatOf(1) ? "resize" : "move";
-    g.cursor = note ? { pitch: note.pitch, step: Math.round(note.startBeat * STEPS_PER_BEAT) } : { ...from };
+    g2.cursor = note ? { pitch: note.pitch, step: Math.round(note.startBeat * STEPS_PER_BEAT) } : { ...from };
     if (note) onAudition(note.pitch, note.velocity);
-    g.preview = kind === "draw" ? dragged("draw", from, from) : null;
+    g2.preview = kind === "draw" ? dragged("draw", from, from) : null;
     draw2();
-    document2.getElementById(`roll-${g.cursor.pitch}-${g.cursor.step}`)?.focus({ preventScroll: true });
+    document2.getElementById(`roll-${g2.cursor.pitch}-${g2.cursor.step}`)?.focus({ preventScroll: true });
     let to = from;
     const over = (e) => {
       const at3 = cellOf(e.target);
@@ -47332,36 +47689,36 @@ function attachRollPointer(grid2, { document: document2, g, now, onAudition, sna
       to = kind === "draw" ? { pitch: from.pitch, step: at3.step } : at3;
       const next = dragged(kind, from, to, note);
       if (kind === "move" && next && to.pitch !== from.pitch) onAudition(Math.max(0, Math.min(127, note.pitch + to.pitch - from.pitch)), note.velocity);
-      g.preview = next;
+      g2.preview = next;
       draw2();
     };
     const release = () => {
       grid2.removeEventListener("pointerover", over);
       document2.removeEventListener("pointerup", up);
       document2.removeEventListener("pointercancel", cancel);
-      g.abandon = null;
+      g2.abandon = null;
     };
     const cancel = () => {
       release();
-      g.preview = null;
+      g2.preview = null;
       draw2();
     };
-    g.abandon = cancel;
+    g2.abandon = cancel;
     const up = () => {
       release();
       const next = dragged(kind, from, to, note);
-      g.preview = null;
+      g2.preview = null;
       if (kind === "draw") {
         const made = next.at(-1);
         onAudition(made.pitch, made.velocity);
         send(next, `Added ${spokenName(made.pitch)} at ${where2(Math.min(from.step, to.step))}, ${beats(made.lengthBeats)}`);
       } else if (next) {
-        const changed2 = next.find((n2) => !g.clip().notes.some((o2) => same4(o2, n2) && o2.lengthBeats === n2.lengthBeats));
-        if (kind === "move" && g.chosen.delete(keyOf3(note))) g.chosen.add(keyOf3(changed2));
-        send(next, kind === "move" ? `Moved to ${spokenName(changed2.pitch)} at ${barBeat(changed2.startBeat, g.options().beatsPerBar)}` : `Length ${beats(changed2.lengthBeats)}`);
+        const changed2 = next.find((n2) => !g2.clip().notes.some((o2) => same4(o2, n2) && o2.lengthBeats === n2.lengthBeats));
+        if (kind === "move" && g2.chosen.delete(keyOf3(note))) g2.chosen.add(keyOf3(changed2));
+        send(next, kind === "move" ? `Moved to ${spokenName(changed2.pitch)} at ${barBeat(changed2.startBeat, g2.options().beatsPerBar)}` : `Length ${beats(changed2.lengthBeats)}`);
       } else {
         draw2();
-        say2(`Selected ${spokenName(note.pitch)} at ${barBeat(note.startBeat, g.options().beatsPerBar)}, ${beats(note.lengthBeats)}`);
+        say2(`Selected ${spokenName(note.pitch)} at ${barBeat(note.startBeat, g2.options().beatsPerBar)}, ${beats(note.lengthBeats)}`);
       }
     };
     grid2.addEventListener("pointerover", over);
@@ -47401,34 +47758,34 @@ function duplicateNotes(notes, targets, clipLength) {
 
 // src/ui/RollKeys.js
 var beatOf2 = (step) => step / STEPS_PER_BEAT;
-function attachRollKeys(grid2, { g, stepInput, snap, onAudition, onClose, send, remove, toggle, toggleChosen, chooseAll, draw: draw2, say: say2, where: where2, quantize: quantize2 }) {
+function attachRollKeys(grid2, { g: g2, stepInput, snap, onAudition, onClose, send, remove, toggle, toggleChosen, chooseAll, draw: draw2, say: say2, where: where2, quantize: quantize2 }) {
   const stepSteps = () => Math.max(1, Math.round(stepInput.lengthBeats * STEPS_PER_BEAT));
-  const here = () => noteAt(g.clip().notes, g.cursor.pitch, beatOf2(g.cursor.step));
-  const nothingHere = () => say2(`No note at ${spokenName(g.cursor.pitch)}, ${where2(g.cursor.step)}`);
+  const here = () => noteAt(g2.clip().notes, g2.cursor.pitch, beatOf2(g2.cursor.step));
+  const nothingHere = () => say2(`No note at ${spokenName(g2.cursor.pitch)}, ${where2(g2.cursor.step)}`);
   function enterStep(pitch, { advance = true } = {}) {
     if (!(pitch >= 0 && pitch <= 127)) {
       say2(`${pitch} is outside the range of notes`);
       return;
     }
-    const clip = g.clip();
-    const startBeat = beatOf2(g.cursor.step);
+    const clip = g2.clip();
+    const startBeat = beatOf2(g2.cursor.step);
     const note = { startBeat, lengthBeats: stepInput.lengthBeats, pitch: snap(pitch), velocity: 100 };
     const rest = clip.notes.filter((n2) => !(n2.startBeat === startBeat && n2.pitch === note.pitch));
     onAudition(note.pitch, note.velocity);
-    const at2 = g.cursor.step;
-    g.cursor = { pitch: note.pitch, step: g.cursor.step + (advance ? stepSteps() : 0) };
+    const at2 = g2.cursor.step;
+    g2.cursor = { pitch: note.pitch, step: g2.cursor.step + (advance ? stepSteps() : 0) };
     send([...rest, note], `Entered ${spokenName(note.pitch)} at ${where2(at2)}, ${beats(note.lengthBeats)}${advance ? "" : ", staying for a chord"}`);
   }
   function stepRest() {
-    g.cursor = { ...g.cursor, step: g.cursor.step + stepSteps() };
+    g2.cursor = { ...g2.cursor, step: g2.cursor.step + stepSteps() };
     draw2();
-    say2(`Rest, now at ${where2(g.cursor.step)}`);
+    say2(`Rest, now at ${where2(g2.cursor.step)}`);
   }
   function stepBack() {
-    const clip = g.clip();
-    const to = Math.max(0, g.cursor.step - stepSteps());
+    const clip = g2.clip();
+    const to = Math.max(0, g2.cursor.step - stepSteps());
     const startBeat = beatOf2(to);
-    g.cursor = { ...g.cursor, step: to };
+    g2.cursor = { ...g2.cursor, step: to };
     const kept = clip.notes.filter((n2) => n2.startBeat !== startBeat);
     if (kept.length === clip.notes.length) {
       draw2();
@@ -47465,10 +47822,10 @@ function attachRollKeys(grid2, { g, stepInput, snap, onAudition, onClose, send, 
     }
     const next = change2(note);
     if (!next) return;
-    send(g.clip().notes.map((n2) => n2 === note ? next : n2), message(next));
+    send(g2.clip().notes.map((n2) => n2 === note ? next : n2), message(next));
   }
   function targets() {
-    if (g.chosen.size > 0) return g.clip().notes.filter((n2) => g.chosen.has(keyOf3(n2)));
+    if (g2.chosen.size > 0) return g2.clip().notes.filter((n2) => g2.chosen.has(keyOf3(n2)));
     const note = here();
     return note ? [note] : [];
   }
@@ -47482,22 +47839,22 @@ function attachRollKeys(grid2, { g, stepInput, snap, onAudition, onClose, send, 
     send(result.notes, message);
   }
   function moveTargets(semitones, stepsBy) {
-    const wasChosen = g.chosen.size > 0;
+    const wasChosen = g2.chosen.size > 0;
     apply(
-      moveNotes(g.clip().notes, targets(), { semitones, beats: stepsBy / STEPS_PER_BEAT }),
+      moveNotes(g2.clip().notes, targets(), { semitones, beats: stepsBy / STEPS_PER_BEAT }),
       `${semitones > 0 ? "Up a semitone" : semitones < 0 ? "Down a semitone" : stepsBy > 0 ? "Later by a step" : "Earlier by a step"}`,
       ({ moved: moved2 }) => {
-        if (wasChosen) g.chosen = new Set(moved2.map(keyOf3));
-        g.cursor = { pitch: g.cursor.pitch + semitones, step: g.cursor.step + stepsBy };
+        if (wasChosen) g2.chosen = new Set(moved2.map(keyOf3));
+        g2.cursor = { pitch: g2.cursor.pitch + semitones, step: g2.cursor.step + stepsBy };
       }
     );
   }
   grid2.addEventListener("keydown", (event) => {
-    const clip = g.clip();
+    const clip = g2.clip();
     if (!clip) return;
     const move = (pitch, step) => {
       event.preventDefault();
-      g.cursor = { pitch: g.cursor.pitch + pitch, step: g.cursor.step + step };
+      g2.cursor = { pitch: g2.cursor.pitch + pitch, step: g2.cursor.step + step };
       draw2();
     };
     const { key, shiftKey, altKey } = event;
@@ -47515,9 +47872,9 @@ function attachRollKeys(grid2, { g, stepInput, snap, onAudition, onClose, send, 
     }
     if (ctrl && !altKey && !shiftKey && key.toLowerCase() === "d") {
       event.preventDefault();
-      const wasChosen = g.chosen.size > 0;
+      const wasChosen = g2.chosen.size > 0;
       apply(duplicateNotes(clip.notes, targets(), clip.lengthBeats), "Duplicated after themselves", ({ copies }) => {
-        if (wasChosen) g.chosen = new Set(copies.map(keyOf3));
+        if (wasChosen) g2.chosen = new Set(copies.map(keyOf3));
       });
       return;
     }
@@ -47538,7 +47895,7 @@ function attachRollKeys(grid2, { g, stepInput, snap, onAudition, onClose, send, 
     }
     if (!ctrl && !altKey && (key === "i" || key === "I")) {
       event.preventDefault();
-      if (here()) say2(`There is already a note at ${spokenName(g.cursor.pitch)}, ${where2(g.cursor.step)}`);
+      if (here()) say2(`There is already a note at ${spokenName(g2.cursor.pitch)}, ${where2(g2.cursor.step)}`);
       else toggle();
       return;
     }
@@ -47573,27 +47930,27 @@ function attachRollKeys(grid2, { g, stepInput, snap, onAudition, onClose, send, 
     else if (key === "ArrowRight") move(0, 1);
     else if (key === "PageUp") move(12, 0);
     else if (key === "PageDown") move(-12, 0);
-    else if (key === "Home") move(0, -g.cursor.step);
-    else if (key === "End") move(0, Math.round(clip.lengthBeats * STEPS_PER_BEAT) - 1 - g.cursor.step);
+    else if (key === "Home") move(0, -g2.cursor.step);
+    else if (key === "End") move(0, Math.round(clip.lengthBeats * STEPS_PER_BEAT) - 1 - g2.cursor.step);
     else if (key === "Enter") {
       event.preventDefault();
       toggle();
-    } else if (key === "Escape" && g.preview === null) {
+    } else if (key === "Escape" && g2.preview === null) {
       event.preventDefault();
-      if (g.chosen.size > 0) {
-        g.chosen = /* @__PURE__ */ new Set();
+      if (g2.chosen.size > 0) {
+        g2.chosen = /* @__PURE__ */ new Set();
         draw2();
         say2("No notes chosen");
       } else onClose();
     } else if (key === "s" || key === "S") {
       event.preventDefault();
-      apply(splitNoteAt(clip.notes, here(), beatOf2(g.cursor.step)), `Split at ${where2(g.cursor.step)}`);
+      apply(splitNoteAt(clip.notes, here(), beatOf2(g2.cursor.step)), `Split at ${where2(g2.cursor.step)}`);
     } else if (key === "Delete" || key === "Backspace") {
       event.preventDefault();
-      if (g.chosen.size > 0) {
-        const count3 = g.chosen.size;
-        const kept = clip.notes.filter((n2) => !g.chosen.has(keyOf3(n2)));
-        g.chosen = /* @__PURE__ */ new Set();
+      if (g2.chosen.size > 0) {
+        const count3 = g2.chosen.size;
+        const kept = clip.notes.filter((n2) => !g2.chosen.has(keyOf3(n2)));
+        g2.chosen = /* @__PURE__ */ new Set();
         send(kept, `Deleted ${count3} chosen note${count3 === 1 ? "" : "s"}`);
         return;
       }
@@ -47609,6 +47966,7 @@ function attachRollKeys(grid2, { g, stepInput, snap, onAudition, onClose, send, 
 var VISIBLE_PITCHES = 24;
 var PITCHES = 128;
 function createPianoRoll(document2, { onChange, onClose, onAudition = () => {
+}, onKey = () => {
 }, onTransform = null, onEuclid = null, onControllers = null, onLoop = null, now = () => Date.now() }) {
   if (typeof onChange !== "function" || typeof onClose !== "function") {
     throw new Error("createPianoRoll needs onChange and onClose");
@@ -47682,6 +48040,7 @@ function createPianoRoll(document2, { onChange, onClose, onAudition = () => {
   const euclid2 = onEuclid ? createRollEuclid(document2, { onEuclid: (options2) => onEuclid(clip.id, options2), nameOf: noteName4 }) : null;
   const rollScale = createRollScale(document2, { onChange: () => {
     fitButton.hidden = rollScale.current === null;
+    onKey(rollScale.current);
     draw2();
   } });
   const snap = (pitch) => rollScale.current ? snapPitch(pitch, rollScale.current.root, rollScale.current.scale) : pitch;
@@ -47913,9 +48272,15 @@ function createPianoRoll(document2, { onChange, onClose, onAudition = () => {
     get clipId() {
       return clip?.id ?? null;
     },
+    /** The key of the session, or null where it states none. */
+    setKey(key) {
+      rollScale.set(key);
+      fitButton.hidden = key === null;
+    },
     /** Open on a clip. The cursor starts on its first note, or middle C. */
-    show(next, { beatsPerBar, label }) {
+    show(next, { beatsPerBar, label, key }) {
       options = { beatsPerBar };
+      if (key !== void 0) this.setKey(key);
       heading.textContent = `Notes of the clip at ${barBeat(next.startBeat, beatsPerBar)} on ${label}`;
       close.setAttribute("aria-label", `Close the notes of the clip on ${label}`);
       abandon?.();
@@ -47989,6 +48354,8 @@ function createArrangementRoll(ctx2, edit) {
       { op: "setClipNotes", id, notes }
     ]),
     onAudition: audition,
+    // The key alone: the notes stay as they are written.
+    onKey: (key) => edit([{ op: "setKey", key }]),
     // The events of a clip replace as one edit, like its notes.
     onControllers: (id, controllers) => edit([{ op: "setClipControllers", id, controllers }]),
     onLoop: (id, loopBeats) => edit([{ op: "setClip", id, loopBeats }]),
@@ -48027,7 +48394,7 @@ function createArrangementRoll(ctx2, edit) {
     const clip = project.clip(id);
     if (!clip || clip.kind !== "midi") return;
     const track2 = project.tracks.find((t) => t.id === clip.track);
-    pianoRoll.show(clip, { beatsPerBar: project.transport.beatsPerBar, label: ctx2.rack.trackLabel(track2, project.tracks.indexOf(track2)) });
+    pianoRoll.show(clip, { beatsPerBar: project.transport.beatsPerBar, key: project.key, label: ctx2.rack.trackLabel(track2, project.tracks.indexOf(track2)) });
     pianoRoll.element.scrollIntoView?.({ block: "nearest" });
   }
   return { pianoRoll, showInRoll };
@@ -48550,8 +48917,10 @@ function createArrangement(ctx2) {
     fitTimeline();
     if (pianoRoll.clipId) {
       const clip = project?.clip(pianoRoll.clipId);
-      if (clip) pianoRoll.draw(clip);
-      else pianoRoll.hide();
+      if (clip) {
+        pianoRoll.setKey(project.key);
+        pianoRoll.draw(clip);
+      } else pianoRoll.hide();
     }
     ctx2.selection.prune((kind, id) => (kind === "clip" ? project?.clip(id) : kind === "node" ? project?.node(id) : project?.track(id)) != null);
     ctx2.dock.update();
@@ -49974,12 +50343,13 @@ function askConsent(document2, request) {
     no.focus();
   });
 }
-async function withConsent(document2, dispatcher, load) {
-  const result = await load();
-  if (result.ok || result.kind !== "consent") return result;
-  if (!await askConsent(document2, result.request)) return { ...result, message: `${result.request.label}: not loaded` };
-  dispatcher.foreignTrust.consent(result.request.iri, result.request.digest);
-  return load();
+async function withConsent(document2, dispatcher, load2) {
+  for (; ; ) {
+    const result = await load2();
+    if (result.ok || result.kind !== "consent") return result;
+    if (!await askConsent(document2, result.request)) return { ...result, message: `${result.request.label}: not loaded` };
+    dispatcher.foreignTrust.consent(result.request.iri, result.request.digest);
+  }
 }
 
 // web/app/Loading.js
@@ -50062,8 +50432,8 @@ function firstSentence(text, limit = 110) {
 }
 function soundsFrom(results) {
   return results.filter((r) => r.web && (r.roles ?? []).includes("Instrument")).map((r) => {
-    const load = r.homepage ?? r.iri;
-    return { iri: r.iri, load, label: r.label, about: firstSentence(r.comment), drums: (r.roles ?? []).includes("DrumInstrument"), parts: [{ load, label: r.label }] };
+    const load2 = r.homepage ?? r.iri;
+    return { iri: r.iri, load: load2, label: r.label, about: firstSentence(r.comment), drums: (r.roles ?? []).includes("DrumInstrument"), parts: [{ load: load2, label: r.label }] };
   }).sort((a2, b2) => a2.label.localeCompare(b2.label));
 }
 function generatorsFrom(results) {
@@ -50218,7 +50588,7 @@ function createAddTrack(ctx2) {
   }
   async function loadSound(sound, d2) {
     if (sound.kind === "chain") {
-      const made = await ctx2.chains.use(d2, sound.label);
+      const made = await withConsent(document2, d2, () => ctx2.chains.use(d2, sound.label));
       if (!made.ok) {
         log2(made.message, "error");
         return null;
@@ -50473,7 +50843,7 @@ function createLoopBrowser(document2, { groups, sets = [], loops = [], canHear, 
   title.id = "loops-title";
   title.textContent = "Loops";
   const hearable = (loop) => (typeof canHear === "function" ? canHear(loop) : canHear) === true;
-  const anyHearable = groups.some((g) => g.loops.some(hearable));
+  const anyHearable = groups.some((g2) => g2.loops.some(hearable));
   const help = document2.createElement("p");
   help.className = "note";
   help.textContent = anyHearable ? "Starting points, each in the key it names: add one, then change it in the piano roll. Hear plays a loop through the instrument on the selected track." : "Starting points, each in the key it names: add one, then change it in the piano roll. Add puts it on the selected track that has an instrument, or on a new track with a sound to suit it. Select a track with an instrument to hear a loop before adding it.";
@@ -50584,7 +50954,7 @@ function createLoops(ctx2) {
   let busy = false;
   let instruments = null;
   const isOpen2 = () => browser2 !== null;
-  async function load() {
+  async function load2() {
     if (library) return library;
     const response = await fetch(new URL("loops/index.json", document2.baseURI));
     if (!response.ok) throw new Error(`the loop library answered ${response.status}`);
@@ -50719,7 +51089,7 @@ function createLoops(ctx2) {
     let problem = null;
     try {
       ;
-      ({ loops, sets } = await load());
+      ({ loops, sets } = await load2());
     } catch (error2) {
       problem = error2.message;
       log2(`loops: ${error2.message}`, "error");
@@ -50798,6 +51168,7 @@ var EXPORT_TERMS = Object.freeze([
   { option: "fileType", term: jig5.exportFileType, kind: "string" },
   { option: "bitDepth", term: jig5.exportBitDepth, kind: "integer" },
   { option: "dither", term: jig5.exportDither, kind: "boolean" },
+  { option: "bitrate", term: jig5.exportBitrate, kind: "integer" },
   { option: "sampleRate", term: jig5.exportSampleRate, kind: "integer" },
   { option: "channels", term: jig5.exportChannels, kind: "integer" },
   { option: "normalize", term: jig5.exportLevel, kind: "string" },
@@ -50885,6 +51256,11 @@ function readBoolean(term5, what = "alignTracks") {
   if (term5.value === "true" || term5.value === "1") return true;
   if (term5.value === "false" || term5.value === "0") return false;
   throw new Error(`${what} is true or false, not "${term5.value}"`);
+}
+function readKey(dataset2, iri5) {
+  const root = number5(one2(dataset2, iri5, jig7.keyRoot), "keyRoot");
+  const scale = value(one2(dataset2, iri5, jig7.keyScale));
+  return root === null && scale === null ? null : checkKey({ root, scale });
 }
 function findProject(dataset2) {
   const found = [];
@@ -50980,6 +51356,8 @@ function readNoteRange(dataset2, subject, id) {
 }
 function readArrangement(dataset2, iri5, tracks) {
   const changes = [];
+  const key = readKey(dataset2, iri5);
+  if (key !== null) changes.push({ op: "setKey", key });
   const masterIri = value(one2(dataset2, iri5, jig7.master));
   if (masterIri) {
     const channel = readChannel(dataset2, masterIri, "master");
@@ -51302,7 +51680,7 @@ function projectDifferences(was, now, { pluginName: pluginName2, parameter }) {
   }
   const change2 = (what, text) => (a2, b2) => `${what} ${text(a2)}, was ${text(b2)}`;
   const onOff = (on, off) => (a2) => a2 ? on : off;
-  const level = change2("level", (g) => `${decibels(g)} dB`);
+  const level = change2("level", (g2) => `${decibels(g2)} dB`);
   const pan = change2("pan", panPosition);
   const range = ({ lowNote, highNote }) => `notes ${noteName(lowNote ?? 0)} to ${noteName(highNote ?? 127)}`;
   const tracks = paired(was.tracks, now.tracks);
@@ -51442,6 +51820,8 @@ function projectDifferences(was, now, { pluginName: pluginName2, parameter }) {
   });
   const signature = (t) => `${t.beatsPerBar}/${t.beatUnit}`;
   if (signature(clock) !== signature(clockBefore)) project.push(`Time signature ${signature(clock)}, was ${signature(clockBefore)}`);
+  const keyName = (key) => key ? `${KEY_NAMES[key.root]} ${key.scale}` : "not stated";
+  if (!same5(was.key, now.key)) project.push(`Key ${keyName(now.key)}, was ${keyName(was.key)}`);
   const loop = (t) => t.loopEnd > t.loopStart ? `${at2(t.loopStart)} to ${at2(t.loopEnd)}${t.loopEnabled ? "" : ", off"}` : "none";
   if (loop(clock) !== loop(clockBefore)) project.push(`Loop ${loop(clock)}, was ${loop(clockBefore)}`);
   for (const [what, start, before, after] of [["marker", "atBeat", was.markers, now.markers], ["region", "startBeat", was.regions, now.regions]]) {
@@ -51604,7 +51984,7 @@ function createCompare(ctx2) {
       return made;
     };
     const left = kind === "file" ? "The layout is not compared." : "The layout and the title are not compared.";
-    const count3 = groups.reduce((sum, g) => sum + g.lines.length, 0);
+    const count3 = groups.reduce((sum, g2) => sum + g2.lines.length, 0);
     const close = make("button", { type: "button", textContent: "Close", onclick: () => dialog.close() });
     const scroll = make("div", { className: "sound-scroll", tabIndex: 0 }, ...groups.map(({ heading, lines }) => make("section", {}, make("h3", { textContent: heading }), make("ul", {}, ...lines.map((textContent) => make("li", { textContent }))))));
     scroll.setAttribute("role", "region");
@@ -52169,7 +52549,7 @@ async function useChain(dispatcher, read, { name: name2, trackId = null, replace
     for (const [at2, node] of contents.nodes.entries()) {
       onLoading(node.pluginIri, at2 + 1, contents.nodes.length);
       const result = await d2.addPlugin(node.pluginIri, { track: place, label: node.label ?? void 0, state: node.state, bypassed: node.bypassed === true }).catch((error2) => ({ ok: false, kind: "load", message: error2.message }));
-      if (!result.ok) return takeBack({ ok: false, kind: result.kind, message: `${node.label ?? node.pluginIri}: ${result.message}` });
+      if (!result.ok) return takeBack({ ...result, message: `${node.label ?? node.pluginIri}: ${result.message}` });
       idOf2.set(node.id, result.nodeId);
       for (const [symbol, value2] of Object.entries(node.settings)) {
         const set = d2.setParameter(result.nodeId, symbol, value2);
@@ -52256,11 +52636,11 @@ function createChainShelf(ctx2, { trackId, run }) {
   const use = (replace) => {
     const chain = chosen();
     run(`Loading ${chain.name}\u2026`, async (say2) => {
-      const result = await chains.use(dispatcher, chain.name, {
+      const result = await withConsent(document2, dispatcher, () => chains.use(dispatcher, chain.name, {
         trackId,
         replace,
         onLoading: (iri5, at2, total) => say2(`Loading ${chain.name}, ${at2} of ${total}\u2026`)
-      });
+      }));
       if (!result.ok) return `${chain.name} was not used, and nothing is changed: ${result.message}.`;
       return [`${chain.name} is on the track. Undo takes it off`, ...result.notes.map((note2) => note2[0].toUpperCase() + note2.slice(1))].join(". ") + ".";
     }, replace ? instead : after);
@@ -52423,7 +52803,7 @@ function openFxEditor(ctx2, trackId) {
       if (panel && controls.firstChild !== panel) controls.replaceChildren(panel);
     } else controls.replaceChildren();
   }
-  async function load(row) {
+  async function load2(row) {
     if (busy) return;
     busy = true;
     body.inert = true;
@@ -52471,7 +52851,7 @@ function openFxEditor(ctx2, trackId) {
         button.setAttribute("aria-label", `${action2} ${row.label}`);
         button.title = row.comment ?? row.label;
         button.append(make("span", "", row.label), make("span", "fx-verb", replacing ? "Replace" : "Add"));
-        button.onclick = () => load(row);
+        button.onclick = () => load2(row);
         results.append(button);
       }
       if (!results.childElementCount) results.textContent = upstreamError || "No matching plugins.";
@@ -53143,6 +53523,8 @@ function writeProject(project, { iri: iri5, created = null, states = /* @__PURE_
   if (author) lines.push(`    dcterms:creator ${string(author)} ;`);
   if (notes) lines.push(`    rdfs:comment ${string(notes)} ;`);
   if (project.settings.alignTracks !== null) lines.push(`    ${term3(jig9.alignTracks)} ${project.settings.alignTracks ? "true" : "false"} ;`);
+  const { key } = project;
+  if (key !== null) lines.push(`    ${term3(jig9.keyRoot)} ${integer(key.root)} ; ${term3(jig9.keyScale)} ${string(key.scale)} ;`);
   if (created) lines.push(`    dcterms:created ${string(created)}^^xsd:dateTime ;`);
   lines.push(`    ${term3(jig9.revision)} ${integer(project.revision)} ;`);
   if (tracks.length > 0) {
@@ -53521,7 +53903,7 @@ function createSessions(ctx2) {
     try {
       d2.project.setSettings(read.settings);
     } catch (error2) {
-      d2.project.setSettings({ alignTracks: null });
+      d2.project.setSettings(EMPTY_SETTINGS);
       log2(`project settings ignored: ${error2.message}`, "error");
     }
     ctx2.align?.fromSession();
@@ -54211,10 +54593,10 @@ function agentContext(project, selection, rollClipId = null) {
 }
 
 // node_modules/marked/lib/marked.esm.js
-function A() {
+function A3() {
   return { async: false, breaks: false, extensions: null, gfm: true, hooks: null, pedantic: false, renderer: null, silent: false, tokenizer: null, walkTokens: null };
 }
-var T = A();
+var T = A3();
 function U(l3) {
   T = l3;
 }
@@ -54272,9 +54654,9 @@ var ve = /^(`+)([^`]|[^`][\s\S]*?[^`])\1(?!`)/;
 var ce = /^( {2,}|\\)\n(?!\s*$)[ \t]*/;
 var He = /^(`+|[^`])(?:(?= {2,}\n)|[\s\S]*?(?:(?=[\\<!\[`*_]|\b_|$)|[^ ](?= {2,}\n)))/;
 var _ = /[\p{P}\p{S}]/u;
-var C = /[\s\p{P}\p{S}]/u;
+var C2 = /[\s\p{P}\p{S}]/u;
 var Z = /[^\s\p{P}\p{S}]/u;
-var Ze = d(/^((?![*_])punctSpace)/, "u").replace(/punctSpace/g, C).getRegex();
+var Ze = d(/^((?![*_])punctSpace)/, "u").replace(/punctSpace/g, C2).getRegex();
 var Ge = /[\p{Pi}\p{Ps}"']/u;
 var he = /(?!~)[\p{P}\p{S}]/u;
 var Qe = /(?!~)[\s\p{P}\p{S}]/u;
@@ -54286,16 +54668,16 @@ var Fe = d(de, "u").replace(/punct/g, he).getRegex();
 var Ke = /^(?:\*+(?:((?!\*)(?!openQuote)punct)|([^\s*]))?)|^_+(?:((?!_)(?!openQuote)punct)|([^\s_]))?/;
 var We = d(Ke, "u").replace(/openQuote/g, Ge).replace(/punct/g, _).getRegex();
 var ke = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)punctSpace(\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|notPunctSpace(\\*+)(?=notPunctSpace)";
-var Xe = d(ke, "gu").replace(/notPunctSpace/g, Z).replace(/punctSpace/g, C).replace(/punct/g, _).getRegex();
+var Xe = d(ke, "gu").replace(/notPunctSpace/g, Z).replace(/punctSpace/g, C2).replace(/punct/g, _).getRegex();
 var Je = d(ke, "gu").replace(/notPunctSpace/g, Ne).replace(/punctSpace/g, Qe).replace(/punct/g, he).getRegex();
 var Ve = "^[^_*]*?__[^_*]*?\\*[^_*]*?(?=__)|[^*]+(?=[^*])|(?!\\*)punct(\\*+)(?=[\\s]|$)|notPunctSpace(\\*+)(?!\\*)(?=punctSpace|$)|(?!\\*)[\\s](\\*+)(?=notPunctSpace)|[\\s](\\*+)(?!\\*)(?=punct)|(?!\\*)punct(\\*+)(?!\\*)(?=punct)|(?:(?!\\*)punct|notPunctSpace)(\\*+)(?!\\*)(?=notPunctSpace)";
-var Ye = d(Ve, "gu").replace(/notPunctSpace/g, Z).replace(/punctSpace/g, C).replace(/punct/g, _).getRegex();
-var et = d("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)", "gu").replace(/notPunctSpace/g, Z).replace(/punctSpace/g, C).replace(/punct/g, _).getRegex();
+var Ye = d(Ve, "gu").replace(/notPunctSpace/g, Z).replace(/punctSpace/g, C2).replace(/punct/g, _).getRegex();
+var et = d("^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)punctSpace(_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)", "gu").replace(/notPunctSpace/g, Z).replace(/punctSpace/g, C2).replace(/punct/g, _).getRegex();
 var tt = "^[^_*]*?\\*\\*[^_*]*?_[^_*]*?(?=\\*\\*)|[^_]+(?=[^_])|(?!_)punct(_+)(?=[\\s]|$)|notPunctSpace(_+)(?!_)(?=punctSpace|$)|(?!_)[\\s](_+)(?=notPunctSpace)|[\\s](_+)(?!_)(?=punct)|(?!_)punct(_+)(?!_)(?=punct)|(?:(?!_)punct|notPunctSpace)(_+)(?!_)(?=notPunctSpace)";
-var nt = d(tt, "gu").replace(/notPunctSpace/g, Z).replace(/punctSpace/g, C).replace(/punct/g, _).getRegex();
+var nt = d(tt, "gu").replace(/notPunctSpace/g, Z).replace(/punctSpace/g, C2).replace(/punct/g, _).getRegex();
 var rt = d(/^~~?(?:((?!~)punct)|[^\s~])/, "u").replace(/punct/g, _).getRegex();
 var st = "^[^~]+(?=[^~])|(?!~)punct(~~?)(?=[\\s]|$)|notPunctSpace(~~?)(?!~)(?=punctSpace|$)|(?!~)punctSpace(~~?)(?=notPunctSpace)|[\\s](~~?)(?!~)(?=punct)|(?!~)punct(~~?)(?!~)(?=punct)|notPunctSpace(~~?)(?=notPunctSpace)";
-var it = d(st, "gu").replace(/notPunctSpace/g, Z).replace(/punctSpace/g, C).replace(/punct/g, _).getRegex();
+var it = d(st, "gu").replace(/notPunctSpace/g, Z).replace(/punctSpace/g, C2).replace(/punct/g, _).getRegex();
 var ot = d(/\\(punct)/, "gu").replace(/punct/g, _).getRegex();
 var at = d(/^<(scheme:[^\s\x00-\x1f<>]*|email)>/).replace("scheme", /[a-zA-Z][a-zA-Z0-9+.-]{1,31}/).replace("email", /[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+(@)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+(?![-_])/).getRegex();
 var lt = d(J).replace("(?:-->|$)", "-->").getRegex();
@@ -54314,7 +54696,7 @@ var gt = { ...Y, emStrongLDelim: We, emStrongRDelimAst: Ye, emStrongRDelimUnd: n
 var F = { ...Y, emStrongRDelimAst: Je, emStrongLDelim: Fe, delLDelim: rt, delRDelim: it, url: d(/^((?:protocol):\/\/|www\.)(?:[a-zA-Z0-9\-]+\.?)+[^\s<]*|^email/).replace("protocol", ae).replace("email", /[A-Za-z0-9._+-]+(@)[a-zA-Z0-9-_]+(?:\.[a-zA-Z0-9-_]*[a-zA-Z0-9])+(?![\w-])/).getRegex(), _backpedal: /(?:[^?!.,:;*_'"~()&]+|\([^)]*\)|&(?![a-zA-Z0-9]+;$)|[?!.,:;*_'"~)]+(?!$))+/, del: /^(~~?)(?=[^\s~])((?:\\[\s\S]|[^\\])*?(?:\\[\s\S]|[^\s~\\]))\1(?=[^~]|$)/, text: d(/^(`+|~+|[^`~])(?:(?=[`~])|(?= {2,}\n)|(?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)|[\s\S]*?(?:(?=[\\<!\[`*~_]|\b_|protocol:\/\/|www\.|$)|[^ ](?= {2,}\n)|[^a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-](?=[a-zA-Z0-9.!#$%&'*+\/=?_`{\|}~-]+@)))/).replace("protocol", ae).getRegex() };
 var ft = { ...F, br: d(ce).replace("{2,}", "*").getRegex(), text: d(F.text).replace("\\b_", "\\b_| {2,}\\n").replace(/\{2,\}/g, "*").getRegex() };
 var G = { normal: V, gfm: Be, pedantic: De };
-var B = { normal: Y, gfm: F, breaks: ft, pedantic: gt };
+var B2 = { normal: Y, gfm: F, breaks: ft, pedantic: gt };
 var mt = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 var fe = (l3) => mt[l3];
 function R(l3, e) {
@@ -54361,7 +54743,7 @@ function ne(l3) {
   return e.length - t <= 2 ? l3 : e.slice(0, t + 1).join(`
 `);
 }
-function D(l3) {
+function D2(l3) {
   return l3.toLowerCase().toUpperCase().toLowerCase();
 }
 function me(l3, e) {
@@ -54496,17 +54878,17 @@ ${c3}` : c3;
         let k = o2.at(-1);
         if (k?.type === "code") break;
         if (k?.type === "blockquote") {
-          let O = k, g = n2.join(`
-`), w = O.raw + `
-` + g.replace(this.rules.other.blockquoteSetextReplace2, ""), z = this.blockquote(w);
+          let O = k, g2 = n2.join(`
+`), w2 = O.raw + `
+` + g2.replace(this.rules.other.blockquoteSetextReplace2, ""), z = this.blockquote(w2);
           o2[o2.length - 1] = z, i2 = `${i2}
-${g}`, r = r.substring(0, r.length - O.text.length) + z.text;
+${g2}`, r = r.substring(0, r.length - O.text.length) + z.text;
           break;
         } else if (k?.type === "list") {
-          let O = k, g = O.raw + `
+          let O = k, g2 = O.raw + `
 ` + n2.join(`
-`), w = this.list(g);
-          o2[o2.length - 1] = w, i2 = i2.substring(0, i2.length - k.raw.length) + w.raw, r = r.substring(0, r.length - O.raw.length) + w.raw, n2 = g.substring(o2.at(-1).raw.length).split(`
+`), w2 = this.list(g2);
+          o2[o2.length - 1] = w2, i2 = i2.substring(0, i2.length - k.raw.length) + w2.raw, r = r.substring(0, r.length - O.raw.length) + w2.raw, n2 = g2.substring(o2.at(-1).raw.length).split(`
 `);
           continue;
         }
@@ -54526,23 +54908,23 @@ ${g}`, r = r.substring(0, r.length - O.text.length) + z.text;
         p = t[0], e = e.substring(p.length);
         let h2 = xe(t[2].split(`
 `, 1)[0], t[1].length), k = e.split(`
-`, 1)[0], O = !h2.trim(), g = 0;
-        if (this.options.pedantic ? (g = 2, c3 = h2.trimStart()) : O ? g = t[1].length + 1 : (g = h2.search(this.rules.other.nonSpaceChar), g = g > 4 ? 1 : g, c3 = h2.slice(g), g += t[1].length), O && this.rules.other.blankLine.test(k) && (p += k + `
+`, 1)[0], O = !h2.trim(), g2 = 0;
+        if (this.options.pedantic ? (g2 = 2, c3 = h2.trimStart()) : O ? g2 = t[1].length + 1 : (g2 = h2.search(this.rules.other.nonSpaceChar), g2 = g2 > 4 ? 1 : g2, c3 = h2.slice(g2), g2 += t[1].length), O && this.rules.other.blankLine.test(k) && (p += k + `
 `, e = e.substring(k.length + 1), a2 = true), !a2) {
-          let w = this.rules.other.nextBulletRegex(g), z = this.rules.other.hrRegex(g), re = this.rules.other.fencesBeginRegex(g), se = this.rules.other.headingBeginRegex(g), Te = this.rules.other.htmlBeginRegex(g), Oe = this.rules.other.blockquoteBeginRegex(g);
+          let w2 = this.rules.other.nextBulletRegex(g2), z = this.rules.other.hrRegex(g2), re = this.rules.other.fencesBeginRegex(g2), se = this.rules.other.headingBeginRegex(g2), Te = this.rules.other.htmlBeginRegex(g2), Oe = this.rules.other.blockquoteBeginRegex(g2);
           for (; e; ) {
             let j = e.split(`
 `, 1)[0], q2;
-            if (k = j, this.options.pedantic ? (k = k.replace(this.rules.other.listReplaceNesting, "  "), q2 = k) : q2 = k.replace(this.rules.other.tabCharGlobal, "    "), re.test(k) || se.test(k) || Te.test(k) || Oe.test(k) || w.test(k) || z.test(k)) break;
-            if (q2.search(this.rules.other.nonSpaceChar) >= g || !k.trim()) c3 += `
-` + q2.slice(g);
+            if (k = j, this.options.pedantic ? (k = k.replace(this.rules.other.listReplaceNesting, "  "), q2 = k) : q2 = k.replace(this.rules.other.tabCharGlobal, "    "), re.test(k) || se.test(k) || Te.test(k) || Oe.test(k) || w2.test(k) || z.test(k)) break;
+            if (q2.search(this.rules.other.nonSpaceChar) >= g2 || !k.trim()) c3 += `
+` + q2.slice(g2);
             else {
               if (O || h2.replace(this.rules.other.tabCharGlobal, "    ").search(this.rules.other.nonSpaceChar) >= 4 || re.test(h2) || se.test(h2) || z.test(h2)) break;
               c3 += `
 ` + k;
             }
             O = !k.trim(), p += j + `
-`, e = e.substring(j.length + 1), h2 = q2.slice(g);
+`, e = e.substring(j.length + 1), h2 = q2.slice(g2);
           }
         }
         r.loose || (s ? r.loose = true : this.rules.other.doubleBlankLine.test(p) && (s = true)), r.items.push({ type: "list_item", raw: p, task: !!this.options.gfm && this.rules.other.listIsTask.test(c3), loose: false, text: c3, tokens: [] }), r.raw += p;
@@ -54587,7 +54969,7 @@ ${g}`, r = r.substring(0, r.length - O.text.length) + z.text;
   def(e) {
     let t = this.rules.block.def.exec(e);
     if (t) {
-      let n2 = D(t[1]).replace(this.rules.other.multipleSpaceGlobal, " "), i2 = t[2] ? t[2].replace(this.rules.other.hrefBrackets, "$1").replace(this.rules.inline.anyPunctuation, "$1") : "", r = t[3] ? t[3].substring(1, t[3].length - 1).replace(this.rules.inline.anyPunctuation, "$1") : t[3];
+      let n2 = D2(t[1]).replace(this.rules.other.multipleSpaceGlobal, " "), i2 = t[2] ? t[2].replace(this.rules.other.hrefBrackets, "$1").replace(this.rules.inline.anyPunctuation, "$1") : "", r = t[3] ? t[3].substring(1, t[3].length - 1).replace(this.rules.inline.anyPunctuation, "$1") : t[3];
       return { type: "def", tag: n2, raw: $(t[0], `
 `), href: i2, title: r };
     }
@@ -54664,7 +55046,7 @@ ${g}`, r = r.substring(0, r.length - O.text.length) + z.text;
     if ((n2 = this.rules.inline.reflink.exec(e)) || (n2 = this.rules.inline.nolink.exec(e))) {
       let i2 = n2[0].charAt(0) === "!" ? 2 : 1;
       if (!this.options.pedantic && Re(e, n2[1], i2, this.rules)) return;
-      let r = (n2[2] || n2[1]).replace(this.rules.other.multipleSpaceGlobal, " "), o2 = t[D(r)];
+      let r = (n2[2] || n2[1]).replace(this.rules.other.multipleSpaceGlobal, " "), o2 = t[D2(r)];
       if (!o2) {
         let s = n2[0].charAt(0);
         return { type: "text", raw: s, text: s };
@@ -54691,13 +55073,13 @@ ${g}`, r = r.substring(0, r.length - O.text.length) + z.text;
         }
         if (a2 -= u2, a2 > 0) continue;
         u2 = Math.min(u2, u2 + a2 + p);
-        let O = [...i2[0]][0].length, g = e.slice(0, o2 + i2.index + O + u2);
+        let O = [...i2[0]][0].length, g2 = e.slice(0, o2 + i2.index + O + u2);
         if (Math.min(o2, u2) % 2) {
-          let z = g.slice(1, -1);
-          return { type: "em", raw: g, text: z, tokens: this.lexer.inlineTokens(z) };
+          let z = g2.slice(1, -1);
+          return { type: "em", raw: g2, text: z, tokens: this.lexer.inlineTokens(z) };
         }
-        let w = g.slice(2, -2);
-        return { type: "strong", raw: g, text: w, tokens: this.lexer.inlineTokens(w) };
+        let w2 = g2.slice(2, -2);
+        return { type: "strong", raw: g2, text: w2, tokens: this.lexer.inlineTokens(w2) };
       }
     }
   }
@@ -54768,11 +55150,11 @@ var x = class l {
   tokenizer;
   constructor(e) {
     this.tokens = [], this.tokens.links = /* @__PURE__ */ Object.create(null), this.options = e || T, this.options.tokenizer = this.options.tokenizer || new y(), this.tokenizer = this.options.tokenizer, this.tokenizer.options = this.options, this.tokenizer.lexer = this, this.inlineQueue = [], this.state = { inLink: false, inRawBlock: false, linkEmitted: false, top: true };
-    let t = { other: m, block: G.normal, inline: B.normal };
-    this.options.pedantic ? (t.block = G.pedantic, t.inline = B.pedantic) : this.options.gfm && (t.block = G.gfm, this.options.breaks ? t.inline = B.breaks : t.inline = B.gfm), this.tokenizer.rules = t;
+    let t = { other: m, block: G.normal, inline: B2.normal };
+    this.options.pedantic ? (t.block = G.pedantic, t.inline = B2.pedantic) : this.options.gfm && (t.block = G.gfm, this.options.breaks ? t.inline = B2.breaks : t.inline = B2.gfm), this.tokenizer.rules = t;
   }
   static get rules() {
-    return { block: G, inline: B };
+    return { block: G, inline: B2 };
   }
   static lex(e, t) {
     return new l(t).lex(e);
@@ -54897,7 +55279,7 @@ var x = class l {
     for (let n2 of e.matchAll(this.tokenizer.rules.inline.blockSkip)) if (t.test(n2[0]) && e.charAt(n2.index - 1) !== "!") return true;
     for (let n2 of e.matchAll(this.tokenizer.rules.inline.reflinkSearch)) {
       let i2 = n2[0], r = i2.lastIndexOf("[");
-      if (!(i2.charAt(0) === "!" || !Object.hasOwn(this.tokens.links, D(i2.slice(r + 1, -1)))) && !(r > 1 && this.linkInText(i2.slice(1, r - 1)))) return true;
+      if (!(i2.charAt(0) === "!" || !Object.hasOwn(this.tokens.links, D2(i2.slice(r + 1, -1)))) && !(r > 1 && this.linkInText(i2.slice(1, r - 1)))) return true;
     }
     return false;
   }
@@ -54907,7 +55289,7 @@ var x = class l {
     if (this.tokens.links && e.includes("[")) {
       let s = this.tokenizer.rules.inline.reflinkSearch, u2 = (a2) => {
         let p = a2.lastIndexOf("[");
-        if (!Object.hasOwn(this.tokens.links, D(a2.slice(p + 1, -1)))) return a2;
+        if (!Object.hasOwn(this.tokens.links, D2(a2.slice(p + 1, -1)))) return a2;
         if (p > 1 && a2.charAt(0) !== "!") {
           let c3 = a2.slice(1, p - 1);
           if (this.linkInText(c3)) return "[" + c3.replace(s, u2) + "][" + "a".repeat(a2.length - p - 2) + "]";
@@ -55327,8 +55709,8 @@ var S = class {
     return e ? b.parse : b.parseInline;
   }
 };
-var Q = class {
-  defaults = A();
+var Q2 = class {
+  defaults = A3();
   options = this.setOptions;
   parse = this.parseMarkdown(true);
   parseInline = this.parseMarkdown(false);
@@ -55488,14 +55870,14 @@ Please report this to https://github.com/markedjs/marked.`, e) {
     };
   }
 };
-var M = new Q();
+var M = new Q2();
 function f(l3, e) {
   return M.parse(l3, e);
 }
 f.options = f.setOptions = function(l3) {
   return M.setOptions(l3), f.defaults = M.defaults, U(f.defaults), f;
 };
-f.getDefaults = A;
+f.getDefaults = A3;
 f.defaults = T;
 function bt(...l3) {
   return M.use(...l3), f.defaults = M.defaults, U(f.defaults), f;
@@ -56353,6 +56735,7 @@ var KEY_ROWS = Object.freeze([
   { scope: "menu", keys: "Escape", does: "Close the menu and return to the item it came from", press: [plain2("Escape")] }
 ]);
 var UNLISTED_KEY_FILES = Object.freeze({
+  "src/ui/StepGrid.js": "the arrows between the squares of a beat, on the simple page, which has no list of keys",
   "web/app/PluginPresets.js": "Escape gives up naming a preset, as in any field that opens for a name",
   "src/ui/Tabs.js": "the tabs pattern: arrows, Home and End, as in the WAI-ARIA authoring practices",
   "web/jigeq-abc.js": "the tabs pattern on the JigEQ A/B/C comparison page: arrows, Home and End",
@@ -57365,7 +57748,7 @@ function createPwa(ctx2) {
   const { window: window2, document: document2, $: $3, log: log2 } = ctx2;
   let offered = null;
   function showNetwork() {
-    $3("net-state").textContent = window2.navigator.onLine ? "" : "Offline. The page and the plugins you have opened still work.";
+    $3("net-state").textContent = window2.navigator.onLine ? "" : "Offline. New songs, and anything you have opened before, still work.";
   }
   function watchForUpdates(registration) {
     registration.addEventListener("updatefound", () => {
@@ -58243,13 +58626,13 @@ function createRunner({ tools, scheduler, session, beatsPerBar, currentBeat = ()
         report(l3.line, error2.message);
       }
     }
-    for (const load of plan2.loads) {
-      const result = await tools[SCRIPTABLE.load]({ iri: load.iri });
+    for (const load2 of plan2.loads) {
+      const result = await tools[SCRIPTABLE.load]({ iri: load2.iri });
       if (!result.ok) {
-        report(load.line, `cannot load ${load.name}: ${result.error}`);
+        report(load2.line, `cannot load ${load2.name}: ${result.error}`);
         continue;
       }
-      session.names.set(load.name, result.nodeId);
+      session.names.set(load2.name, result.nodeId);
     }
     const idOf2 = (name2, line2) => {
       const id = session.names.get(name2);
@@ -59475,7 +59858,8 @@ function createPaletteOpener(ctx2, { actions: actions2 }) {
     detail: "kept chain, new track",
     about: plugins2.join(", "),
     async run() {
-      const result = await ctx2.chains.use(await ctx2.runtime.ensureRunning(), name2);
+      const d2 = await ctx2.runtime.ensureRunning();
+      const result = await withConsent(document2, d2, () => ctx2.chains.use(d2, name2));
       if (!result.ok) throw new Error(`${name2} was not added: ${result.message}`);
       ctx2.selection.set("track", [result.trackId]);
       log2(`added ${name2}`, "ok");
@@ -59968,7 +60352,7 @@ ctx.micIn = createMicIn(ctx, {
 ctx.launcher = createLauncher(ctx);
 ctx.visuals = createVisuals(ctx, { download: defaultDownload });
 ctx.script = createScript(ctx);
-var { loading, browser, transport } = ctx;
+var { loading: loading2, browser, transport } = ctx;
 $2("searchbar").addEventListener("submit", (e) => {
   e.preventDefault();
   browser.search();
@@ -59984,7 +60368,7 @@ $2("agent-preview-stop").addEventListener("click", () => ctx.agent.audition("sto
 ctx.agent.mount();
 $2("loadbar").addEventListener("submit", (e) => {
   e.preventDefault();
-  loading.loadPlugin($2("iri").value.trim()).catch(() => {
+  loading2.loadPlugin($2("iri").value.trim()).catch(() => {
   });
 });
 $2("collectionbar").addEventListener("submit", (e) => {
@@ -60114,7 +60498,7 @@ createTheme(ctx).mount();
 createHelp(ctx).mount();
 ctx.rack.draw();
 log("ready.");
-window.__jigdawLoad = loading.loadPlugin;
+window.__jigdawLoad = loading2.loadPlugin;
 async function startStudio() {
   const d2 = await ctx.runtime.ensureRunning();
   const { opening, openingFrom } = document.documentElement.dataset;

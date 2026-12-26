@@ -8,7 +8,7 @@ import { openRenderFrame } from '../../src/engine/RenderFrame.js'
 function page () {
   const { document, window } = parseHTML('<!doctype html><body></body>')
   const early = { OfflineAudioContext: 'the empty document\'s' }
-  const own = { OfflineAudioContext: class {}, AudioWorkletNode: class {} }
+  const own = { OfflineAudioContext: class {}, AudioWorkletNode: class {}, importModule: () => 'a module of the frame' }
   const create = document.createElement.bind(document)
   let made
   document.createElement = tag => {
@@ -27,9 +27,12 @@ function page () {
 describe('a render frame', () => {
   it('gives the classes of its own loaded document, hidden from everybody, and leaves nothing when closed', async () => {
     const { document, own, frame } = page()
-    const { OfflineContext, AudioWorkletNode, close } = await openRenderFrame(document)
+    const { OfflineContext, AudioWorkletNode, importModule, close } = await openRenderFrame(document)
     expect(OfflineContext).toBe(own.OfflineAudioContext)
     expect(AudioWorkletNode).toBe(own.AudioWorkletNode)
+    expect(importModule()).toBe('a module of the frame')
+    // What the page in the frame is given to do that with, since nothing here runs it.
+    expect(frame().srcdoc ?? frame().getAttribute('srcdoc')).toContain('window.importModule = url => import(url)')
     expect(frame().hidden).toBe(true)
     expect(document.querySelectorAll('iframe')).toHaveLength(1)
     close()

@@ -113,6 +113,14 @@ Virtual analog circuits described in RDF. The instrument is the document.
   test in one pass. The model for a future `/new-plugin`.
 - `MISTAKES.md` carries the stream-position rule twice, from opposite directions.
 
+## `~/wam-examples`
+
+A checkout of [webaudiomodules/wam-examples](https://github.com/webaudiomodules/wam-examples) with its submodules (MIT): 23 plugins, and the
+API, SDK and parameter manager of Web Audio Modules 2.0. Not part of Jiggy and not needed to run it.
+
+- What Jig is compared with, in [wam.md](wam.md).
+- `npm run check:wam` builds three of its plugins and plays them in Jiggy.
+
 ## `~/github/plugin-universe`
 
 Live at [plugin-universe.com](https://plugin-universe.com). An open database of DAW plugins,

@@ -4,6 +4,7 @@
 // `sampleRate`, `numberOfChannels`, `length` and `getChannelData`.
 import { encodeAiff } from '../../src/host/Aiff.js'
 import { encodeFlac } from '../../src/host/Flac.js'
+import { encodeLossy } from '../../src/host/LossyEncoder.js'
 import { encodeWav } from '../../src/host/Wav.js'
 import { prepareExport } from '../../src/engine/ExportFormat.js'
 
@@ -12,19 +13,22 @@ export const channelsOf = buffer => Array.from({ length: buffer.numberOfChannels
 export const wavOf = (buffer, options) => encodeWav(channelsOf(buffer), buffer.sampleRate, options)
 
 /** What a browser is told a file is. */
-export const MEDIA_TYPES = Object.freeze({ wav: 'audio/wav', flac: 'audio/flac', aiff: 'audio/aiff' })
+export const MEDIA_TYPES = Object.freeze({ wav: 'audio/wav', flac: 'audio/flac', aiff: 'audio/aiff', mp3: 'audio/mpeg', ogg: 'audio/ogg' })
 
-/** A render as the bytes of a file in `format`, with what `prepareExport` says of it. */
-export async function fileOf (rendered, format, { signal } = {}) {
+/** A render as the bytes of a file in `format`, with what `prepareExport` says of it. `encoders` are from `encodersFor` (Encoders.js). */
+export async function fileOf (rendered, format, { signal, encoders }) {
   const prepared = prepareExport(rendered, format)
   if (prepared.levels.nonFinite) throw new Error('The render contains non-finite samples')
-  const { bitDepth: bits, dither } = format
+  const { bitDepth: bits, dither, bitrate, fileType: type } = format
   const { buffer } = prepared
+  const lossy = () => encodeLossy(channelsOf(buffer), buffer.sampleRate, { type, bitrate, module: encoders[type], signal })
   const bytes = await {
     wav: () => wavOf(buffer, { float: bits === 32, bits, dither }),
     flac: () => encodeFlac(channelsOf(buffer), buffer.sampleRate, { bits, dither, signal }),
-    aiff: () => encodeAiff(channelsOf(buffer), buffer.sampleRate, { bits, dither })
-  }[format.fileType]()
+    aiff: () => encodeAiff(channelsOf(buffer), buffer.sampleRate, { bits, dither }),
+    mp3: lossy,
+    ogg: lossy
+  }[type]()
   return { ...prepared, bytes }
 }
 

@@ -313,6 +313,15 @@ describe('transport_configure', () => {
     expect(dispatcher.project.transport.tempoPoints[0].bpm).toBe(96)
   })
 
+  it('sets the key alone or with the tempo, takes it away, and refuses half of one', async () => {
+    const { revision } = dispatcher.project
+    expect((await call('transport_configure', { key: { root: 9, scale: 'minor' } })).ok).toBe(true)
+    expect([dispatcher.project.key, dispatcher.project.revision]).toEqual([{ root: 9, scale: 'minor' }, revision + 1])
+    expect((await call('transport_configure', { tempo: 90, key: null })).ok).toBe(true)
+    expect([dispatcher.project.key, dispatcher.project.transport.tempoPoints[0].bpm]).toEqual([null, 90])
+    expect((await call('transport_configure', { key: { root: 9 } })).ok).toBe(false)
+  })
+
   it('refuses a loop that ends before it starts', async () => {
     const result = await call('transport_configure', { loopEnabled: true, loopStart: 8, loopEnd: 2 })
     expect(result.ok).toBe(false)

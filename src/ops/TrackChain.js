@@ -169,7 +169,7 @@ export async function useChain (dispatcher, read, { name, trackId = null, replac
       onLoading(node.pluginIri, at + 1, contents.nodes.length)
       const result = await d.addPlugin(node.pluginIri, { track: place, label: node.label ?? undefined, state: node.state, bypassed: node.bypassed === true })
         .catch(error => ({ ok: false, kind: 'load', message: error.message }))
-      if (!result.ok) return takeBack({ ok: false, kind: result.kind, message: `${node.label ?? node.pluginIri}: ${result.message}` })
+      if (!result.ok) return takeBack({ ...result, message: `${node.label ?? node.pluginIri}: ${result.message}` })
       idOf.set(node.id, result.nodeId)
       for (const [symbol, value] of Object.entries(node.settings)) {
         const set = d.setParameter(result.nodeId, symbol, value)

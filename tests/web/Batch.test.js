@@ -234,7 +234,7 @@ describe('choosing several files', () => {
       const { format, fileFormats } = await page.answer
       expect(format).toMatchObject({ bitDepth: 24, channels: 2 })
       expect(fileFormats).toMatchObject([{ part: 'r', source: 'mix', format: { bitDepth: 24, channels: 1 } }])
-      expect(Object.keys(fileFormats[0].format)).toEqual(['fileType', 'bitDepth', 'dither', 'sampleRate', 'channels', 'normalize', 'targetLufs', 'ceilingDbTP'])
+      expect(Object.keys(fileFormats[0].format)).toEqual(['fileType', 'bitDepth', 'dither', 'bitrate', 'sampleRate', 'channels', 'normalize', 'targetLufs', 'ceilingDbTP'])
     })
 
     it('keeps the settings of the file that are not shown now', async () => {

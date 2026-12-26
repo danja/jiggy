@@ -8,6 +8,7 @@ import { barsOf } from '../../src/model/Bars.js'
 import { barBeat } from '../../src/ui/ClipText.js'
 import { writeZip } from '../../src/host/Zip.js'
 import { captureRenderSnapshot } from './TrackRender.js'
+import { encodersFor } from './Encoders.js'
 import { MEDIA_TYPES, between, fileOf, held, peakOf } from './RenderedAudio.js'
 import { chooseBatch } from './BatchDialog.js'
 import { canChooseFolder, choosePlace } from './SavePlace.js'
@@ -93,6 +94,7 @@ export function createBatch (ctx, { render, alone, loopRange, namedRegions, stem
     const { signal } = controller
     const progress = showProgress(ctx.document, count(files.length, 'file'), 'Export several', { cancel: () => controller.abort(), by })
     try {
+      const encoders = await encodersFor(ctx.document, files.map(f => f.format))
       const snapshot = await captureRenderSnapshot(d, signal)
       const timing = d.transport()
       const untilBeat = Math.max(...files.map(f => f.part.range?.toBeat ?? 0))
@@ -116,7 +118,7 @@ export function createBatch (ctx, { render, alone, loopRange, namedRegions, stem
           if (part.length === 0) throw new Error(`${file.name} is shorter than one audio sample.`)
           if (!mix && peakOf(part) < SILENT) { silent.push(file.name); continue }
           try {
-            written.set(file, await fileOf(part, file.format, { signal }))
+            written.set(file, await fileOf(part, file.format, { signal, encoders }))
           } catch (error) { throw new Error(`${file.name}: ${error.message}`) }
         }
       }
@@ -143,7 +145,7 @@ export function createBatch (ctx, { render, alone, loopRange, namedRegions, stem
       return {
         name,
         files: made.map(({ name, format, buffer, levels, gainDb, shortByDb }) => ({
-          name, fileType: format.fileType, bitDepth: format.bitDepth, sampleRate: buffer.sampleRate, channels: buffer.numberOfChannels, seconds: buffer.length / buffer.sampleRate, peakDbFS: levels.peakDbFS, integratedLufs: levels.loudness.integratedLufs, truePeakDbTP: levels.loudness.truePeakDbTP, gainDb, shortByDb
+          name, fileType: format.fileType, bitDepth: format.bitDepth, bitrate: format.bitrate, sampleRate: buffer.sampleRate, channels: buffer.numberOfChannels, seconds: buffer.length / buffer.sampleRate, peakDbFS: levels.peakDbFS, integratedLufs: levels.loudness.integratedLufs, truePeakDbTP: levels.loudness.truePeakDbTP, gainDb, shortByDb
         })),
         ...(silent.length ? { silent } : {}),
         revision

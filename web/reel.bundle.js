@@ -13399,6 +13399,8 @@ var init_Vocabulary = __esm({
         loopEnd: `${JIG}loopEnd`,
         loopEnabled: `${JIG}loopEnabled`,
         alignTracks: `${JIG}alignTracks`,
+        keyRoot: `${JIG}keyRoot`,
+        keyScale: `${JIG}keyScale`,
         launchQuantise: `${JIG}launchQuantise`,
         Master: `${JIG}Master`,
         master: `${JIG}master`,
@@ -13445,6 +13447,7 @@ var init_Vocabulary = __esm({
         exportFileType: `${JIG}exportFileType`,
         exportBitDepth: `${JIG}exportBitDepth`,
         exportDither: `${JIG}exportDither`,
+        exportBitrate: `${JIG}exportBitrate`,
         exportSampleRate: `${JIG}exportSampleRate`,
         exportChannels: `${JIG}exportChannels`,
         exportLevel: `${JIG}exportLevel`,
@@ -17840,9 +17843,13 @@ async function adoptWamNode(wam, { state = null, place }) {
   if (state !== null) await inner.setState(state);
   const node = context.createGain();
   const out = context.createGain();
-  const { audioInputs, audioOutputs } = ends(wam);
+  const { audioOutputs } = ends(wam);
   node.channelCount = 2;
   node.channelCountMode = "explicit";
+  const quiet = context.createConstantSource();
+  quiet.offset.value = 0;
+  quiet.connect(node);
+  quiet.start();
   if (inner.numberOfInputs > 0) node.connect(inner);
   if (inner.numberOfOutputs > 0) inner.connect(out);
   if (audioOutputs === 0) {
@@ -17856,9 +17863,8 @@ async function adoptWamNode(wam, { state = null, place }) {
     disconnect: { value: (...args) => out.disconnect(...args) },
     numberOfOutputs: { value: audioOutputs },
     parameters: { value: new Map(Object.entries(infos).map(([id, info]) => [id, new ForeignParam(inner, id, info, values2[id].value)])) },
-    port: { value: new ForeignPort(inner, place) }
+    port: { value: new ForeignPort(inner, place, () => quiet.stop()) }
   });
-  node.jigdawNeedsDriving = audioInputs === 0 && audioOutputs === 0;
   return node;
 }
 async function foreignProfile(declared, wam) {
@@ -17984,9 +17990,11 @@ var init_WamAdapter = __esm({
     ForeignPort = class {
       #node;
       #stopListening;
-      constructor(node, place) {
+      #onDispose;
+      constructor(node, place, onDispose) {
         this.#node = node;
         this.onmessage = null;
+        this.#onDispose = onDispose;
         this.#stopListening = listenForNotes(node, place, (message) => this.#deliver(message));
       }
       #deliver(message) {
@@ -18030,6 +18038,7 @@ var init_WamAdapter = __esm({
             return;
           case "dispose":
             this.#stopListening();
+            this.#onDispose();
             try {
               this.#node.destroy?.();
             } catch {
@@ -22425,6 +22434,39 @@ function voicing(tree, prefix = []) {
 init_ProfileReader();
 init_Integrity();
 
+// src/model/Scale.js
+var SCALES = Object.freeze({
+  major: [0, 2, 4, 5, 7, 9, 11],
+  minor: [0, 2, 3, 5, 7, 8, 10],
+  dorian: [0, 2, 3, 5, 7, 9, 10],
+  mixolydian: [0, 2, 4, 5, 7, 9, 10],
+  majorPentatonic: [0, 2, 4, 7, 9],
+  minorPentatonic: [0, 3, 5, 7, 10],
+  blues: [0, 3, 5, 6, 7, 10]
+});
+var KEY_NAMES = Object.freeze(["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]);
+var SCALE_NAMES = Object.freeze(Object.keys(SCALES));
+function degrees(root, scale) {
+  if (!Number.isInteger(root) || root < 0 || root > 11) throw new Error(`root must be a whole number from 0 to 11: ${root}`);
+  const steps = SCALES[scale];
+  if (!steps) throw new Error(`no such scale: ${scale}; use one of ${SCALE_NAMES.join(", ")}`);
+  return steps.map((step) => (step + root) % 12);
+}
+function checkKey(key) {
+  if (key === null || typeof key !== "object") throw new Error("a key is a root and a scale");
+  degrees(key.root, key.scale);
+  return Object.freeze({ root: key.root, scale: key.scale });
+}
+function snapPitch(pitch, root, scale) {
+  const set = new Set(degrees(root, scale));
+  for (let distance = 0; distance <= 12; distance++) {
+    for (const candidate of [pitch - distance, pitch + distance]) {
+      if (candidate >= 0 && candidate <= 127 && set.has(candidate % 12)) return candidate;
+    }
+  }
+  throw new Error(`no pitch of the scale near ${pitch}`);
+}
+
 // src/model/ArrangementOps.js
 var MASTER_TRACK = "master";
 var DEFAULT_MASTER = Object.freeze({ gain: 1, pan: 0, muted: false, audioInput: null });
@@ -22445,10 +22487,12 @@ function checkNoteRange({ lowNote, highNote }, what = "a note range") {
   };
 }
 function emptyArrangement() {
-  return { master: { ...DEFAULT_MASTER }, sends: /* @__PURE__ */ new Map(), markers: /* @__PURE__ */ new Map(), regions: /* @__PURE__ */ new Map(), envelopes: /* @__PURE__ */ new Map() };
+  return { key: null, master: { ...DEFAULT_MASTER }, sends: /* @__PURE__ */ new Map(), markers: /* @__PURE__ */ new Map(), regions: /* @__PURE__ */ new Map(), envelopes: /* @__PURE__ */ new Map() };
 }
 function cloneArrangement(state) {
   return {
+    // Frozen, and replaced whole.
+    key: state.key,
     master: { ...state.master },
     sends: new Map([...state.sends].map(([id, s]) => [id, { ...s }])),
     markers: new Map([...state.markers].map(([id, m]) => [id, { ...m }])),
@@ -22519,6 +22563,12 @@ function checkTarget(state, target2) {
   return { node: target2.node, symbol: target2.symbol };
 }
 var ARRANGEMENT_OPERATIONS = {
+  /** The key the music is in, `{ root, scale }`, or null for not stated. It moves no note: that is `src/model/KeyChange.js`. */
+  setKey(state, change2) {
+    if (change2.key === void 0) throw new Error("needs a key, or null for none");
+    state.key = change2.key === null ? null : checkKey(change2.key);
+    return "key";
+  },
   setMaster(state, change2) {
     const next = { ...state.master };
     if (change2.gain !== void 0) {
@@ -22687,6 +22737,7 @@ function checkSignaturePoints(initialBeatsPerBar, points) {
 }
 function arrangementChanges(snapshot) {
   return [
+    { op: "setKey", key: snapshot.key },
     { op: "setMaster", ...snapshot.master },
     ...snapshot.tracks.filter((t) => t.output).map((t) => ({ op: "setTrack", id: t.id, output: t.output })),
     ...snapshot.sends.map((s) => ({ op: "addSend", ...s })),
@@ -22713,6 +22764,7 @@ function arrangementReconcile(current2, target2) {
   for (const t of target2.tracks) {
     if (outputs(currentTracks.get(t.id) ?? {}) !== outputs(t)) changes.push({ op: "setTrack", id: t.id, output: outputs(t) });
   }
+  if (!same3(current2.key, target2.key)) changes.push({ op: "setKey", key: target2.key });
   if (!same3(current2.master, target2.master)) changes.push({ op: "setMaster", ...target2.master });
   for (const [key, , add] of table) {
     const live = new Map(current2[key].map((x) => [x.id, x]));
@@ -23581,8 +23633,10 @@ var Engine = class {
 };
 
 // src/model/ExportOptions.js
-var FILE_TYPES = Object.freeze(["wav", "flac", "aiff"]);
+var FILE_TYPES = Object.freeze(["wav", "flac", "aiff", "mp3", "ogg"]);
+var LOSSY = Object.freeze(["mp3", "ogg"]);
 var BIT_DEPTHS = Object.freeze([16, 24, 32]);
+var BITRATES = Object.freeze([128, 192, 256, 320]);
 var SAMPLE_RATES = Object.freeze([44100, 48e3, 96e3]);
 var NORMALIZE = Object.freeze(["none", "loudness", "peak"]);
 var MOST_TAIL_SECONDS = 30;
@@ -23590,6 +23644,7 @@ var EXPORT_FORMAT = Object.freeze({
   fileType: "wav",
   bitDepth: 16,
   dither: false,
+  bitrate: 256,
   sampleRate: null,
   channels: 2,
   normalize: "none",
@@ -23606,6 +23661,7 @@ var RULES = {
   fileType: [(value2) => FILE_TYPES.includes(value2), `is one of ${FILE_TYPES.join(", ")}`],
   bitDepth: [(value2) => BIT_DEPTHS.includes(value2), "is 16, 24 or 32"],
   dither: [(value2) => typeof value2 === "boolean", "is true or false"],
+  bitrate: [(value2) => BITRATES.includes(value2), `is one of ${BITRATES.join(", ")}`],
   sampleRate: [(value2) => value2 === null || SAMPLE_RATES.includes(value2), `is one of ${SAMPLE_RATES.join(", ")}`],
   channels: [(value2) => value2 === 1 || value2 === 2, "is 1 or 2"],
   normalize: [(value2) => NORMALIZE.includes(value2), `is one of ${NORMALIZE.join(", ")}`],
@@ -24781,6 +24837,10 @@ var Project = class {
   get transport() {
     return this.#state.transport;
   }
+  /** The key the music is in, `{ root, scale }`, or null where the session does not say. */
+  get key() {
+    return this.#state.key;
+  }
   get master() {
     return this.#state.master;
   }
@@ -24927,6 +24987,7 @@ var Project = class {
         tempoPoints: this.#state.transport.tempoPoints.map((p) => ({ ...p })),
         signaturePoints: this.#state.transport.signaturePoints.map((p) => ({ ...p }))
       },
+      key: this.#state.key === null ? null : { ...this.#state.key },
       master: { ...this.#state.master },
       sends: [...this.#state.sends.values()].map((x) => ({ ...x })),
       markers: [...this.#state.markers.values()].map((x) => ({ ...x })),
@@ -25120,6 +25181,7 @@ function compileGraph(project, { latencyOf = () => 0, quantum = 128 } = {}) {
     }
   }
   const loopDelays = closing(nodes, (id) => outgoing.get(id) ?? []).map((c3) => ({ connection: c3.id, delayFrames: quantum }));
+  const unheardLoops = cycles.filter((cycle) => !crossing.some((c3) => cycle.includes(c3.from.node)));
   const arrival = new Map(nodes.map((id) => [id, componentArrival[componentIndex.get(id)]]));
   const order = componentOrder.flatMap((i2) => components[i2]);
   const sinks = componentOrder.filter((i2) => compOutgoing[i2].length === 0);
@@ -25132,6 +25194,7 @@ function compileGraph(project, { latencyOf = () => 0, quantum = 128 } = {}) {
     arrival,
     compensation,
     loopDelays,
+    unheardLoops,
     totalLatency
   };
 }
@@ -27188,9 +27251,10 @@ var Transport = class _Transport {
       loop: this.#loop.enabled ? { start: this.#loop.start, end: this.#loop.end } : null
     };
   }
-  /** Build one from a project's transport, so the two cannot disagree. */
-  static fromProject(project, sampleRate) {
+  /** Build one from a project's transport, so the two cannot disagree. `loop`, `{ start, end, enabled }`, stands in for the project's own while something else comes round. */
+  static fromProject(project, sampleRate, { loop = null } = {}) {
     const t = project.transport;
+    const { start, end, enabled } = loop ?? { start: t.loopStart, end: t.loopEnd, enabled: t.loopEnabled };
     const tempoPoints = tempoMap(project);
     return new _Transport({
       tempoPoints,
@@ -27198,9 +27262,9 @@ var Transport = class _Transport {
       beatsPerBar: t.beatsPerBar,
       beatUnit: t.beatUnit,
       signaturePoints: t.signaturePoints,
-      loopStart: t.loopStart,
-      loopEnd: t.loopEnd,
-      loopEnabled: t.loopEnabled
+      loopStart: start,
+      loopEnd: end,
+      loopEnabled: enabled
     });
   }
 };
@@ -27261,9 +27325,23 @@ var Inspections = class {
   }
 };
 
+// src/ops/UnheardLoops.js
+var UnheardLoops = class {
+  // As of the last edit, so that each is said once.
+  #known = /* @__PURE__ */ new Set();
+  /** In words, each loop in `compiled` that was not there or was heard at the last edit. */
+  said(compiled, { project, labelOf }) {
+    const loops = new Map(compiled.unheardLoops.filter((loop) => loop.every((id) => project.node(id))).map((loop) => [[...loop].sort().join(" "), loop]));
+    const fresh = [...loops].filter(([key]) => !this.#known.has(key)).map(([, loop]) => loop);
+    this.#known = new Set(loops.keys());
+    const name = (id) => project.node(id).label ?? labelOf(id) ?? id;
+    return fresh.map((loop) => loop.length === 1 ? `${name(loop[0])} feeds only itself, so it is not heard. Connect it to a plugin outside the loop as well.` : `${loop.map(name).join(" and ")} feed only each other, so they are not heard. Connect one of them to a plugin outside the loop as well.`);
+  }
+};
+
 // src/ops/SnapshotMerge.js
 var COLLECTIONS = Object.freeze(["tracks", "nodes", "connections", "clips", "sends", "markers", "regions", "envelopes"]);
-var SINGLES = Object.freeze(["transport", "master"]);
+var SINGLES = Object.freeze(["transport", "master", "key"]);
 var same = (a2, b) => a2 === b || JSON.stringify(a2) === JSON.stringify(b);
 var isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 var plain = ({ position: position2, ...entity }) => entity;
@@ -27937,6 +28015,7 @@ var WORDS = Object.freeze({
   addSend: "Add a send",
   setSend: "Change a send",
   removeSend: "Remove a send",
+  setKey: "Change the key",
   setMaster: "Change the master",
   setTransport: "Change tempo, loop or time signature"
 });
@@ -27991,6 +28070,7 @@ function stampedDispatcher(dispatcher, stamp) {
 // src/ops/OpDispatcher.js
 var isOpen = (group) => group !== null && !group.closed;
 var OpDispatcher = class {
+  #loopNow = null;
   #project;
   #engine;
   #listeners = /* @__PURE__ */ new Set();
@@ -28013,6 +28093,7 @@ var OpDispatcher = class {
   // What may refuse an agent's edit, or null (guardEdits).
   #guard = null;
   // The last snapshot taken, which is still the project while the revision is the same.
+  #unheard = new UnheardLoops();
   #lastSnapshot = null;
   // The undo or redo in progress. A second waits for it.
   #stepping = null;
@@ -28200,7 +28281,14 @@ var OpDispatcher = class {
   }
   /** The musical clock, built from the project so the two cannot disagree. */
   transport(sampleRate = this.#engine?.context?.sampleRate ?? 48e3) {
-    return Transport.fromProject(this.#project, sampleRate);
+    return Transport.fromProject(this.#project, sampleRate, { loop: this.#loopNow });
+  }
+  /**
+   * Have something else come round than the session's own loop, `{ start, end, enabled }` in beats, or null for the session's again. It is what is
+   * heard now and no part of the session, so there is nothing to save or to undo.
+   */
+  setLoopNow(loop) {
+    this.#loopNow = loop;
   }
   /**
    * Send the transport position to every plugin.
@@ -28351,7 +28439,9 @@ var OpDispatcher = class {
     else if (before) group.spans.push({ before, after });
     this.#emit({ type: "changed", revision: result.revision, results: result.results, compiled });
     if (alone) this.#emitEdited("edit", label, by, touched);
-    return { ok: true, applied: true, revision: result.revision, results: result.results, compiled };
+    const warnings = this.#unheard.said(compiled, { project: this.#project, labelOf: (id) => this.engineNode(id)?.profile?.label });
+    for (const message of warnings) this.#emit({ type: "warning", message });
+    return { ok: true, applied: true, revision: result.revision, results: result.results, compiled, ...warnings.length > 0 ? { warnings } : {} };
   }
   /** The project as it is, not taken again while nothing has changed. For the history: a node's drawn position may be stale. */
   #snapshot() {
@@ -28844,7 +28934,9 @@ var HOST_CONFIG_KEYS = Object.freeze({
   // forgotten, so a piece left over from last week is not offered as if it were what was just open.
   handoffMinutes: "a whole number of minutes, at least 1",
   // How often the studio page keeps a recovery copy of the open session, when it has changed (src/host/Recovery.js).
-  recoverySeconds: "a whole number of seconds, at least 1"
+  recoverySeconds: "a whole number of seconds, at least 1",
+  // How long after the last change the simple page keeps the open song (web/app/Songs.js).
+  songSaveMs: "a whole number of milliseconds, at least 1"
 });
 var BOOLEAN_KEYS = /* @__PURE__ */ new Set(["alignTracks"]);
 function readHostConfig(json) {
@@ -30678,33 +30770,6 @@ function closeAutomation(project, { fromBeat, toBeat, trackIds }, { transport })
   });
 }
 
-// src/model/Scale.js
-var SCALES = Object.freeze({
-  major: [0, 2, 4, 5, 7, 9, 11],
-  minor: [0, 2, 3, 5, 7, 8, 10],
-  dorian: [0, 2, 3, 5, 7, 9, 10],
-  mixolydian: [0, 2, 4, 5, 7, 9, 10],
-  majorPentatonic: [0, 2, 4, 7, 9],
-  minorPentatonic: [0, 3, 5, 7, 10],
-  blues: [0, 3, 5, 6, 7, 10]
-});
-var SCALE_NAMES = Object.freeze(Object.keys(SCALES));
-function degrees(root, scale) {
-  if (!Number.isInteger(root) || root < 0 || root > 11) throw new Error(`root must be a whole number from 0 to 11: ${root}`);
-  const steps = SCALES[scale];
-  if (!steps) throw new Error(`no such scale: ${scale}; use one of ${SCALE_NAMES.join(", ")}`);
-  return steps.map((step) => (step + root) % 12);
-}
-function snapPitch(pitch, root, scale) {
-  const set = new Set(degrees(root, scale));
-  for (let distance = 0; distance <= 12; distance++) {
-    for (const candidate of [pitch - distance, pitch + distance]) {
-      if (candidate >= 0 && candidate <= 127 && set.has(candidate % 12)) return candidate;
-    }
-  }
-  throw new Error(`no pitch of the scale near ${pitch}`);
-}
-
 // src/model/NoteTransform.js
 function quantize(notes, { grid, strength = 1, ends: ends2 = false } = {}) {
   if (!(Number.isFinite(grid) && grid > 0)) throw new Error(`grid must be a number of beats above zero: ${grid}`);
@@ -31345,7 +31410,7 @@ function graphTools({ dispatcher }) {
           ...highNote === void 0 ? {} : { highNote }
         };
         const result = dispatcher.apply([change2]);
-        return result.ok ? ok({ revision: result.revision, connection: result.results[0] }) : failed(result.message, { kind: result.kind });
+        return result.ok ? ok({ revision: result.revision, connection: result.results[0], ...result.warnings ? { warnings: result.warnings } : {} }) : failed(result.message, { kind: result.kind });
       }
     },
     {
@@ -31634,10 +31699,11 @@ var WILDCARDS = Object.freeze({
 var RENDER_MODES = Object.freeze(["freeze", "unfreeze", "replace", "adjacent", "consolidate"]);
 var LEVELS_SECONDS = Object.freeze({ usual: 3, most: 20 });
 var FORMAT_PROPERTIES = {
-  fileType: { type: "string", enum: [...FILE_TYPES], description: `${EXPORT_FORMAT.fileType} when left out. flac holds the same samples in fewer bytes, and aiff the same ones for a program that wants it, both at 16 or 24 bits` },
-  bitDepth: { type: "integer", enum: [...BIT_DEPTHS], description: `${EXPORT_FORMAT.bitDepth} when left out. 32 is float, for wav, which holds peaks above full scale` },
+  fileType: { type: "string", enum: [...FILE_TYPES], description: `${EXPORT_FORMAT.fileType} when left out. flac holds the same samples in fewer bytes, and aiff the same ones for a program that wants it, both at 16 or 24 bits. mp3 and ogg (Ogg Vorbis) are small and leave some of the sound out: use them to share a mix, not to work on it further` },
+  bitDepth: { type: "integer", enum: [...BIT_DEPTHS], description: `${EXPORT_FORMAT.bitDepth} when left out. 32 is float, for wav, which holds peaks above full scale. Nothing for mp3 and ogg` },
+  bitrate: { type: "integer", enum: [...BITRATES], description: `For mp3 and ogg, in kbit/s: ${EXPORT_FORMAT.bitrate} when left out. An ogg is about that in stereo, and less in mono` },
   dither: { type: "boolean", description: "For 16 bits only: a faint steady hiss in place of the error of rounding" },
-  sampleRate: { type: "integer", enum: [...SAMPLE_RATES], description: "Converted after the render. The rate the project plays at when left out" },
+  sampleRate: { type: "integer", enum: [...SAMPLE_RATES], description: "Converted after the render. The rate the project plays at when left out. An mp3 is at most 48000" },
   channels: { type: "integer", enum: [1, 2], description: "1 is both sides averaged" },
   normalize: { type: "string", enum: [...NORMALIZE], description: "loudness brings it to targetLufs and peak brings its true peak to ceilingDbTP, with one gain for the whole file and no limiter" },
   targetLufs: { type: "number", minimum: -40, maximum: -5, description: `For loudness: ${EXPORT_FORMAT.targetLufs} when left out` },
@@ -31813,7 +31879,7 @@ function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems
     },
     {
       name: "audio_export_mix",
-      description: "Render the stereo mix of the whole project, time selection, or a named region and download a WAV, FLAC or AIFF in the paired browser. Without options it is a 16 bit stereo WAV at the level of the mix. The result has the levels of the file, with integrated loudness in LUFS and true peak, the gainDb that normalize gave it, and shortByDb, how far under targetLufs the peak ceiling kept it.",
+      description: "Render the stereo mix of the whole project, time selection, or a named region and download a WAV, FLAC, AIFF, MP3 or OGG in the paired browser. Without options it is a 16 bit stereo WAV at the level of the mix. The result has the levels of the file, with integrated loudness in LUFS and true peak, the gainDb that normalize gave it, and shortByDb, how far under targetLufs the peak ceiling kept it.",
       inputSchema: {
         type: "object",
         properties: {
@@ -31837,7 +31903,7 @@ function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems
     },
     {
       name: "audio_export_several",
-      description: "Render several WAV, FLAC or AIFF files and download them in one ZIP in the paired browser: each of parts, of each of sources, named by pattern. Quicker than one export each, since every source is rendered once and cut. The options for the file are those of audio_export_mix. normalize sets each file of the mix by itself and leaves tracks as they leave their faders. Returns each file with its length and levels, and in silent the names of those of a track with no sound there, which are left out.",
+      description: "Render several WAV, FLAC, AIFF, MP3 or OGG files and download them in one ZIP in the paired browser: each of parts, of each of sources, named by pattern. Quicker than one export each, since every source is rendered once and cut. The options for the file are those of audio_export_mix. normalize sets each file of the mix by itself and leaves tracks as they leave their faders. Returns each file with its length and levels, and in silent the names of those of a track with no sound there, which are left out.",
       inputSchema: {
         type: "object",
         properties: {
@@ -31870,7 +31936,7 @@ function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems
     },
     {
       name: "audio_export_stems",
-      description: "Render tracks to a ZIP of stems, a WAV, FLAC or AIFF each, taken at the fader and before the master, and request a download in the paired browser. Without trackIds they are the tracks that play straight to the master and are not muted, which add up to the mix: a bus holds what feeds it. Returns the filename, the entry names, any track that was silent and so left out, the revision, and in overFullScale the files whose loudest peaks are cut off, which bitDepth 32 avoids.",
+      description: "Render tracks to a ZIP of stems, a WAV, FLAC, AIFF, MP3 or OGG each, taken at the fader and before the master, and request a download in the paired browser. Without trackIds they are the tracks that play straight to the master and are not muted, which add up to the mix: a bus holds what feeds it. Returns the filename, the entry names, any track that was silent and so left out, the revision, and in overFullScale the files whose loudest peaks are cut off, which bitDepth 32 avoids.",
       inputSchema: {
         type: "object",
         properties: { trackIds: { type: "array", minItems: 1, items: { type: "string" } }, expectedRevision: { type: "integer" }, ...STEM_FORMAT }
@@ -32056,7 +32122,7 @@ function performanceTools({ dispatcher, onPlay, onStop, onPanic, launcher, reel,
     },
     {
       name: "transport_configure",
-      description: "Set the tempo, time signature or loop.",
+      description: "Set the tempo, time signature, loop or key. The key is what the note roll and the grids of the simple page go by, `{ root, scale }` with root in semitones above C, or null for none. It moves no notes.",
       inputSchema: {
         type: "object",
         properties: {
@@ -32064,13 +32130,18 @@ function performanceTools({ dispatcher, onPlay, onStop, onPanic, launcher, reel,
           beatsPerBar: { type: "integer" },
           loopStart: { type: "number" },
           loopEnd: { type: "number" },
-          loopEnabled: { type: "boolean" }
+          loopEnabled: { type: "boolean" },
+          key: {
+            type: ["object", "null"],
+            required: ["root", "scale"],
+            properties: { root: { type: "integer", minimum: 0, maximum: 11 }, scale: { type: "string", enum: [...SCALE_NAMES] } }
+          }
         }
       },
-      async handler({ tempo, ...rest } = {}) {
+      async handler({ tempo, key, ...rest } = {}) {
         const change2 = { op: "setTransport", ...rest };
         if (tempo !== void 0) change2.tempoPoints = [{ atBeat: 0, bpm: tempo }];
-        const result = dispatcher.apply([change2]);
+        const result = dispatcher.apply([...key !== void 0 && Object.keys(change2).length === 1 ? [] : [change2], ...key === void 0 ? [] : [{ op: "setKey", key }]]);
         return result.ok ? ok({ revision: result.revision }) : failed(result.message);
       }
     },
@@ -32086,6 +32157,7 @@ function performanceTools({ dispatcher, onPlay, onStop, onPanic, launcher, reel,
           errors: compiled.errors,
           compensation: compiled.compensation,
           loopDelays: compiled.loopDelays,
+          unheardLoops: compiled.unheardLoops,
           totalLatencyFrames: compiled.totalLatency,
           nodes: dispatcher.project.nodes.map((n2) => {
             const entry = dispatcher.engineNode(n2.id);
@@ -33895,6 +33967,7 @@ var EXPORT_TERMS = Object.freeze([
   { option: "fileType", term: jig4.exportFileType, kind: "string" },
   { option: "bitDepth", term: jig4.exportBitDepth, kind: "integer" },
   { option: "dither", term: jig4.exportDither, kind: "boolean" },
+  { option: "bitrate", term: jig4.exportBitrate, kind: "integer" },
   { option: "sampleRate", term: jig4.exportSampleRate, kind: "integer" },
   { option: "channels", term: jig4.exportChannels, kind: "integer" },
   { option: "normalize", term: jig4.exportLevel, kind: "string" },
@@ -33966,6 +34039,8 @@ function writeProject(project, { iri: iri3, created = null, states = /* @__PURE_
   if (author) lines.push(`    dcterms:creator ${string(author)} ;`);
   if (notes) lines.push(`    rdfs:comment ${string(notes)} ;`);
   if (project.settings.alignTracks !== null) lines.push(`    ${term3(jig5.alignTracks)} ${project.settings.alignTracks ? "true" : "false"} ;`);
+  const { key } = project;
+  if (key !== null) lines.push(`    ${term3(jig5.keyRoot)} ${integer(key.root)} ; ${term3(jig5.keyScale)} ${string(key.scale)} ;`);
   if (created) lines.push(`    dcterms:created ${string(created)}^^xsd:dateTime ;`);
   lines.push(`    ${term3(jig5.revision)} ${integer(project.revision)} ;`);
   if (tracks.length > 0) {
@@ -34310,6 +34385,11 @@ function readBoolean(term5, what = "alignTracks") {
   if (term5.value === "false" || term5.value === "0") return false;
   throw new Error(`${what} is true or false, not "${term5.value}"`);
 }
+function readKey(dataset2, iri3) {
+  const root = number3(one2(dataset2, iri3, jig7.keyRoot), "keyRoot");
+  const scale = value(one2(dataset2, iri3, jig7.keyScale));
+  return root === null && scale === null ? null : checkKey({ root, scale });
+}
 function findProject(dataset2) {
   const found = [];
   for (const quad3 of dataset2) {
@@ -34404,6 +34484,8 @@ function readNoteRange(dataset2, subject, id) {
 }
 function readArrangement(dataset2, iri3, tracks) {
   const changes = [];
+  const key = readKey(dataset2, iri3);
+  if (key !== null) changes.push({ op: "setKey", key });
   const masterIri = value(one2(dataset2, iri3, jig7.master));
   if (masterIri) {
     const channel = readChannel(dataset2, masterIri, "master");
@@ -35235,7 +35317,7 @@ function createSessions(ctx2) {
     try {
       d.project.setSettings(read.settings);
     } catch (error2) {
-      d.project.setSettings({ alignTracks: null });
+      d.project.setSettings(EMPTY_SETTINGS);
       log2(`project settings ignored: ${error2.message}`, "error");
     }
     ctx2.align?.fromSession();
@@ -35429,7 +35511,7 @@ function createPwa(ctx2) {
   const { window: window2, document: document2, $: $2, log: log2 } = ctx2;
   let offered = null;
   function showNetwork() {
-    $2("net-state").textContent = window2.navigator.onLine ? "" : "Offline. The page and the plugins you have opened still work.";
+    $2("net-state").textContent = window2.navigator.onLine ? "" : "Offline. New songs, and anything you have opened before, still work.";
   }
   function watchForUpdates(registration) {
     registration.addEventListener("updatefound", () => {

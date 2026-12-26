@@ -142,6 +142,14 @@ describe('feedback', () => {
     }
   })
 
+  it('names a loop that feeds nothing outside itself, which nothing hears', () => {
+    const held = { quantum: 128, latencyOf: latencies({ a: 256, b: 256 }) }
+    const loop = [['src', 'a'], ['a', 'b'], ['b', 'a']]
+    expect(compileGraph(graph(['src', 'a', 'b'], loop), held).unheardLoops.map(l => [...l].sort())).toEqual([['a', 'b']])
+    expect(compileGraph(graph(['src', 'a', 'b', 'out'], [...loop, ['b', 'out']]), held).unheardLoops).toEqual([])
+    expect(compileGraph(graph(['a'], [['a', 'a']]), held).unheardLoops).toEqual([['a']])
+  })
+
   it('names nothing in a graph with no loop, even where paths join', () => {
     const project = graph(['s', 'a', 'b', 'm'], [['s', 'a'], ['s', 'b'], ['a', 'm'], ['b', 'm', { toPort: 1 }]])
     expect(compileGraph(project).loopDelays).toEqual([])

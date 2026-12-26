@@ -8,16 +8,31 @@
 // Committed like the bundle, since the server has no build step. A test recomputes
 // it and fails when the committed file is stale, which is how a shell that lists a
 // file that is gone, or misses one that was added, gets noticed.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve, join } from 'node:path'
 import { isMain } from './is-main.js'
+import { PARTS } from '../src/model/SongParts.js'
+import { PROFILE_ACCEPT } from '../src/host/PluginLoader.js'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
 /**
- * The shell, as [servedPath, fileOnDisk] pairs. Paths are relative to the
+ * What a new song and Add a part play (src/model/SongParts.js), so that both work with no signal the first time. The profile is asked for by the plugin's
+ * address, and which form of it comes back is by the Accept header, so that is stated with it.
+ */
+function instrumentFiles () {
+  return [...new Set(PARTS.map(part => part.plugin))].flatMap(name => {
+    const dir = `plugins/${name}`
+    const code = readdirSync(resolve(root, dir)).filter(f => /\.(js|wasm)$/.test(f)).sort()
+    const skin = existsSync(resolve(root, dir, 'skin')) ? readdirSync(resolve(root, dir, 'skin')).sort().map(f => `skin/${f}`) : []
+    return [[`${dir}/`, `${dir}/profile.ttl`, PROFILE_ACCEPT], ...[...code, ...skin].map(f => [`${dir}/${f}`, `${dir}/${f}`])]
+  })
+}
+
+/**
+ * The shell, as [servedPath, fileOnDisk, accept] with the last where the server has several answers. Paths are relative to the
  * worker's scope. The shapes are fetched by the page at start, so they are part of it.
  */
 export function shellFiles () {
@@ -46,15 +61,19 @@ export function shellFiles () {
     ['src/engine/meter-processor.js', 'src/engine/meter-processor.js'],
     ['src/engine/render-brake-processor.js', 'src/engine/render-brake-processor.js'],
     ['src/engine/render-echo-processor.js', 'src/engine/render-echo-processor.js'],
+    ...inDir('encoders', f => f.endsWith('.wasm')),
     ...inDir('icons', f => f.endsWith('.png')),
+    web('new-song.ttl'),
+    ...instrumentFiles(),
     ...inDir('presets', f => f.endsWith('.ttl') || f === 'index.json'),
     ...inDir('loops', f => f === 'index.json')
   ]
 }
 
 export function buildPrecache () {
-  const files = shellFiles().map(([path, disk]) => ({
+  const files = shellFiles().map(([path, disk, accept]) => ({
     path,
+    ...(accept ? { accept } : {}),
     hash: createHash('sha256').update(readFileSync(resolve(root, disk))).digest('hex').slice(0, 16)
   }))
   const version = createHash('sha256').update(files.map(f => `${f.path}:${f.hash}`).join('\n')).digest('hex').slice(0, 12)

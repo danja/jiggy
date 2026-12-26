@@ -153,6 +153,36 @@ const result = await withChrome(async ({ send, session, evaluate, base }) => {
   assert.ok(read.loud && read.frames[0] === read.frames[1] && read.different === 0, `Chrome reads the same sound from the FLAC as from the WAV: ${JSON.stringify(read)}`)
   assert.ok(asFlac.bytes.length < asWav.length * 0.9, 'and it is smaller')
 
+  // Neither holds the same samples, so what Chrome reads from each is laid against the WAV: as long, in the same place, and near it. An MP3
+  // whose first frame does not say what its encoder added would be 1105 samples late and longer.
+  for (const fileType of ['mp3', 'ogg']) {
+    await open()
+    await choose('fileType', fileType)
+    assert.deepEqual(await shown(), ['fileType', 'bitrate', 'sampleRate', 'channels', 'normalize', 'tailSeconds'], `the fields for ${fileType}`)
+    await choose('bitrate', '256')
+    await press('.render-options button[type=submit]')
+    const { bytes } = await newest(`.${fileType}`)
+    await waitFor('the end of the export', () => evaluate("[...document.querySelectorAll('.render-progress button')].some(b => b.textContent === 'Done' && !b.hidden)"))
+    await evaluate("[...document.querySelectorAll('.render-progress button')].find(b => b.textContent === 'Done').click()")
+    const heard = await evaluate(`(async () => {
+      const { sampleRate } = window.__jigdaw.engine.context
+      const [wav, lossy] = await Promise.all(${JSON.stringify([asWav, bytes].map(b => Buffer.from(b).toString('base64')))}.map(text => new OfflineAudioContext(2, 1, sampleRate).decodeAudioData(Uint8Array.from(atob(text), c => c.charCodeAt(0)).buffer)))
+      const [a, b] = [wav, lossy].map(x => x.getChannelData(0))
+      const error = shift => { let e = 0, all = 0; for (let i = 4000; i < 100000; i++) { e += (a[i] - b[i + shift]) ** 2; all += a[i] ** 2 } return 10 * Math.log10(e / all) }
+      return { frames: [wav.length, lossy.length], error: error(0), besides: Math.min(error(-1), error(1)) }
+    })()`)
+    assert.equal(heard.frames[0], heard.frames[1], `${fileType} is as long as the WAV`)
+    assert.ok(heard.error < -20 && heard.error < heard.besides, `${fileType} is the same sound in the same place: ${JSON.stringify(heard)}`)
+    assert.ok(bytes.length < asWav.length / 3, 'and much smaller')
+    console.log(`Chrome reads from the ${fileType} the sound of the WAV, ${heard.error.toFixed(0)} dB from it, sample for sample in place`)
+    // From a file: down a pipe it cannot tell how long an MP3 is, and leaves the end of the last frame on.
+    const saved = join(folder, `read.${fileType}`)
+    writeFileSync(saved, bytes)
+    const ffmpeg = spawnSync('ffmpeg', ['-v', 'warning', '-err_detect', 'crccheck', '-i', saved, '-f', 'f32le', 'pipe:1'], { maxBuffer: 2 ** 28 })
+    rmSync(saved)
+    if (ffmpeg.error?.code !== 'ENOENT') assert.deepEqual([ffmpeg.stderr.toString(), ffmpeg.stdout.length / 8], ['', heard.frames[0]], `FFmpeg reads as much from the ${fileType} and has nothing to say about it`)
+  }
+
   // Chrome reads no AIFF, so another program is asked.
   await call('audio_export_mix', { fileType: 'aiff', bitDepth: 24 })
   const asAiff = (await newest('.aiff')).bytes

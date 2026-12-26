@@ -11,16 +11,27 @@ const middle = x => x.subarray(2000, x.length - 2000)
 
 describe('exportFormat', () => {
   it('is what Export has always written when nothing is asked for', () => {
-    expect(exportFormat()).toEqual({ fileType: 'wav', bitDepth: 16, dither: false, sampleRate: null, channels: 2, normalize: 'none', targetLufs: -14, ceilingDbTP: -1, tailSeconds: 2 })
+    expect(exportFormat()).toEqual({ fileType: 'wav', bitDepth: 16, dither: false, bitrate: null, sampleRate: null, channels: 2, normalize: 'none', targetLufs: -14, ceilingDbTP: -1, tailSeconds: 2 })
   })
 
   it.each([
     [{ bitDepth: 8 }, /bitDepth is 16, 24 or 32: 8/], [{ sampleRate: 22050 }, /sampleRate is one of/], [{ channels: 3 }, /channels is 1 or 2/],
     [{ normalize: 'loud' }, /normalize is one of/], [{ targetLufs: 0 }, /targetLufs is from -40/], [{ ceilingDbTP: 1 }, /ceilingDbTP is from -20/],
     [{ ceilingDbTP: NaN }, /ceilingDbTP/], [{ tailSeconds: -1 }, /tailSeconds is from 0/], [{ dither: 'yes' }, /dither is true or false/],
-    [{ bitDepth: 24, dither: true }, /dither is for 16 bits/], [{ fileType: 'mp3' }, /fileType is one of wav, flac, aiff: mp3/],
+    [{ bitDepth: 24, dither: true }, /dither is for 16 bits/], [{ fileType: 'wma' }, /fileType is one of wav, flac, aiff, mp3, ogg: wma/], [{ fileType: 'mp3', bitrate: 100 }, /bitrate is one of/],
+    [{ fileType: 'mp3', sampleRate: 96000 }, /an MP3 file is at most 48000 Hz/],
     [{ fileType: 'flac', bitDepth: 32 }, /a FLAC file is 16 or 24 bits/], [{ fileType: 'aiff', bitDepth: 32 }, /an AIFF file is 16 or 24 bits/], [{ bitdepth: 24 }, /no such export option: bitdepth/]
   ])('refuses %o and says why', (given, says) => { expect(() => exportFormat(given)).toThrow(says) })
+
+  it.each(['mp3', 'ogg'])('has a bitrate for %s and nothing about the size of a sample, whatever was chosen for another type', fileType => {
+    expect(exportFormat({ fileType })).toMatchObject({ bitrate: 256, bitDepth: null, dither: false })
+    expect(exportFormat({ fileType, bitDepth: 24, dither: true, bitrate: 128 })).toMatchObject({ bitrate: 128, bitDepth: null, dither: false })
+  })
+
+  it('brings an MP3 of a session at a rate it cannot have to 48 kHz, and nothing else', () => {
+    const at = (fileType, rate) => prepareExport(stereo(sine(440, rate, 0.5), undefined, rate), exportFormat({ fileType })).buffer
+    expect([at('mp3', 96000), at('mp3', 44100), at('ogg', 96000)].map(b => [b.sampleRate, b.length])).toEqual([[48000, 24000], [44100, 22050], [96000, 48000]])
+  })
 })
 
 describe('resample', () => {

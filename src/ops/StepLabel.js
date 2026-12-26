@@ -37,6 +37,7 @@ const WORDS = Object.freeze({
   addSend: 'Add a send',
   setSend: 'Change a send',
   removeSend: 'Remove a send',
+  setKey: 'Change the key',
   setMaster: 'Change the master',
   setTransport: 'Change tempo, loop or time signature'
 })

@@ -4,6 +4,7 @@
 // One group of the agent tools (docs/webmcp.md); src/mcp/tools.js assembles them in order and is the front door.
 import { ok, failed } from './Result.js'
 import { PERSON } from '../ActorName.js'
+import { SCALE_NAMES } from '../../model/Scale.js'
 
 const WHOSE = Object.freeze({
   type: 'object',
@@ -213,18 +214,22 @@ export function performanceTools ({ dispatcher, onPlay, onStop, onPanic, launche
 
     {
       name: 'transport_configure',
-      description: 'Set the tempo, time signature or loop.',
+      description: 'Set the tempo, time signature, loop or key. The key is what the note roll and the grids of the simple page go by, `{ root, scale }` with root in semitones above C, or null for none. It moves no notes.',
       inputSchema: {
         type: 'object',
         properties: {
           tempo: { type: 'number' }, beatsPerBar: { type: 'integer' },
-          loopStart: { type: 'number' }, loopEnd: { type: 'number' }, loopEnabled: { type: 'boolean' }
+          loopStart: { type: 'number' }, loopEnd: { type: 'number' }, loopEnabled: { type: 'boolean' },
+          key: {
+            type: ['object', 'null'], required: ['root', 'scale'],
+            properties: { root: { type: 'integer', minimum: 0, maximum: 11 }, scale: { type: 'string', enum: [...SCALE_NAMES] } }
+          }
         }
       },
-      async handler ({ tempo, ...rest } = {}) {
+      async handler ({ tempo, key, ...rest } = {}) {
         const change = { op: 'setTransport', ...rest }
         if (tempo !== undefined) change.tempoPoints = [{ atBeat: 0, bpm: tempo }]
-        const result = dispatcher.apply([change])
+        const result = dispatcher.apply([...(key !== undefined && Object.keys(change).length === 1 ? [] : [change]), ...(key === undefined ? [] : [{ op: 'setKey', key }])])
         return result.ok ? ok({ revision: result.revision }) : failed(result.message)
       }
     },
@@ -241,6 +246,7 @@ export function performanceTools ({ dispatcher, onPlay, onStop, onPanic, launche
           errors: compiled.errors,
           compensation: compiled.compensation,
           loopDelays: compiled.loopDelays,
+          unheardLoops: compiled.unheardLoops,
           totalLatencyFrames: compiled.totalLatency,
           nodes: dispatcher.project.nodes.map(n => {
             const entry = dispatcher.engineNode(n.id)

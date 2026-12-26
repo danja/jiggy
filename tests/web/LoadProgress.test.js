@@ -134,6 +134,6 @@ describe('the pages that open sessions', () => {
 
   it('the simple page does not call a tune with a missing plugin ready', () => {
     const source = readFileSync(resolve(import.meta.dirname, '../../web/simple.js'), 'utf8')
-    expect(source).toMatch(/opened\.errors\.length > 0\) log\(`\$\{tune\.label\} opened with/)
+    expect(source).toMatch(/opened\.errors\.length > 0\) log\(`\$\{title\} opened with/)
   })
 })

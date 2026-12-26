@@ -987,6 +987,21 @@ describe('rebuilding the audio links', () => {
     expect(between(engine).map(l => [l.from, l.delayFrames])).toEqual([['engine-1', 0], ['engine-2', 128]])
   })
 
+  it('says once when a loop feeds nothing outside itself, and again when an edit makes it so again', async () => {
+    const { d, a, b } = await twoLoaded(fakeEngine({ latency: 256 }))
+    const out = (await d.addPlugin('https://e.org/out')).nodeId
+    const said = []
+    d.subscribe(event => { if (event.type === 'warning') said.push(event.message) })
+    const looped = d.apply([edge(a, b), edge(b, a)])
+    expect(looped.warnings).toEqual(said)
+    expect(said).toHaveLength(1)
+    expect(said[0]).toMatch(/^Cascade and Cascade feed only each other, so they are not heard\. Connect one of them/)
+    expect(d.apply([{ op: 'setTransport', tempoPoints: [{ atBeat: 0, bpm: 90 }] }]).warnings).toBeUndefined()
+    const away = d.apply([edge(b, out)])
+    expect(away.warnings).toBeUndefined()
+    expect(d.apply([{ op: 'removeConnection', id: away.results[0].id ?? away.results[0] }]).warnings).toHaveLength(1)
+  })
+
   it('tears down every link before rebuilding, leaving nothing stale', async () => {
     const engine = fakeEngine()
     const { d, a, b } = await twoLoaded(engine)

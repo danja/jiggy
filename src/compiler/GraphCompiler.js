@@ -251,6 +251,9 @@ export function compileGraph (project, { latencyOf = () => 0, quantum = 128 } = 
 
   const loopDelays = closing(nodes, id => outgoing.get(id) ?? []).map(c => ({ connection: c.id, delayFrames: quantum }))
 
+  // What a track sends to its fader is what feeds nothing (EngineWiring.js), and every plugin in a loop feeds another.
+  const unheardLoops = cycles.filter(cycle => !crossing.some(c => cycle.includes(c.from.node)))
+
   const arrival = new Map(nodes.map(id => [id, componentArrival[componentIndex.get(id)]]))
   const order = componentOrder.flatMap(i => components[i])
 
@@ -265,6 +268,7 @@ export function compileGraph (project, { latencyOf = () => 0, quantum = 128 } = 
     arrival,
     compensation,
     loopDelays,
+    unheardLoops,
     totalLatency
   }
 }

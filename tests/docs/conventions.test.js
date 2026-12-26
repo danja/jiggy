@@ -10,7 +10,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { resolve, join, dirname, extname } from 'node:path'
-import { appSource } from '../ui/appSource.js'
+import { appSource, pageFiles } from '../ui/appSource.js'
 import { HIDDEN_DOCS } from '../../bin/docs-hidden.js'
 
 const root = resolve(import.meta.dirname, '../..')
@@ -474,8 +474,9 @@ describe('the ids the page reaches with $() exist in web/index.html', () => {
   // that assumption at either end: a renamed element in the HTML fails
   // silently at runtime, null where an element was expected, and the first
   // sign is usually a click that does nothing.
-  // Every file of the page, walked rather than named: tests/ui/appSource.js.
-  const app = appSource()
+  // Every module the page loads, followed from its imports. One that only the simple page loads is held to that page's markup
+  // (tests/web/SimplePage.test.js).
+  const app = pageFiles('web/app.js').map(read).join('\n')
   const page = read('web/index.html')
 
   it('has a matching id="..." for every literal $(\'...\') call', () => {

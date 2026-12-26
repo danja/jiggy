@@ -13,6 +13,9 @@ export const SCALES = Object.freeze({
   blues: [0, 3, 5, 6, 7, 10]
 })
 
+/** What each root is called, 0 to 11. */
+export const KEY_NAMES = Object.freeze(['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'])
+
 export const SCALE_NAMES = Object.freeze(Object.keys(SCALES))
 
 function degrees (root, scale) {
@@ -20,6 +23,13 @@ function degrees (root, scale) {
   const steps = SCALES[scale]
   if (!steps) throw new Error(`no such scale: ${scale}; use one of ${SCALE_NAMES.join(', ')}`)
   return steps.map(step => (step + root) % 12)
+}
+
+/** A key, `{ root, scale }`, as stored. Throws where it is not one. */
+export function checkKey (key) {
+  if (key === null || typeof key !== 'object') throw new Error('a key is a root and a scale')
+  degrees(key.root, key.scale)
+  return Object.freeze({ root: key.root, scale: key.scale })
 }
 
 /** True when `pitch` is a note of the scale in `root`. */

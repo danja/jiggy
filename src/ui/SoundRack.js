@@ -7,8 +7,8 @@
 //
 // Updated in place, like the cards: the panels are kept and only made again when the plugins on the track
 // change, so a knob being turned is not taken out of the page by the redraw an edit causes.
-export function createSoundRack (document, { onBack, panelFor }) {
-  for (const [name, fn] of Object.entries({ onBack, panelFor })) {
+export function createSoundRack (document, { onBack, onSound, panelFor }) {
+  for (const [name, fn] of Object.entries({ onBack, onSound, panelFor })) {
     if (typeof fn !== 'function') throw new Error(`createSoundRack needs ${name}`)
   }
   const element = document.createElement('section')
@@ -29,15 +29,42 @@ export function createSoundRack (document, { onBack, panelFor }) {
 
   const plugins = document.createElement('div')
   plugins.className = 'plugins'
-  element.append(back, title, plugins)
+  // The few sounds to choose between, above the controls that make any other.
+  const sounds = document.createElement('div')
+  sounds.id = 'rack-sounds'
+  sounds.setAttribute('role', 'group')
+  sounds.setAttribute('aria-label', 'Sounds')
+  // Every control of every plugin, which for a drum kit is a page many screens long: folded away where there are sounds to choose, and simply there where there are none.
+  const controls = document.createElement('details')
+  controls.id = 'rack-controls'
+  const summary = document.createElement('summary')
+  summary.textContent = 'Make your own sound'
+  controls.append(summary, plugins)
+  element.append(back, title, sounds, controls)
 
   let built = null
 
   return {
     element,
+    /** The sounds to choose from, `[{ name, on }]`, or none. A button is kept for as long as it has the same name, and so is the focus. */
+    drawSounds (list) {
+      sounds.hidden = summary.hidden = list.length === 0
+      if (list.length === 0) controls.open = true
+      if ([...sounds.children].map(b => b.textContent).join('|') !== list.map(s => s.name).join('|')) {
+        sounds.replaceChildren(...list.map(({ name }) => {
+          const button = document.createElement('button')
+          button.type = 'button'
+          button.textContent = name
+          button.addEventListener('click', () => onSound(name))
+          return button
+        }))
+      }
+      list.forEach(({ on }, i) => sounds.children[i].setAttribute('aria-pressed', String(on)))
+    },
     /** Show the rack for a track. `plugins`: `[{ id, label, about }]` in signal order. */
     show ({ label, plugins: list }) {
       title.textContent = `${label}: change the sound`
+      controls.open = sounds.hidden
       this.update(list)
       element.hidden = false
     },

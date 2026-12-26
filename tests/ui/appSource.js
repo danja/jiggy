@@ -26,6 +26,15 @@ export function appFile (path) {
   return readFileSync(join(root, path), 'utf8')
 }
 
+/** A page's entry and every module of web/app/ it loads, itself or through another, as its imports say: `web/app/` holds the modules of three pages. */
+export function pageFiles (entry) {
+  const found = new Set([entry])
+  for (const file of found) {
+    for (const [, name] of appFile(file).matchAll(/from '\.\/(?:app\/)?([\w-]+\.js)'/g)) found.add(`web/app/${name}`)
+  }
+  return [...found]
+}
+
 /** All of the page's source, one file after another. */
 export function appSource () {
   return appFiles().map(appFile).join('\n')

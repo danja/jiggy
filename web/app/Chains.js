@@ -4,6 +4,7 @@
 // chains are src/host/Chains.js, which the agents' tools use as well, so one an agent keeps is here and one a person keeps is there.
 import { MASTER_TRACK } from '../../src/model/Project.js'
 import { isEffect } from '../../src/ops/TrackChain.js'
+import { withConsent } from './Consent.js'
 
 /**
  * `run(words, work)` is the window's: it says the words, holds the window still while `work` runs and says what `work` returned.
@@ -88,9 +89,9 @@ export function createChainShelf (ctx, { trackId, run }) {
   const use = replace => {
     const chain = chosen()
     run(`Loading ${chain.name}…`, async say => {
-      const result = await chains.use(dispatcher, chain.name, {
+      const result = await withConsent(document, dispatcher, () => chains.use(dispatcher, chain.name, {
         trackId, replace, onLoading: (iri, at, total) => say(`Loading ${chain.name}, ${at} of ${total}…`)
-      })
+      }))
       if (!result.ok) return `${chain.name} was not used, and nothing is changed: ${result.message}.`
       return [`${chain.name} is on the track. Undo takes it off`, ...result.notes.map(note => note[0].toUpperCase() + note.slice(1))].join('. ') + '.'
     }, replace ? instead : after)

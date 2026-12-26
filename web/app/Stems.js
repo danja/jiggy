@@ -5,6 +5,7 @@
 import { writeZip } from '../../src/host/Zip.js'
 import { captureRenderSnapshot, hasRoutedAudio } from './TrackRender.js'
 import { exportFormat } from '../../src/engine/ExportFormat.js'
+import { encodersFor } from './Encoders.js'
 import { fileOf, held, peakOf, sha256hex, wavOf, withoutSilentEnd } from './RenderedAudio.js'
 import { chooseStems } from './RenderProgress.js'
 
@@ -107,12 +108,13 @@ export function createStems (ctx, { render, alone, loopRange, baseName, download
     if (expectedRevision !== undefined && expectedRevision !== d.project.revision) throw new Error('Stale project revision')
     const range = loopRange(d.project)
     const chosen = chosenFrom(d, trackIds)
+    const encoders = await encodersFor(ctx.document, [format])
     const snapshot = await captureRenderSnapshot(d)
     const entries = []
     const silent = await renderEach(chosen, { besideMix: true, range, snapshot, tailSeconds: format.tailSeconds }, async ({ label, buffer, trackLatencySeconds, mixLatencySeconds }) => {
       const name = `${String(entries.length + 1).padStart(2, '0')}-${label.replace(/[^\w.-]+/g, '-')}.${format.fileType}`
       // Taken at the fader, before the delay that lines the tracks up, so it is given that delay here.
-      const { bytes, levels } = await fileOf(held(buffer, Math.round((mixLatencySeconds - trackLatencySeconds) * buffer.sampleRate)), format)
+      const { bytes, levels } = await fileOf(held(buffer, Math.round((mixLatencySeconds - trackLatencySeconds) * buffer.sampleRate)), format, { encoders })
       entries.push({ name, bytes, over: format.bitDepth !== 32 && levels.peakDbFS > 0 })
     })
     const zip = writeZip(entries)

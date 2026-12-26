@@ -222,6 +222,7 @@ describe('opening over another piece', () => {
   const full = piece('Old', 77, [
     { op: 'setTransport', beatsPerBar: 3, loopStart: 0, loopEnd: 6, loopEnabled: true },
     { op: 'setMaster', gain: 0.3, pan: 0.5, muted: true },
+    { op: 'setKey', key: { root: 9, scale: 'minor' } },
     { op: 'setTrack', id: 'track-1', output: 'track-2' },
     { op: 'addSend', id: 'send-1', from: 'track-1', to: 'track-2', level: 0.5, tap: 'post' },
     { op: 'addMarker', id: 'marker-1', atBeat: 3, label: 'Old' },

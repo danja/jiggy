@@ -70,6 +70,9 @@ is wrong in INBOX.md.
   Right, the automation points (arrows, C, Delete), and the icon buttons, with real key presses and not dispatched events.
 - **Record your voice on the simple page** with a real microphone: the browser's permission prompt, the device it picks and how
   the take sounds are untried; the check used a stand-in stream.
+- **Send a song from a real phone** (new 2026-12-26, for [docs/phone-songs.md](docs/phone-songs.md)): on the simple page press New song, change the beat with a finger, add a B block with Copy to change, try the sounds and the key, turn on flight mode and start another song, then press Send my song, and say whether the share sheet
+  opened or a file was downloaded. Do it again with a recording in the song. Then get the file to the computer, open it in the studio, save it, and open that on the phone with Open a song file.
+  An iPhone and an Android phone may differ, above all in whether the file can be picked again.
 - **Use it on a real phone:** install the app, check it starts on the simple page, plays offline once loaded, does not scroll
   sideways, opens "Change the sound" as its own screen, carries a piece to the studio and back, and that the clip button bar is
   usable at that width.

@@ -41,6 +41,7 @@ const TYPES = Object.freeze({
   '.ttl': 'text/turtle; charset=utf-8',
   '.wasm': 'application/wasm',
   '.css': 'text/css; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
   '.wav': 'audio/wav',
   '.png': 'image/png',
   '.webmanifest': 'application/manifest+json; charset=utf-8'

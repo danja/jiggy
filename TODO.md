@@ -511,7 +511,7 @@ the page, it is research, not committed.
       author ships in its profile (LV2 has `pset:Preset` for this), saving one to a file, with kept chains, and A and B on the simple page.
 - [ ] **Kept chains: what is left.** Built 2026-12-23 (`src/ops/TrackChain.js`, `src/host/Chains.js`, `web/app/Chains.js`, the `chain_` tools,
       `npm run check:chains`): a track's plugins kept in the browser as a one-track project, and used on any track. Not built: saving one to a file and
-      reading one from a file, for another browser or another person; automation in a chain; foreign plugins, which a chain refuses to load as copying a track does.
+      reading one from a file, for another browser or another person; automation in a chain.
 - [ ] **MIDI learn and parameter mapping.** Bind a controller to a parameter explicitly, on top of the declared CC bindings
       Quefrency and 8-Bit 8asterd have. A learned binding can also write into the automation lanes.
 - [ ] **Input and monitoring FX chains.** Where a chain may sit besides a track and the master: an input monitoring chain, a
@@ -520,21 +520,18 @@ the page, it is research, not committed.
 
 ### Phase E. Render, export and delivery
 
-- [ ] **WAM plugins do not load at all yet, so exports and stems wait for that.** Read in the code on 2026-12-26, in the order it has to be done:
-      1. The runtime every WAM needs, `web/foreign/wam-host.js`, is third party (MIT) and is not in the repository: `bin/wam-fixtures.js` builds it from a checkout of
-         `wam-examples`. Shipping it is the maintainer's decision. `ForeignPlugin.js` also asks for it at `/foreign/`, which is wrong for a page under a path.
-      2. Only the Load button passes `foreign: true`. Opening a session, undo, duplicating a track, a chain and Load again do not, so a WAM would come back as a missing plugin.
-      3. What a WAM holds is asked for at a save and never given back (`ForeignSupport.add` takes no state).
-      4. `WamAdapter.js` sends notes at the time now and not at their own frame, and drops the time of automation. In an export every note of a tick would be wrong.
-      5. Then the export: the same consent, and the runtime in the offline context.
-- [ ] **Formats: what is left.** WAV, FLAC (`src/host/Flac.js`) and AIFF (`src/host/Aiff.js`, 2026-12-26) are in every export. MP3 and OGG only if the encoder runs in the page (WebCodecs does
-      not encode MP3 in every browser, so a WASM encoder may be needed). No FFmpeg dependency: a page cannot shell out. Chrome does not decode AIFF, so an exported one cannot be put back on a track there.
+- [ ] **WAM plugins: what is left.** They load, play, save, reopen and export (2026-12-26, [docs/wam.md](docs/wam.md), `npm run check:wam`). Tried by hand in Firefox. Not tried: Safari, and 20 of the
+      23 examples in `~/wam-examples`. Not built: a WAM's own interface, which would run in the host's page; the `trn:` profile of a published WAM, which its author
+      or a catalogue would have to write; a packaged Jig (`bin/wam.js`) playing notes to other WAMs in a WAM host, which needs a `WamProcessor`.
+- [ ] **Formats: what is left.** WAV, FLAC (`src/host/Flac.js`), AIFF (`src/host/Aiff.js`), MP3 and OGG (`src/host/LossyEncoder.js`, 2026-12-26) are in every export. The last two are LAME and
+      libvorbis as WebAssembly, copied from a pinned package into `web/encoders/` with their licences. Chrome does not decode AIFF, so an exported one cannot be put back on a track there. Left: a title and an artist in
+      the file, one mix in two formats from one render, and an MP3 made in Firefox or Safari.
 - [x] **Render queue.** Export several is built (`web/app/Batch.js`, `src/host/FileNames.js`): regions, the time selection and the whole project, of the
       mix and of tracks, named by a pattern, in one zip or a folder, with the choices kept in the session (`editor.ttl`). Any file can have a format of its own (`web/app/OwnFormats.js`, 2026-12-26).
 - [x] **A connection's `delayFrames` is gone (2026-12-26).** Nothing could set it. A feedback loop takes its delay from the plugins in it, and the engine adds one quantum
       to each loop, without which Firefox is silent (`loopDelays` in `src/compiler/GraphCompiler.js`; `npm run check:alignment` has a loop in Chrome, Firefox was measured by hand).
 - [ ] **Feedback loops, what is left.** A loop is refused unless its plugins hold 128 frames, though the engine's own delay would now be enough. Kept
-      (2026-12-26), because a loop made by accident can be at full volume at once. A setting that allows them would be the way, if anybody wants one. A loop that feeds nothing outside itself makes no sound, and nothing says so.
+      (2026-12-26), because a loop made by accident can be at full volume at once. A setting that allows them would be the way, if anybody wants one. A loop that feeds nothing outside itself makes no sound, and the edit that leaves one says so (`src/ops/UnheardLoops.js`).
 - [x] **Session archive, compare.** Comparing with a saved file and with a kept version is built (`web/app/Compare.js`, Versions section), the latter also for agents (`version_compare`; `audio_list` is the audio files for them). Save keeps all audio (maintainer's decision 2026-12-26); the Audio files dialog (`web/app/AudioFiles.js`) lists it, puts it back and exports without what no clip plays. The archive stays the
       zip `src/host/Zip.js` writes.
 
@@ -589,6 +586,13 @@ plugins are IRIs" premise.
          the audio, editor state) before any code.
       3. *Others to weigh:* Web Bluetooth MIDI for controllers; Web Locks and BroadcastChannel for two tabs of one session;
          installable plugin collections by URL.
+- [ ] **Songs on a phone, finished in the studio** (asked for 2026-12-26). The simple page becomes a song maker simple enough for a child, over the ordinary session, so the studio opens
+      what it makes and the phone opens it again. Designed in [docs/phone-songs.md](docs/phone-songs.md), with the order of work. Built 2026-12-26: songs that
+      keep themselves, undo, Open, and Send as a file (`npm run check:songs`). New song and
+      the grids for drums, bass, chords and a tune in the song's key too. Blocks, Surprise me, For grown-ups and
+      use with no signal too (`npm run check:offline`). Five sounds for each part, and the key with its notes. Next: a child tries it on a real phone. Left: patterns longer than four bars in a grid, which is why the bundled tunes' notes cannot be changed there.
+- [ ] **The key of a session elsewhere.** `jig:keyRoot` and `jig:keyScale` are set by the note roll, the simple page and `transport_configure`. Left: the bundled
+      pieces state none (so Add a part is not offered on them), and both terms are general enough to propose to `trn:`.
 - [ ] **The PWA.**
       - Web Share Target and File Handling: a shared or opened `.ttl`, `.zip` or plugin bundle opens as a session or bundle
         through the same path as Open.

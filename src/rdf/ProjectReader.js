@@ -12,6 +12,7 @@
 // an endpoint names its port exactly one way, that a connection is not a
 // duplicate. Those rules would then be enforced on a project a person built and
 // not on one they opened, which is the wrong way round.
+import { checkKey } from '../model/Scale.js'
 import { vocabulary as v } from './Vocabulary.js'
 import { objects, one, value, number, idOf } from './ReaderKit.js'
 
@@ -25,6 +26,13 @@ function readBoolean (term, what = 'alignTracks') {
   if (term.value === 'true' || term.value === '1') return true
   if (term.value === 'false' || term.value === '0') return false
   throw new Error(`${what} is true or false, not "${term.value}"`)
+}
+
+/** The key of the session, `{ root, scale }`, or null where it states neither. One without the other is refused. */
+function readKey (dataset, iri) {
+  const root = number(one(dataset, iri, jig.keyRoot), 'keyRoot')
+  const scale = value(one(dataset, iri, jig.keyScale))
+  return root === null && scale === null ? null : checkKey({ root, scale })
 }
 
 /** The one subject typed jig:Project. */
@@ -155,6 +163,8 @@ function readNoteRange (dataset, subject, id) {
  */
 function readArrangement (dataset, iri, tracks) {
   const changes = []
+  const key = readKey(dataset, iri)
+  if (key !== null) changes.push({ op: 'setKey', key })
   const masterIri = value(one(dataset, iri, jig.master))
   if (masterIri) {
     const channel = readChannel(dataset, masterIri, 'master')

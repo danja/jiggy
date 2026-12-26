@@ -14,7 +14,7 @@ import { shapeValidatorFromFile } from '../../src/validate/files.js'
 const IRI = 'https://s.test/song/'
 let validator
 beforeAll(async () => { validator = await shapeValidatorFromFile(resolve(import.meta.dirname, '../../vocabs/shapes.ttl')) })
-const other = { fileType: 'flac', bitDepth: 24, dither: true, sampleRate: 96000, channels: 1, normalize: 'loudness', targetLufs: -16.5, ceilingDbTP: -2, tailSeconds: 4, pattern: '$track/"$region" \\ é', toFolder: true }
+const other = { fileType: 'flac', bitDepth: 24, dither: true, bitrate: 128, sampleRate: 96000, channels: 1, normalize: 'loudness', targetLufs: -16.5, ceilingDbTP: -2, tailSeconds: 4, pattern: '$track/"$region" \\ é', toFolder: true }
 
 describe('the export choices of a session', () => {
   it('come back from its editor graph, each of them, and are no edit of the project', async () => {
@@ -50,7 +50,7 @@ describe('the export choices of a session', () => {
 
   it('are allowed by the shapes exactly where the model allows them', async () => {
     const values = {
-      fileType: ['wav', 'flac', 'aiff', 'mp3'], bitDepth: [16, 24, 32, 20], dither: [true, false], sampleRate: [44100, 48000, 96000, 22050], channels: [1, 2, 3], normalize: ['none', 'loudness', 'peak', 'loud'],
+      fileType: ['wav', 'flac', 'aiff', 'mp3', 'ogg', 'wma'], bitDepth: [16, 24, 32, 20], dither: [true, false], bitrate: [128, 192, 256, 320, 100], sampleRate: [44100, 48000, 96000, 22050], channels: [1, 2, 3], normalize: ['none', 'loudness', 'peak', 'loud'],
       targetLufs: [-40, -5, -40.5, -4.5], ceilingDbTP: [-20, 0, -20.5, 0.5], tailSeconds: [0, 30, -0.5, 30.5], pattern: ['x', 'x'.repeat(200), 'x'.repeat(201), '', ' '], toFolder: [true, false]
     }
     expect([...Object.keys(values), 'files']).toEqual(Object.keys(EXPORT_CHOICES))

@@ -250,19 +250,20 @@ starts on the simple page.
 
 ## Rendering
 
-- **Export** renders the whole arrangement to a stereo WAV, FLAC or AIFF, including audio after an enabled playback loop.
+- **Export** renders the whole arrangement to a stereo WAV, FLAC, AIFF, MP3 or OGG, including audio after an enabled playback loop.
   The output runs from the start through the final bar and gives effects two more seconds to ring out.
   Choose **Time selection** to export the loop range, **Razor area** for the time it covers, or **Named region** to export a saved section of the arrangement.
-  In the studio the dialog also says how the file is written: a WAV, a FLAC, which holds the same samples in fewer bytes, or an AIFF, for a program that wants one; 16 bit, with or without dither, 24 bit or, in a WAV, 32 bit float; 44.1, 48 or 96 kHz; stereo or mono; the
+  In the studio the dialog also says how the file is written: a WAV, a FLAC, which holds the same samples in fewer bytes, an AIFF, for a program that wants one, or an MP3 or an Ogg Vorbis, which are small and leave some of the sound out; 16 bit, with or without dither, 24 bit or, in a WAV, 32 bit float, or for an MP3 or OGG a bitrate from 128 to 320 kbit/s; 44.1, 48 or 96 kHz; stereo or mono; the
   level as mixed, or set to a loudness in LUFS or a true peak; and how long effects ring out at the end. It is one gain and no limiter, so
   a loudness that would take the peak over the ceiling is not reached, and the result says by how much. The choices are saved with the session.
+  An MP3 is at 48 kHz at most. It says how much its encoder added at each end, so a player that reads that (Chrome and FFmpeg do) gives back the length and the timing of the WAV.
   The menu on a region also offers **Export region**, which opens the same dialog with that region chosen. These exports end at the selected boundary.
   The progress dialog draws the mix as it renders. Export runs offline and leaves the live transport alone.
   **Cancel render** or Escape cancels an export or a track render without saving a partial result.
   Jiggy asks plugins for their current state, so an asset replaced during the session can be rendered before saving.
   The offline mix matched the live master sample for sample in Chromium with faded audio clips, a bus and a send.
   A separate check matched on Pulse with MIDI notes, automated cutoff and automated master level.
-- **Export several** (under More) puts several WAV, FLAC or AIFF files in one zip, or in a folder you choose: any of the regions, the time selection, the razor area and the whole project, each of the mix and of any
+- **Export several** (under More) puts several WAV, FLAC, AIFF, MP3 or OGG files in one zip, or in a folder you choose: any of the regions, the time selection, the razor area and the whole project, each of the mix and of any
   tracks. A pattern names them, with REAPER's names for the wildcards: `$project`, `$region`, `$regionnumber`, `$track`, `$tracknumber`, `$filenumber` and `$date`. A slash
   makes a folder. In a folder of yours they go in a new folder, so nothing there is written over, and an export that is cancelled or fails leaves none of them. Firefox and Safari
   have no way to choose one, so there it is always a zip. The choices are saved with the session and offered again, those of Export too; the folder itself is asked for each time. The names are shown as the pattern is typed, and one name for two files is refused. The mix is rendered once and cut, so ten regions take one render,
@@ -280,7 +281,7 @@ starts on the simple page.
 - **Compare with a saved file** (Versions) lists what is different between the open project and a session on disk, track by track and in words: levels, plugins and
   their settings, clips, notes, automation, routing, tempo and markers, each with what it was. The file is read and not opened. Layout is not compared.
   **Compare** beside a version kept there does the same with that version, and an agent has it as `version_compare`, also between two versions.
-- **Stems** render tracks to a WAV, FLAC or AIFF each in one zip, with the options of Export except the level, taken at the fader and lined up as they are in the mix. The tracks that play straight to
+- **Stems** render tracks to a WAV, FLAC, AIFF, MP3 or OGG each in one zip, with the options of Export except the level, taken at the fader and lined up as they are in the mix. The tracks that play straight to
   the master are chosen to start with, which add up to the mix (checked sample by sample in Chrome by `npm run check:stems`); any others can be chosen.
   They can go into this project instead: each stem is an audio clip on a new track below its original, which is kept and muted, in one undo step. The new tracks play into the same bus and have
   the same sends, so the mix sounds the same (checked sample by sample by the same command). The originals keep running; Freeze is what saves processing.
@@ -326,11 +327,20 @@ starts on the simple page.
 
 ## The simple page
 
-- Six tunes as big buttons, Play and Stop, a Speed slider in plain words, and a card per instrument with On
+- **New song** starts a beat playing and puts its grid on the screen: the drums across, time going down, and a square to press for each. **Add a part** puts in a bass, chords or a tune the same way, with the notes of the song's key across, so none is wrong. Each opens again from its card (Change the beat, notes or chords), for any part of one to four bars in one clip. Sounds the grid has no square for stay and are counted.
+- **Blocks** make a song of verses and choruses. The song is a row such as A A B A, and the buttons under it put the chosen block in again, copy it to be changed, move it or take it out. A change to one A is made in every A. In the studio each block is a region.
+- **Surprise me** in a grid swaps the notes for another phrase of that part. One Undo brings the old ones back.
+- **It works with no signal** once the page has been opened, with every instrument that New song and Add a part use.
+- **For grown-ups**, at the foot of the page, holds the script, the studio and the links out of the page.
+- The bundled tunes are under Start from a tune. Then there are Play and Stop, a Speed slider in plain words, and a card per instrument with On
   and Off, its loudness, and "Change the sound".
-- "Change the sound" opens a rack screen for that track: its plugins as generated panels, with Back, a
+- **Key**, with Happy and Sad for major and minor, puts the whole song in another key, notes and all. The drums and a recorded voice stay as they are.
+- "Change the sound" opens a rack screen for that track: five sounds to press for a part made on the page, and its plugins as generated panels, with Back, a
   history entry so the browser's Back works too.
-- Record your voice into a new track, save the piece, and make a sound file (a WAV).
+- Record your voice into a new track, and make a sound file (a WAV).
+- **My songs.** A song keeps itself in the browser as it is changed, with no Save button. The list opens, deletes and brings back songs, and a song can be given a name.
+- **Undo and Redo**, where the whole drag of a slider is one step.
+- **Send my song** makes the session file the studio opens, through the phone's share sheet where it takes one and otherwise as a download. **Open a song file** opens what the studio saved, beside the songs already there.
 - Targets are 44px and the layout is one column with no sideways scroll at phone width.
 
 ## The Reel page
@@ -384,6 +394,9 @@ profile and loadable by its IRI:
 - *Effects:* Cascade (reverb), Ferrite (neural amp and cabinet or room), Dynamix (compressor, limiter,
   clipper, with a sidechain key), Squelch (acid filter), Tremolo, Quefrency (formant and pitch), Lookahead,
   Boost, and three JSFX effects (gain trim, one-pole filter, soft clipper).
+
+**Web Audio Modules** (WAM 2.0, another format for web plugins) load by the IRI of a profile, once a person has agreed to each: one runs with the page's own
+access, which a Jig does not. They play, follow envelopes, are saved with what they hold and are in every export ([wam.md](wam.md); `npm run check:wam`).
 
 **10 presets** are bundled: Night Shift, Glass Hours (a 40 bar piece of clips), Chiptune, Acid, Generative through effects, Sam in a room, Fender into the
 Ropery, Fugue, Generative Gamelan, and Through Keyframe. Each is played offline in a test and must put sound on every track that has a sound maker.

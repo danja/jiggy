@@ -12,6 +12,7 @@
 import { describe, it, expect, beforeEach } from 'vitest'
 import { OpDispatcher } from '../../src/ops/OpDispatcher.js'
 import { openProject } from '../../src/ops/OpenProject.js'
+import { inputsOf } from '../../src/model/Endpoints.js'
 import { Project } from '../../src/model/Project.js'
 import { ForeignTrust } from '../../src/host/ForeignTrust.js'
 import { ForeignFound } from '../../src/host/LoadError.js'
@@ -185,5 +186,11 @@ describe('adding a foreign plugin', () => {
     dispatcher.foreignTrust.consent(request.iri, request.digest)
     expect((await dispatcher.loadAgain()).loaded).toEqual(['n'])
     expect(foreign.loaded).toEqual([IRI])
+  })
+
+  it('has ports to join and no parameter to modulate, since its parameters are not AudioParams', () => {
+    const profile = { audioInputs: 1, accepts: [], ports: [{ symbol: 'time' }] }
+    expect(inputsOf(profile).map(p => p.portSymbol)).toEqual([undefined, 'time'])
+    expect(inputsOf({ ...profile, kind: 'foreign' }).map(p => p.portSymbol)).toEqual([undefined])
   })
 })

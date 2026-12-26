@@ -34,7 +34,7 @@ keys, play, stop, panic, record, record MIDI, tap tempo, loop, click, a count-in
 the MIDI import and export buttons, stems, open and install. Seven tabs sit under it: Arrangement, Plugins, Routing, Mixer, Launcher,
 Script and Settings. Opening the Chiptune preset made six tracks with names, mute and solo, and no clips drawn in the
 lanes, and the lane area took about the left half of the width. I did not press Play, so this note says nothing about how it sounds.
-The simple page is a heading and nine buttons under "Pick a tune", which is as plain as a first screen gets.
+The simple page was, when this was written, a heading and nine buttons under "Pick a tune". Since 2026-12-26 it begins with New song ([phone-songs.md](phone-songs.md)).
 
 What that says about the learning curve:
 
@@ -211,11 +211,11 @@ that R records; Reaper's R turns repeat on and off and Ctrl+R records, and Jiggy
 - **Invite, and fork.** Collaboration there is by account: a project's menu has Invite Collaborators, by username or email, and a creator can allow others to fork a project into their own account. [collaboration.md](collaboration.md) covers invitation by link. Forking has a direct equivalent: a session is a file at an address, so opening a copy of someone's published session is a fork, and whether a session may be copied is a statement the publisher makes (a licence, or an explicit permission) and the host reads. Neither is designed yet.
 - **A Splitter.** BandLab offers stem separation into vocals, drums, bass and other, free. It is a large feature, and the TODO already lists heavy analysis as research to run in WebAssembly or ONNX in the page. It is not proposed here.
 - **A built-in tutorial.** BandLab's Studio has one (Menu, Help, Show Tutorial). This note decides against a tour, on the view that it is clicked through and forgotten, and BandLab is the case against that view. The first-hour test with a person is where to find out which is right, and the tutorial is not ruled out if it shows people stopping.
-- **Cloud sync across devices.** Everything lives in the person's account there. Jiggy keeps a session as files in the browser and on a server only if the person puts it there, so a session moving between a laptop and a phone is a link or a file today. A shared folder or a room (collaboration.md) is the nearest thing planned.
+- **Cloud sync across devices.** Everything lives in the person's account there. Jiggy keeps a session as files in the browser and on a server only if the person puts it there, so a session moving between a laptop and a phone is a file today. A shared folder or a room (collaboration.md) is the nearest thing planned.
 
 ## Open questions
 
-- **Where does the simple page go?** It could remain the page a link opens, as Simple on the same app. That removes a page and
+- **Where does the simple page go?** [phone-songs.md](phone-songs.md) proposes that it becomes a song maker for a phone. Before that: it could remain the page a link opens, as Simple on the same app. That removes a page and
   keeps the address.
 - **Which Reaper conventions are worth the cost of copying?** A track's control panel and mixer strip are the first two, and
   the TODO item for them is the place to settle it.

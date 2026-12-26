@@ -440,6 +440,7 @@ Jiggy depends on none of them.
 - `~/github/transmission` gives the `trn:` vocabulary and the discovered/curated split, and
   now hosts Jigs itself by linking `jigdaw_core`, which makes it the one place a
   change to that library is felt outside this repository
+- `~/wam-examples` is the Web Audio Modules SDK and 23 of its plugins, to compare the two formats and for `npm run check:wam`
 - `~/github/downspout` gives 52 hand-written profiles, the format in real use
 - `~/github/valis` gives instruments as RDF, and the ontology to registry symmetry test
 - `~/github/jig-essentials` holds essential plugins in Jig format (JigComp, JigEQ,

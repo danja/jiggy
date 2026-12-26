@@ -33,6 +33,8 @@ export function createArrangementRoll (ctx, edit) {
       { op: 'setClipNotes', id, notes }
     ]),
     onAudition: audition,
+    // The key alone: the notes stay as they are written.
+    onKey: key => edit([{ op: 'setKey', key }]),
     // The events of a clip replace as one edit, like its notes.
     onControllers: (id, controllers) => edit([{ op: 'setClipControllers', id, controllers }]),
     onLoop: (id, loopBeats) => edit([{ op: 'setClip', id, loopBeats }]),
@@ -64,7 +66,7 @@ export function createArrangementRoll (ctx, edit) {
     const clip = project.clip(id)
     if (!clip || clip.kind !== 'midi') return
     const track = project.tracks.find(t => t.id === clip.track)
-    pianoRoll.show(clip, { beatsPerBar: project.transport.beatsPerBar, label: ctx.rack.trackLabel(track, project.tracks.indexOf(track)) })
+    pianoRoll.show(clip, { beatsPerBar: project.transport.beatsPerBar, key: project.key, label: ctx.rack.trackLabel(track, project.tracks.indexOf(track)) })
     // The dock sits below the timeline, off screen on a short window, so opening the roll looked like nothing happened.
     pianoRoll.element.scrollIntoView?.({ block: 'nearest' })
   }

@@ -10,6 +10,7 @@ function build () {
   const calls = []
   const made = []
   const rack = createSoundRack(document, {
+    onSound: name => calls.push(name),
     onBack: () => calls.push('back'),
     panelFor: id => { made.push(id); const p = document.createElement('div'); p.className = `panel-${id}`; return p }
   })
@@ -19,6 +20,32 @@ function build () {
 const plugins = [{ id: 'a', label: 'Square lead', about: 'A bright lead sound.' }, { id: 'b', label: 'Echo', about: null }]
 
 describe('the sound rack', () => {
+  it('folds the controls away where there are sounds, and has them open with nothing to press where there are none', () => {
+    const { rack } = build()
+    const controls = document.getElementById('rack-controls')
+    const summary = controls.querySelector('summary')
+    rack.drawSounds([{ name: 'Warm', on: true }])
+    rack.show({ label: 'Bass', plugins })
+    expect([controls.open, summary.hidden]).toEqual([false, false])
+    rack.hide()
+    rack.drawSounds([])
+    rack.show({ label: 'Lead', plugins })
+    expect([controls.open, summary.hidden, controls.querySelectorAll('.plugin').length]).toEqual([true, true, 2])
+  })
+
+  it('offers the sounds, marks the one it has, and keeps the button that was pressed', () => {
+    const { rack, calls } = build()
+    const group = document.getElementById('rack-sounds')
+    rack.drawSounds([])
+    expect(group.hidden).toBe(true)
+    rack.drawSounds([{ name: 'Warm', on: true }, { name: 'Robot', on: false }])
+    const [, robot] = group.children
+    robot.dispatchEvent(new window.Event('click'))
+    expect(calls).toEqual(['Robot'])
+    rack.drawSounds([{ name: 'Warm', on: false }, { name: 'Robot', on: true }])
+    expect([group.hidden, group.children[1] === robot, robot.getAttribute('aria-pressed'), group.children[0].getAttribute('aria-pressed')]).toEqual([false, true, 'true', 'false'])
+  })
+
   it('is hidden until shown, then names the track, offers Back first, and has a panel for each plugin in order', () => {
     const { rack, made } = build()
     expect(rack.open).toBe(false)
@@ -81,7 +108,7 @@ describe('the sound rack', () => {
   })
 
   it('will not be built without its handlers', () => {
-    expect(() => createSoundRack(document, { onBack () {} })).toThrow(/panelFor/)
-    expect(() => createSoundRack(document, { panelFor () {} })).toThrow(/onBack/)
+    expect(() => createSoundRack(document, { onBack () {}, onSound () {} })).toThrow(/panelFor/)
+    expect(() => createSoundRack(document, { panelFor () {}, onSound () {} })).toThrow(/onBack/)
   })
 })

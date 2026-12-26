@@ -35,7 +35,7 @@
 </p>
 <p>
   This page is generated from the vocabulary, so it cannot drift from it.
-  229 terms.
+  232 terms.
 </p>
 
 <h2>Classes</h2>
@@ -478,7 +478,9 @@
   <dt id="entryPoint"><code>jig:entryPoint</code> <span class="label">entry point</span></dt>
   <dd>The path inside the container the adapter starts at, such as index.js.</dd>
   <dt id="exportBitDepth"><code>jig:exportBitDepth</code> <span class="label">export bit depth</span></dt>
-  <dd>The bits of a sample in an exported file: 16, 24, or 32 for float. 16 when absent. Editor metadata.</dd>
+  <dd>The bits of a sample in an exported file: 16, 24, or 32 for float. 16 when absent. An mp3 or ogg has none, and one stated beside it does nothing. Editor metadata.</dd>
+  <dt id="exportBitrate"><code>jig:exportBitrate</code> <span class="label">export bitrate</span></dt>
+  <dd>The bitrate of an exported mp3 in kilobits a second, and about what a stereo ogg comes to: 128, 192, 256 or 320. 256 when absent. It does nothing for another file type. Editor metadata.</dd>
   <dt id="exportCeiling"><code>jig:exportCeiling</code> <span class="label">export ceiling</span></dt>
   <dd>The highest true peak of a file whose level is set, in dBTP, from -20 to 0. -1 when absent. Editor metadata.</dd>
   <dt id="exportChannels"><code>jig:exportChannels</code> <span class="label">export channels</span></dt>
@@ -486,7 +488,7 @@
   <dt id="exportDither"><code>jig:exportDither</code> <span class="label">export dither</span></dt>
   <dd>Whether a 16 bit file is dithered. Absent means it is not. It may be true beside another bit depth, where it does nothing. Editor metadata.</dd>
   <dt id="exportFileType"><code>jig:exportFileType</code> <span class="label">export file type</span></dt>
-  <dd>The type of an exported file: wav, flac or aiff. wav when absent. Editor metadata.</dd>
+  <dd>The type of an exported file: wav, flac, aiff, mp3, or ogg for Ogg Vorbis. wav when absent. Editor metadata.</dd>
   <dt id="exportLevel"><code>jig:exportLevel</code> <span class="label">export level</span></dt>
   <dd>How the level of an exported file is set: none (as mixed), loudness or peak. none when absent. Editor metadata.</dd>
   <dt id="exportLoudness"><code>jig:exportLoudness</code> <span class="label">export loudness</span></dt>
@@ -496,7 +498,7 @@
   <dt id="exportPart"><code>jig:exportPart</code> <span class="label">export part</span></dt>
   <dd>What an exported file is of when it is no region: project (all of it), loop (the time selection) or area (the razor area). Editor metadata.</dd>
   <dt id="exportSampleRate"><code>jig:exportSampleRate</code> <span class="label">export sample rate</span></dt>
-  <dd>The sample rate of an exported file in hertz: 44100, 48000 or 96000. Absent means the rate the session plays at. Editor metadata.</dd>
+  <dd>The sample rate of an exported file in hertz: 44100, 48000 or 96000. Absent means the rate the session plays at. An mp3 is at most 48000. Editor metadata.</dd>
   <dt id="exportTail"><code>jig:exportTail</code> <span class="label">export tail</span></dt>
   <dd>The seconds after the end of the session that an export of all of it lasts, from 0 to 30. 2 when absent. Editor metadata.</dd>
   <dt id="exportToFolder"><code>jig:exportToFolder</code> <span class="label">export to folder</span></dt>
@@ -540,6 +542,12 @@
         every resource, because the profile and the code it points at need not come from
         the same origin and the whole install story is that a host runs code it found by
         following a link.</dd>
+  <dt id="keyRoot"><code>jig:keyRoot</code> <span class="label">key root</span></dt>
+  <dd>The note the key of this session is built on, in semitones above C: 0 is C and 11 is B. Stated together with
+        jig:keyScale, or not at all. It says what the music is in, for a host that offers notes, and changes nothing that is heard. It is
+        not part of a revision and changing it is not an undo step.</dd>
+  <dt id="keyScale"><code>jig:keyScale</code> <span class="label">key scale</span></dt>
+  <dd>The scale of the key of this session, above its jig:keyRoot: major, minor, dorian, mixolydian, majorPentatonic, minorPentatonic or blues.</dd>
   <dt id="laneHeight"><code>jig:laneHeight</code> <span class="label">lane height</span></dt>
   <dd>How tall the track's lane is drawn, in pixels, when it has been dragged to a height of its own.
         Editor metadata, and when present it replaces the height of the track's jig:laneSize; absent, the lane is the

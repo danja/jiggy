@@ -71,7 +71,7 @@ describe('choosing stems', () => {
       dialog.querySelector('form').dispatchEvent(new window.Event('submit', { cancelable: true }))
       return answer
     }
-    expect(await choose()).toEqual({ trackIds: ['a'], into: 'zip', format: { fileType: 'flac', bitDepth: 16, dither: false, sampleRate: null, channels: 2, tailSeconds: 2 } })
+    expect(await choose()).toEqual({ trackIds: ['a'], into: 'zip', format: { fileType: 'flac', bitDepth: 16, dither: false, bitrate: 256, sampleRate: null, channels: 2, tailSeconds: 2 } })
     expect(await choose('project')).toEqual({ trackIds: ['a'], into: 'project', format: null })
   })
 })

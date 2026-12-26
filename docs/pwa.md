@@ -85,7 +85,7 @@ It is not offered by a dialog and it is not offered before the page has finished
 
 ## Where it is served
 
-The studio page keeps a recovery copy of the open session in IndexedDB every `recoverySeconds` from `web/host.json`, when the session has changed and holds a plugin. It is the bytes Save writes, taken without an undo step, and it is kept apart from any saved file: saving removes it, and the next visit offers it with the time it was kept and the choice Recover it or Discard it. While that offer waits, no newer copy replaces it. The simple page keeps none yet. Where local file storage is used instead, it follows [project-folder.md](project-folder.md): the files a web server could serve, with relative links and a Turtle manifest for the audio.
+The studio page keeps a recovery copy of the open session in IndexedDB every `recoverySeconds` from `web/host.json`, when the session has changed and holds a plugin. It is the bytes Save writes, taken without an undo step, and it is kept apart from any saved file: saving removes it, and the next visit offers it with the time it was kept and the choice Recover it or Discard it. While that offer waits, no newer copy replaces it. The simple page keeps each song a person makes instead, until they remove it ([phone-songs.md](phone-songs.md)). Where local file storage is used instead, it follows [project-folder.md](project-folder.md): the files a web server could serve, with relative links and a Turtle manifest for the audio.
 
 A piece is carried between the two pages: the link to the other page keeps the open session (the same bytes Save writes, held in IndexedDB for `handoffMinutes` from `web/host.json`, once) and the other page offers it with Open it and Not now. A piece is the session's own RDF; nothing about carrying it is in the model.
 
@@ -98,7 +98,7 @@ published, in a folder of its own name beside it.
 A collection link or an offer to recover or carry a piece takes priority. The separate player is still at `simple.html`.
 On the simple page, "Change the sound" on a track takes you to a rack screen for it (its plugins as generated panels, with Back to the instruments).
 
-The installed app opens the simple page: the manifest's `start_url` is `simple.html`, its `scope` is `./` so the studio page is inside it, and each page links to the other ("Full studio", "Simple version"); the studio is also a home-screen shortcut. Both are relative, and the app worker registers with a URL
+The installed app opens the simple page: the manifest's `start_url` is `simple.html`, its `scope` is `./` so the studio page is inside it, and each page links to the other ("Open the full studio" under For grown-ups, and "Simple version"); the studio is also a home-screen shortcut. Both are relative, and the app worker registers with a URL
 relative to the page, so the same files work at the root of a host and under a path such as
 `strandz.it/jigdaw/`.
 
@@ -142,7 +142,7 @@ Not checked: an install on a phone, a real offline network rather than a stopped
   dispatcher reaches both. A simple mode inside the current page was rejected because every
   control of the DAW would then have to be hidden by a flag.
 - **Export.** The Export button is the in-page bounce of `src/engine/Bounce.js`, the same one the studio's
-  Export and Freeze use; the app has no renderer of its own. It writes WAV. MP3 needs an encoder in the page
-  (TODO.md, Phase E).
+  Export and Freeze use; the app has no renderer of its own. It writes a WAV.
+  The studio's also writes FLAC, AIFF, MP3 and OGG, with encoders the shell keeps for use offline (`web/encoders/`).
 - **Recovery.** Offline use of a session, and the origin private file system as its store, is
   Phase F.

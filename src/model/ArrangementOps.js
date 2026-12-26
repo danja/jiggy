@@ -7,6 +7,7 @@
 //
 // The model and the file carry all of it. The compiler and scheduler do not
 // yet act on sends, bus outputs or envelopes; see TODO.md, phases T3 and T5.
+import { checkKey } from './Scale.js'
 
 // The id a node's `track` has when it is on the master rather than on a track. Reserved: no track may
 // take it, so a node's `track` names a track or the master and never both.
@@ -42,11 +43,13 @@ export function checkNoteRange ({ lowNote, highNote }, what = 'a note range') {
 }
 
 export function emptyArrangement () {
-  return { master: { ...DEFAULT_MASTER }, sends: new Map(), markers: new Map(), regions: new Map(), envelopes: new Map() }
+  return { key: null, master: { ...DEFAULT_MASTER }, sends: new Map(), markers: new Map(), regions: new Map(), envelopes: new Map() }
 }
 
 export function cloneArrangement (state) {
   return {
+    // Frozen, and replaced whole.
+    key: state.key,
     master: { ...state.master },
     sends: new Map([...state.sends].map(([id, s]) => [id, { ...s }])),
     markers: new Map([...state.markers].map(([id, m]) => [id, { ...m }])),
@@ -131,6 +134,13 @@ function checkTarget (state, target) {
 }
 
 export const ARRANGEMENT_OPERATIONS = {
+  /** The key the music is in, `{ root, scale }`, or null for not stated. It moves no note: that is `src/model/KeyChange.js`. */
+  setKey (state, change) {
+    if (change.key === undefined) throw new Error('needs a key, or null for none')
+    state.key = change.key === null ? null : checkKey(change.key)
+    return 'key'
+  },
+
   setMaster (state, change) {
     const next = { ...state.master }
     if (change.gain !== undefined) { finiteAtLeast(change.gain, 0, 'master gain'); next.gain = change.gain }
@@ -316,6 +326,7 @@ export function checkSignaturePoints (initialBeatsPerBar, points) {
 /** The changes that rebuild this part of a snapshot, after tracks and nodes exist. */
 export function arrangementChanges (snapshot) {
   return [
+    { op: 'setKey', key: snapshot.key },
     { op: 'setMaster', ...snapshot.master },
     ...snapshot.tracks.filter(t => t.output).map(t => ({ op: 'setTrack', id: t.id, output: t.output })),
     ...snapshot.sends.map(s => ({ op: 'addSend', ...s })),
@@ -349,6 +360,7 @@ export function arrangementReconcile (current, target) {
   for (const t of target.tracks) {
     if (outputs(currentTracks.get(t.id) ?? {}) !== outputs(t)) changes.push({ op: 'setTrack', id: t.id, output: outputs(t) })
   }
+  if (!same(current.key, target.key)) changes.push({ op: 'setKey', key: target.key })
   if (!same(current.master, target.master)) changes.push({ op: 'setMaster', ...target.master })
   for (const [key, , add] of table) {
     const live = new Map(current[key].map(x => [x.id, x]))

@@ -219,9 +219,10 @@ export class Transport {
     }
   }
 
-  /** Build one from a project's transport, so the two cannot disagree. */
-  static fromProject (project, sampleRate) {
+  /** Build one from a project's transport, so the two cannot disagree. `loop`, `{ start, end, enabled }`, stands in for the project's own while something else comes round. */
+  static fromProject (project, sampleRate, { loop = null } = {}) {
     const t = project.transport
+    const { start, end, enabled } = loop ?? { start: t.loopStart, end: t.loopEnd, enabled: t.loopEnabled }
     const tempoPoints = tempoMap(project)
     return new Transport({
       tempoPoints,
@@ -229,9 +230,9 @@ export class Transport {
       beatsPerBar: t.beatsPerBar,
       beatUnit: t.beatUnit,
       signaturePoints: t.signaturePoints,
-      loopStart: t.loopStart,
-      loopEnd: t.loopEnd,
-      loopEnabled: t.loopEnabled
+      loopStart: start,
+      loopEnd: end,
+      loopEnabled: enabled
     })
   }
 }

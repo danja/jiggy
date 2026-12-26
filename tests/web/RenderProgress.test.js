@@ -84,6 +84,23 @@ describe('choosing what to export', () => {
     for (const control of dialog.querySelectorAll('fieldset [name]')) expect(control.closest('label').textContent.trim()).not.toBe('')
   })
 
+  it('asks for a bitrate in place of a bit depth for an MP3, and for no rate that it cannot have', async () => {
+    const { dialog, answer, event } = ask({ canLoop: false, regions: [], format: { ...format, sampleRate: 48000, bitDepth: 32, projectRate: 96000 } })
+    const pick = (name, value) => {
+      for (const o of field(dialog, name).options) o.removeAttribute('selected')
+      field(dialog, name).querySelector(`[value="${value}"]`).setAttribute('selected', '')
+      event(field(dialog, name), 'change')
+    }
+    pick('fileType', 'mp3')
+    expect(shown(dialog)).toEqual(['fileType', 'bitrate', 'sampleRate', 'channels', 'normalize', 'tailSeconds'])
+    expect(field(dialog, 'sampleRate').options[0].textContent).toBe('48 kHz, the most an MP3 has')
+    pick('fileType', 'ogg')
+    expect(field(dialog, 'sampleRate').options[0].textContent).toBe('96 kHz, as the project')
+    event(dialog.querySelector('form'), 'submit')
+    // What is not shown is kept as it was, for when another type is chosen.
+    expect((await answer).format).toMatchObject({ fileType: 'ogg', bitrate: 256, bitDepth: 32 })
+  })
+
   it.each(['flac', 'aiff'])('offers %s, which has no float, and puts 24 bits in its place', async fileType => {
     const { answer, dialog, event } = ask({ canLoop: false, regions: [], format: { ...format, bitDepth: 32 } })
     const float = [...field(dialog, 'bitDepth').options].find(o => o.value === '32')

@@ -2,15 +2,19 @@
 //
 // What may be chosen for an exported file, and the choices a session keeps. What is done with them is in src/engine/ExportFormat.js.
 
-export const FILE_TYPES = Object.freeze(['wav', 'flac', 'aiff'])
+export const FILE_TYPES = Object.freeze(['wav', 'flac', 'aiff', 'mp3', 'ogg'])
+/** Those that leave some of the sound out. They have a bitrate, and no bit depth or dither. */
+export const LOSSY = Object.freeze(['mp3', 'ogg'])
 export const BIT_DEPTHS = Object.freeze([16, 24, 32])
+/** In kbit/s, which for Ogg Vorbis is about what stereo comes to. */
+export const BITRATES = Object.freeze([128, 192, 256, 320])
 export const SAMPLE_RATES = Object.freeze([44100, 48000, 96000])
 export const NORMALIZE = Object.freeze(['none', 'loudness', 'peak'])
 export const MOST_TAIL_SECONDS = 30
 
 /** What Export has always written. A `sampleRate` of null is the rate the project plays at. */
 export const EXPORT_FORMAT = Object.freeze({
-  fileType: 'wav', bitDepth: 16, dither: false, sampleRate: null, channels: 2, normalize: 'none', targetLufs: -14, ceilingDbTP: -1, tailSeconds: 2
+  fileType: 'wav', bitDepth: 16, dither: false, bitrate: 256, sampleRate: null, channels: 2, normalize: 'none', targetLufs: -14, ceilingDbTP: -1, tailSeconds: 2
 })
 
 /** The names of several files, until the person types something else. */
@@ -31,6 +35,7 @@ const RULES = {
   fileType: [value => FILE_TYPES.includes(value), `is one of ${FILE_TYPES.join(', ')}`],
   bitDepth: [value => BIT_DEPTHS.includes(value), 'is 16, 24 or 32'],
   dither: [value => typeof value === 'boolean', 'is true or false'],
+  bitrate: [value => BITRATES.includes(value), `is one of ${BITRATES.join(', ')}`],
   sampleRate: [value => value === null || SAMPLE_RATES.includes(value), `is one of ${SAMPLE_RATES.join(', ')}`],
   channels: [value => value === 1 || value === 2, 'is 1 or 2'],
   normalize: [value => NORMALIZE.includes(value), `is one of ${NORMALIZE.join(', ')}`],
@@ -89,10 +94,27 @@ function filesWithFormats (files) {
     : Object.freeze(files.map(({ part, source, format }) => Object.freeze({ part, source, format: Object.freeze({ ...FILE_FORMAT, ...format }) })))
 }
 
-/** The whole format from the parts given. Throws for one that is not known or is out of range, naming it. */
+// What the MP3 of a session at some other rate is converted to.
+const MOST_MP3_RATE = 48000
+
+/** The sample rate of a file made at `projectRate`. An MP3 is at 44.1 or 48 kHz. */
+export function rateOf ({ fileType, sampleRate }, projectRate) {
+  const rate = sampleRate ?? projectRate
+  return fileType === 'mp3' && ![44100, MOST_MP3_RATE].includes(rate) ? MOST_MP3_RATE : rate
+}
+
+/**
+ * The whole format from the parts given. Throws for one that is not known or is out of range, naming it. What does nothing for the file type is null:
+ * the bit depth of a lossy one and the bitrate of the others. It may be given, since the dialogs keep each choice beside the others.
+ */
 export function exportFormat (given = {}) {
   check(RULES, given)
   const format = { ...EXPORT_FORMAT, ...given }
+  if (LOSSY.includes(format.fileType)) {
+    if (format.fileType === 'mp3' && format.sampleRate > MOST_MP3_RATE) throw new Error(`an MP3 file is at most ${MOST_MP3_RATE} Hz`)
+    return { ...format, bitDepth: null, dither: false }
+  }
+  format.bitrate = null
   if (format.dither && format.bitDepth !== 16) throw new Error('dither is for 16 bits')
   if (format.fileType !== 'wav' && format.bitDepth === 32) throw new Error(`${format.fileType === 'flac' ? 'a FLAC' : 'an AIFF'} file is 16 or 24 bits, and 32 bit float is for WAV`)
   return format

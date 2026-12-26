@@ -1,5 +1,5 @@
 // bin/build-web.js
-import { readFile } from 'node:fs/promises'
+import { copyFile, readFile } from 'node:fs/promises'
 import { build } from 'esbuild'
 import { fileURLToPath } from 'node:url'
 import { dirname, resolve } from 'node:path'
@@ -42,6 +42,10 @@ const runtime = await build({
   logLevel: 'warning',
   metafile: true
 })
+
+// The encoders an export loads when it wants one (web/app/Encoders.js). Files of their own, so that anyone may put another build of LAME in place of
+// this one, as its licence asks (web/encoders/LICENCES.txt).
+for (const type of ['mp3', 'ogg']) await copyFile(resolve(root, `node_modules/wasm-media-encoders/wasm/${type}.wasm`), resolve(root, `web/encoders/${type}.wasm`))
 
 for (const [file, { bytes }] of Object.entries({ ...result.metafile.outputs, ...runtime.metafile.outputs })) {
   if (file.endsWith('.js')) console.log(`${file}: ${(bytes / 1024).toFixed(0)} KB`)

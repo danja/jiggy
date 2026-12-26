@@ -11,7 +11,7 @@
 import { MASTER_TRACK } from '../model/Project.js'
 
 const COLLECTIONS = Object.freeze(['tracks', 'nodes', 'connections', 'clips', 'sends', 'markers', 'regions', 'envelopes'])
-const SINGLES = Object.freeze(['transport', 'master'])
+const SINGLES = Object.freeze(['transport', 'master', 'key'])
 
 const same = (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b)
 const isObject = v => v !== null && typeof v === 'object' && !Array.isArray(v)

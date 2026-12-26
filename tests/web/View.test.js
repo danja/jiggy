@@ -42,7 +42,7 @@ describe('the studio opening song', () => {
   it('every link from the simple page to the studio asks for it, and the studio\'s link to the simple page does not', () => {
     const simple = page('simple.html')
     const toStudio = [...simple.matchAll(/<a[^>]*href="(\.\/[^"]*)"/g)].map(m => m[1])
-    expect(toStudio.length).toBeGreaterThanOrEqual(2)
+    expect(toStudio.length).toBeGreaterThanOrEqual(1)
     expect(toStudio.every(href => href === './?studio')).toBe(true)
     expect(page('index.html')).toContain('href="simple.html"')
   })

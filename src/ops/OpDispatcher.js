@@ -26,6 +26,7 @@ import { LatencyOps } from './LatencyOps.js'
 import { expandComposites } from './CompositeExpansion.js'
 import { Transport } from '../engine/Transport.js'
 import { Inspections } from '../host/Inspections.js'
+import { UnheardLoops } from './UnheardLoops.js'
 import { UndoHistory } from './UndoHistory.js'
 import { PluginSettings } from './PluginSettings.js'
 import { Versions } from './Versions.js'
@@ -39,6 +40,7 @@ import { changesNothing } from './SnapshotMerge.js'
 const isOpen = group => group !== null && !group.closed
 
 export class OpDispatcher {
+  #loopNow = null
   #project
   #engine
   #listeners = new Set()
@@ -63,6 +65,7 @@ export class OpDispatcher {
   // What may refuse an agent's edit, or null (guardEdits).
   #guard = null
   // The last snapshot taken, which is still the project while the revision is the same.
+  #unheard = new UnheardLoops()
   #lastSnapshot = null
   // The undo or redo in progress. A second waits for it.
   #stepping = null
@@ -221,8 +224,14 @@ export class OpDispatcher {
 
   /** The musical clock, built from the project so the two cannot disagree. */
   transport (sampleRate = this.#engine?.context?.sampleRate ?? 48000) {
-    return Transport.fromProject(this.#project, sampleRate)
+    return Transport.fromProject(this.#project, sampleRate, { loop: this.#loopNow })
   }
+
+  /**
+   * Have something else come round than the session's own loop, `{ start, end, enabled }` in beats, or null for the session's again. It is what is
+   * heard now and no part of the session, so there is nothing to save or to undo.
+   */
+  setLoopNow (loop) { this.#loopNow = loop }
 
   /**
    * Send the transport position to every plugin.
@@ -387,7 +396,9 @@ export class OpDispatcher {
 
     this.#emit({ type: 'changed', revision: result.revision, results: result.results, compiled })
     if (alone) this.#emitEdited('edit', label, by, touched)
-    return { ok: true, applied: true, revision: result.revision, results: result.results, compiled }
+    const warnings = this.#unheard.said(compiled, { project: this.#project, labelOf: id => this.engineNode(id)?.profile?.label })
+    for (const message of warnings) this.#emit({ type: 'warning', message })
+    return { ok: true, applied: true, revision: result.revision, results: result.results, compiled, ...(warnings.length > 0 ? { warnings } : {}) }
   }
 
   /** The project as it is, not taken again while nothing has changed. For the history: a node's drawn position may be stale. */

@@ -6,6 +6,7 @@
 // Each block of 4096 frames is predicted from the samples just before, and what is written is how far out the prediction was, in a Rice code,
 // which is short for small numbers. Two channels are written as they are or as their middle and difference, whichever is shorter.
 import { md5 } from './Md5.js'
+import { pause } from './Pause.js'
 import { rounding } from './Wav.js'
 
 const BLOCK = 4096
@@ -239,13 +240,6 @@ function writeFrame (out, { number, length, sampleRate, bits, assignment, subfra
   out.put(out.written().reduce((crc, byte) => (crc << 8 & 0xffff) ^ CRC16[crc >> 8 ^ byte], 0), 16)
   return out.written().slice()
 }
-
-/** Let the page do what waits. A message and not a timer, which a browser holds back in a page out of sight. */
-const pause = () => new Promise(resolve => {
-  const { port1, port2 } = new MessageChannel()
-  port1.onmessage = () => { port1.close(); resolve() }
-  port2.postMessage(null)
-})
 
 /**
  * Encode one or two channels of the same length (Float32Array, -1..1) as a FLAC file of 16 or 24 bits, returned as a Uint8Array. The samples

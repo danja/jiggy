@@ -13,7 +13,7 @@ export function createPwa (ctx) {
   function showNetwork () {
     $('net-state').textContent = window.navigator.onLine
       ? ''
-      : 'Offline. The page and the plugins you have opened still work.'
+      : 'Offline. New songs, and anything you have opened before, still work.'
   }
 
   function watchForUpdates (registration) {

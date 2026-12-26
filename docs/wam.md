@@ -1,12 +1,13 @@
 # Web Audio Modules
 
-**Status:** describes `bin/wam.js` and `src/wam/WamModule.js`. Not normative: the normative
+**Status:** describes both directions: a Jig packaged as a WAM (`bin/wam.js`, `src/wam/WamModule.js`), and a WAM
+played in Jiggy (`src/wam/WamAdapter.js`). Not normative: the normative
 document for a Jig is [host-plugin-contract.md](host-plugin-contract.md), and
 nothing here changes it.
 
 [Web Audio Modules](https://www.webaudiomodules.com/) is the existing standard for web-native
 audio plugins. Jig was specified without reference to it, which was an omission rather than
-a decision. This is the bridge, and it runs in one direction.
+a decision. This is the bridge.
 
 ## What it does
 
@@ -118,6 +119,12 @@ wherever it appears. Support is optional and refusing everything still conforms.
 | `src/rdf/ProfileReader.js` | `kindOf`, and `readForeignProfile` as a separate reader |
 | `src/host/ForeignTrust.js` | consent, bound to the plugin and the container digest |
 | `src/host/ForeignLoader.js` | fetch, verify, unpack, and the boundary |
+| `src/host/ForeignOrigin.js`, `web/foreign/sw.js` | the virtual origin: a container's files served from a folder of their own |
+| `src/host/ForeignPlugin.js` | the stages of a load, and the runtime, once for each audio context |
+| `web/foreign/wam-host.js` | the WAM runtime, built by `bin/build-web.js` from `@webaudiomodules/sdk` (MIT, pinned in `package.json`, licence in the file) |
+| `web/foreign/wam-events.js` | the host's own processor in the WAM group, which hears the notes a WAM plays |
+| `src/wam/WamAdapter.js` | a WAM as a node the engine can drive |
+| `web/app/Consent.js` | the question |
 | `examples/reference-foreign.ttl` | a worked declaration, and a counterexample beside it |
 
 Consent is bound to the digest rather than to the plugin, because an IRI serves whatever is at
@@ -126,33 +133,25 @@ there. There is no blanket setting, and a stored project naming a foreign plugin
 it on open: a project is data from wherever it came from, and treating it as authority to run
 code would make the consent meaningless.
 
-### What is not built, and is not verified
+### Where one can be used
 
-**The virtual origin is built and has been run.** `web/foreign/sw.js` serves a verified
-container from a scoped path and never calls `fetch`; `src/host/ForeignOrigin.js` registers it
-(as part of `web/sw.js`, the one worker for the folder, see [pwa.md](pwa.md)) and installs a
-container. Its prefix and registration are derived from the page's base, so a host at the root and
-one under a path such as `/jigdaw/` behave the same. `web/foreign/probe.html` is the check, because none of this is
-reachable from a test in this repository: open it and press the button.
+Anywhere one of our own can: loaded from its IRI, as a replacement, in a session, a copied track, a kept chain, undo, and in
+an export, stems or a render of one track. `PluginLoader` says when what it found is foreign, and `src/ops/PluginLoading.js` then
+takes the foreign path, so no caller has to know. Until a person has agreed to that plugin in that container, a session keeps its
+place as a missing plugin and runs none of its code; Load again asks.
 
-Its two inputs are built rather than committed, because they come from
-`webaudiomodules/wam-examples`, which is MIT and not ours to ship, and a vendored build
-artefact goes stale silently. So the page is published and its inputs are not:
+`npm run check:wam` is the check, in a real Chrome with three plugins from
+[webaudiomodules/wam-examples](https://github.com/webaudiomodules/wam-examples): a delay made of Web Audio nodes, a synthesizer
+with a `WamProcessor`, and a generator of notes. It covers consent, sound, envelopes, Stop, notes in and out, exports, saving and reopening. They are somebody
+else's MIT code and are built when wanted rather than committed:
 
 ```sh
 git clone --recurse-submodules https://github.com/webaudiomodules/wam-examples ~/wam-examples
-npm run wam:fixtures
+npm run check:wam
 ```
 
-The probe checks for them before it uses them and prints those two lines when they are
-absent. It shipped once without that check and answered 404 at its first fetch on the live
-server, which is the "contact page that 404s" failure this project has a guard against for
-every other page.
-
-Measured in Chrome on 2026-09-18, against `pingpongdelay` from `webaudiomodules/wam-examples`
-bundled and zipped into a 351 kB container: 14 of 14. The container verifies, the plugin is
-refused before consent, imports from the virtual origin, fetches its own `descriptor.json`
-through the worker, instantiates, and passes audio at peak 1.0000.
+`web/foreign/probe.html` shows the virtual origin by itself, to a person who opens it. It needs `npm run wam:fixtures` first, and says so.
+The delay, the synthesizer and the generator were also played and exported in Firefox, by hand (2026-12-26). Not tried: Safari, the other 20 examples, and a WAM published by somebody with a profile of its own, since there is none.
 
 It must be a service worker and not blob URLs, and that is measured rather than preferred.
 **22 of the 23 plugins in `webaudiomodules/wam-examples` locate themselves with
@@ -161,7 +160,7 @@ against it. A blob URL has no directory, so that base is useless and every one o
 plugins breaks. `tests/host/ForeignLoader.test.js` asserts the count against the checkout
 when it is present, so the decision stays tied to the evidence.
 
-**Two things the browser found that review had not.**
+**What the browser found that review had not.**
 
 The host must inject the WAM runtime into its **own** worklet before any WAM can be
 instantiated: `WamEnv` and a `WamGroup`, through the SDK's `initializeWamHost`. It is shared
@@ -175,32 +174,57 @@ leaves the worker's scope and becomes an ordinary same-origin request. Contract 
 originally said a host MUST refuse any request resolving outside the container, which no host
 can do; it now says what is actually enforceable and states the limit.
 
-**The adapter is written.** `src/wam/WamAdapter.js` is the exact mirror of
-`src/wam/WamModule.js`: that one puts a WAM face on a Jig, this one puts a Jig
-face on a WAM, so everything above the engine works on one shape.
+**A render needs the plugin's module in its own document.** An export runs in a hidden frame
+([RenderFrame.js](../src/engine/RenderFrame.js)). The SDK's parameter manager asks whether what it is given is an
+`AudioParam`, and one made in a frame is not an instance of the page's class, so a module imported in the page
+connected none of its parameters and played at their minimums. The module is imported in the frame.
 
-The engine asks a node for four things and a `WamNode` answers none of them the same way.
-`connect` and `disconnect` come free, because a `WamNode` is an `AudioNode`. The other three
-are translated: `node.parameters.get(symbol)` returns an `AudioParam`-shaped view that calls
-`setParameterValues`, and `node.port` is a `MessagePort`-shaped translator turning `events`
-into `wam-midi`, `transport` into `wam-transport`, `stateRequest` into `getState`, and
-`dispose` into `destroy`, with a `wam-midi` the plugin emits coming back as an `events`
-message.
+### The adapter
+
+The engine is given a node of the host's own with the WAM behind it. The WAM's node is left alone: `port` and `parameters` cannot
+be replaced on an `AudioWorkletNode`, and it uses them itself.
+
+| Jig | WAM |
+|---|---|
+| `events { frame, bytes }` | `wam-midi`, at the frame's time |
+| `transport` | `wam-transport`. The bar is counted as if the time signature had never changed, since the message says only the one in force |
+| `stateRequest` | `getState`; what was saved goes to `setState` before the plugin is heard |
+| `dispose` | `destroy` |
+| a parameter now | `setParameterValues` |
+| a parameter later | `wam-automation` at its time. An event is a point, so a ramp is sent as a point every 10 ms |
+| notes out | `web/foreign/wam-events.js`, joined to the WAM with `connectEvents`. A WAM's node never says what it plays |
+
+WAM can forget its events only all at once. So the adapter keeps what an envelope asks for and sends it as the
+scheduler reaches it, 120 ms ahead, and what was sent before Stop is overruled when it has passed.
+
+The input is always two channels, because a processor may not run when its input has fewer channels than its output. A silence is sent
+into it, since a node that nothing arrives at passes on no channels: Chrome gives two all the same, and Firefox, as the standard says, none.
 
 The panel is drawn from `getParameterInfo()` rather than from the ports the profile declares,
 because the plugin is the authority on its own parameters and a profile is a claim about them.
 Widgets follow contract section 5.3's rule, so a foreign panel and a native one come out of one
-set of decisions.
+set of decisions. The plugin's own interface (`createGui`) is not shown.
 
-Measured in Chrome on 2026-09-18, in `web/foreign/probe.html`: 18 of 18, ending with a real
-Web Audio Module adopted as an engine node, four parameters found, a parameter moved through
-the engine's own path and read back from the plugin, and audio still passing through the
-adopted node.
+**What is lost.** A signal cannot modulate a WAM's parameter, because it is not an `AudioParam`, so none is offered as a place to
+connect to. A plugin built on the SDK's parameter manager reports 128 frames of latency whether or not its sound is late.
 
-**What it cannot translate, said rather than hidden.** WAM's `setParameterValues` takes no time
-argument, so a Jig automation curve becomes a series of immediate writes:
-`linearRampToValueAtTime` lands now. That is the a-rate loss from the other direction, and it
-is asserted as a test rather than left as a comment.
+## The two formats compared
+
+For work on compatibility. The WAM code to read is in `~/wam-examples/packages`: `api` (the types), `sdk` (`WamNode`, `WamProcessor`, `WamGroup`) and
+`sdk-parammgr` (the parameter manager most effects use).
+
+| | Jig | WAM 2.0 |
+|---|---|---|
+| Identity | a dereferenceable IRI | a reverse-domain string in `descriptor.json` |
+| Description | RDF, read before any code is fetched | known once the plugin is running |
+| What the host imports | nothing into its document; a processor into the worklet | an ES module, into its document, with its privileges |
+| Integrity | a digest for each file | none; the container is ours |
+| Parameters | `AudioParam`s, a-rate where declared | events, or a manager with `AudioParam`s of its own inside |
+| Notes and transport | messages, located by frame | events, located by time in seconds |
+| Plugin to plugin | through the host | directly on the audio thread, inside a group |
+| Interface | generated, a skin, or a page in a sandboxed frame | an `Element` in the host's page |
+| Global state | none | `webAudioModules` in the worklet, which the host installs |
+| Without audio ports | the host keeps it running | the plugin connects itself to the destination |
 
 **Enforcement against a hostile plugin.** The boundary defeats substitution, which is the
 threat section 3.2 names. It does not defeat a plugin that wants out: code in the host's

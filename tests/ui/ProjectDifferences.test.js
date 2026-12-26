@@ -26,6 +26,7 @@ function built () {
     { op: 'addClip', id: 'c2', track: 'room', kind: 'audio', startBeat: 4, lengthBeats: 4, source: `${IRI}media/a.wav`, offsetSeconds: 0.25, label: 'Rain' },
     { op: 'addConnection', id: 'w', from: { node: 'pad', portIndex: 0 }, to: { node: 'pad', portSymbol: 'mix' }, signalKind: trn.Audio },
     { op: 'addSend', id: 'send-1', from: 'keys', to: 'room', level: 0.4 },
+    { op: 'setKey', key: { root: 0, scale: 'major' } },
     { op: 'addMarker', id: 'm', atBeat: 8, label: 'Chorus' }, { op: 'addRegion', id: 'r', startBeat: 8, lengthBeats: 8 },
     { op: 'addEnvelope', id: 'e', target: { node: 'verb', symbol: 'mix' }, points: [{ atBeat: 0, value: 0.1, curve: 'linear' }] }
   ])
@@ -68,10 +69,11 @@ describe('what is different between two states of a project', () => {
       { op: 'setClip', id: 'c1', startBeat: 4 },
       { op: 'setClipNotes', id: 'c1', notes: [{ startBeat: 0, lengthBeats: 1, pitch: 60, velocity: 90 }, { startBeat: 1, lengthBeats: 1, pitch: 62, velocity: 90 }, { startBeat: 2, lengthBeats: 1, pitch: 65, velocity: 90 }] },
       { op: 'setTransport', tempoPoints: [{ atBeat: 0, bpm: 96 }], loopStart: 0, loopEnd: 8, loopEnabled: true },
+      { op: 'setKey', key: { root: 9, scale: 'minor' } },
       { op: 'setMaster', gain: 0.5 },
       { op: 'removeMarker', id: 'm' }
     )).toEqual({
-      'Whole project': ['Tempo 96, was 120', 'Loop bar 1 beat 1 to bar 3 beat 1, was none', 'Removed marker “Chorus” at bar 3 beat 1'],
+      'Whole project': ['Tempo 96, was 120', 'Key A minor, was C major', 'Loop bar 1 beat 1 to bar 3 beat 1, was none', 'Removed marker “Chorus” at bar 3 beat 1'],
       Keys: ['Level -6.0 dB, was 0.0 dB', 'Pan 50% left, was centre', 'Muted', 'Pad: gain 3 dB, was 0.30000000000000004 dB', 'MIDI clip at bar 2 beat 1: was at bar 1 beat 1', 'MIDI clip at bar 2 beat 1: 2 notes added, 1 note removed'],
       'Track 2': ['cascade: what it keeps for itself, such as a pattern or a loaded file, is different', 'Removed “Rain” at bar 2 beat 1'],
       Master: ['Level -6.0 dB, was 0.0 dB']

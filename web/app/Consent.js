@@ -63,13 +63,15 @@ export function askConsent (document, request) {
 
 /**
  * Do `load`, and where it is refused for want of consent to a foreign plugin, ask and do it again. `load` gives what
- * OpDispatcher.addPlugin does. The dispatcher hands back what a person must be asked, and this renders the statements it was
+ * OpDispatcher.addPlugin or useChain does, having changed nothing where it is refused. The dispatcher hands back what a person must be asked, and this renders the statements it was
  * given rather than wording them again, because they are the thing being agreed to.
  */
 export async function withConsent (document, dispatcher, load) {
-  const result = await load()
-  if (result.ok || result.kind !== 'consent') return result
-  if (!await askConsent(document, result.request)) return { ...result, message: `${result.request.label}: not loaded` }
-  dispatcher.foreignTrust.consent(result.request.iri, result.request.digest)
-  return load()
+  // More than once for a chain, which may have several.
+  for (;;) {
+    const result = await load()
+    if (result.ok || result.kind !== 'consent') return result
+    if (!await askConsent(document, result.request)) return { ...result, message: `${result.request.label}: not loaded` }
+    dispatcher.foreignTrust.consent(result.request.iri, result.request.digest)
+  }
 }

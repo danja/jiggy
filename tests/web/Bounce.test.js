@@ -2,7 +2,8 @@
 //
 // The page's use of the render: what Export WAV hands over, and what Freeze track changes in the project. The
 // render itself is a stand-in here that returns a buffer; a real one is checked in a browser (TODO.md).
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
+import { readFile } from 'node:fs/promises'
 import { createBounce, RENDERS } from '../../web/app/Bounce.js'
 import { RENDER_MODES } from '../../src/mcp/tools/audioTools.js'
 import { Project } from '../../src/model/Project.js'
@@ -16,6 +17,8 @@ const buffer = (left, right = left, sampleRate = 48000) => ({
   getChannelData: c => (c === 0 ? left : right)
 })
 const tone = frames => Float32Array.from({ length: frames }, (_, i) => Math.sin(i / 20) * 0.5)
+
+const clipOn = track => ({ op: 'addClip', track, kind: 'audio', startBeat: 0, lengthBeats: 4, source: 'https://example.org/a.wav' })
 
 function setup ({ area = null, rendered = buffer(tone(480000)), errors = [], renderFor = null, progressOpened = () => {}, arrivals = {}, missing = [], claimed = null } = {}) {
   const project = new Project()
@@ -142,6 +145,30 @@ describe('export', () => {
     expect(channels[0].length).toBe(data.length / 6)
     expect(channels.every((samples, c) => samples.every((s, i) => s === data.readIntLE((2 * i + c) * 3, 3)))).toBe(true)
     expect(logs.at(-1).message).toMatch(/Exported My-song\.flac/)
+  })
+
+  it('loads the encoder of an MP3 or an OGG before it renders, and once', async () => {
+    const { bounce, project, downloads, calls } = setup()
+    project.apply([clipOn('t1'), clipOn('t2')])
+    const asked = []
+    let answers = 503
+    vi.stubGlobal('fetch', async url => {
+      asked.push([url, calls.length])
+      return new Response(answers === 200 ? await readFile(new URL(`../../web/${new URL(url).pathname}`, import.meta.url)) : 'busy', { status: answers })
+    })
+    try {
+      await expect(bounce.exportWav({ format: { fileType: 'mp3' } })).rejects.toThrow('The MP3 encoder did not load: https://s.test/encoders/mp3.wasm answered 503')
+      expect([calls.length, downloads.length]).toEqual([0, 0])
+      answers = 200
+      expect(await bounce.exportWav({ format: { fileType: 'mp3', bitrate: 128 } })).toMatchObject({ name: 'My-song.mp3', bitrate: 128, bitDepth: null })
+      await bounce.exportWav({ format: { fileType: 'ogg' } })
+      const { entries } = await bounce.exportStems({ format: { fileType: 'mp3' } })
+      const { files } = await bounce.exportBatch({ parts: ['project'], format: { fileType: 'ogg', bitrate: 192 }, fileFormats: [] })
+      expect(entries).toEqual(['01-Bass.mp3', '02-Track-2.mp3'])
+      expect(files.map(f => [f.fileType, f.bitrate])).toEqual([['ogg', 192]])
+    } finally { vi.unstubAllGlobals() }
+    expect(asked).toEqual([['https://s.test/encoders/mp3.wasm', 0], ['https://s.test/encoders/mp3.wasm', 0], ['https://s.test/encoders/ogg.wasm', 1]])
+    expect(downloads.slice(0, 2).map(d => [d.name, d.type, String.fromCharCode(...d.bytes.subarray(0, 2))])).toEqual([['My-song.mp3', 'audio/mpeg', '\xff\xfb'], ['My-song.ogg', 'audio/ogg', 'Og']])
   })
 
   it('hands over an AIFF with the samples of the WAV', async () => {
@@ -392,7 +419,6 @@ describe('a range, and stems', () => {
     expect(result.entries).toEqual(['01-Bass.wav', '02-Track-2.wav'])
   })
 
-  const clipOn = track => ({ op: 'addClip', track, kind: 'audio', startBeat: 0, lengthBeats: 4, source: 'https://example.org/a.wav' })
 
   it('takes a bus and not what feeds it, at the fader, and leaves out a muted track', async () => {
     const { bounce, project, calls } = setup()

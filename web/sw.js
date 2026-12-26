@@ -27,16 +27,23 @@ const CONTAINER_PATHS = ['/foreign/', new URL('foreign/', SCOPE).pathname]
 
 const shellUrl = path => new URL(path, SCOPE).href
 
+/**
+ * One URL answers Turtle, JSON-LD or HTML by the Accept header, so the copy is
+ * kept under the URL and the Accept together. Otherwise a copy of the Turtle
+ * is handed to a request for the page.
+ */
+const negotiatedKey = (href, accept) => `${href}?__accept=${encodeURIComponent(accept)}`
+
 self.addEventListener('install', event => {
   // Every file or none: a shell with a file missing is a page that half loads
   // offline, so one failure fails the install and the old worker stays.
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE)
-    await Promise.all(APP.files.map(async ({ path }) => {
+    await Promise.all(APP.files.map(async ({ path, accept }) => {
       // Past the HTTP cache, so the precache holds what the server has now.
-      const response = await fetch(new Request(shellUrl(path), { cache: 'reload' }))
+      const response = await fetch(new Request(shellUrl(path), { cache: 'reload', ...(accept ? { headers: { accept } } : {}) }))
       if (!response.ok) throw new Error(`precache: ${path} answered ${response.status}`)
-      await cache.put(shellUrl(path), response)
+      await cache.put(accept ? negotiatedKey(shellUrl(path), accept) : shellUrl(path), response)
     }))
   })())
 })
@@ -63,13 +70,6 @@ function ours (request, url) {
   return true
 }
 
-/**
- * One URL answers Turtle, JSON-LD or HTML by the Accept header, so the copy is
- * kept under the URL and the Accept together. Otherwise a copy of the Turtle
- * is handed to a request for the page.
- */
-const runtimeKey = (url, accept) => `${url.href}?__accept=${encodeURIComponent(accept)}`
-
 async function respond (request, url) {
   const accept = request.headers.get('accept') ?? ''
   try {
@@ -79,14 +79,15 @@ async function respond (request, url) {
     // Only a whole, plain answer is kept.
     if (response.status === 200 && response.type === 'basic') {
       const cache = await caches.open(RUNTIME_CACHE)
-      await cache.put(runtimeKey(url, accept), response.clone())
+      await cache.put(negotiatedKey(url.href, accept), response.clone())
     }
     return response
   } catch (networkError) {
     const shell = await caches.open(SHELL_CACHE)
     const held = await shell.match(url.href) ??
+      await shell.match(negotiatedKey(url.href, accept)) ??
       (request.mode === 'navigate' ? await shell.match(shellUrl('./')) : undefined) ??
-      await (await caches.open(RUNTIME_CACHE)).match(runtimeKey(url, accept))
+      await (await caches.open(RUNTIME_CACHE)).match(negotiatedKey(url.href, accept))
     if (held) return held
     throw networkError
   }

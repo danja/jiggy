@@ -256,6 +256,13 @@ describe('using a chain', () => {
     expect(d.history().done).toHaveLength(site)
   })
 
+  it('hands on what a person has to be asked before a plugin in it may run', async () => {
+    did(await chains.keep(d, await band(), { name: 'Wobble' }))
+    const request = { iri: 'https://e.org/wam/' }
+    d.addPlugin = async () => ({ ok: false, kind: 'consent', message: 'not agreed to', request })
+    expect(await chains.use(d, 'Wobble')).toMatchObject({ ok: false, kind: 'consent', request })
+  })
+
   it('refuses a frozen track, a track there is not, a chain there is not, and replacing nothing', async () => {
     did(await chains.keep(d, await band(), { name: 'Wobble' }))
     did(d.apply([{ op: 'addTrack', id: 'ice', freezeState: '{}' }]))

@@ -4,6 +4,7 @@
 // render quantum, not after the start, not before the end, not after the one before it, or at a time already
 // taken. Node has no OfflineAudioContext, so what a real render sounds like is checked in a browser
 // (TODO.md); here the schedule and the guards are held.
+import { ForeignFound } from '../../src/host/LoadError.js'
 import { describe, it, expect } from 'vitest'
 import { bounce, suspendTimes, bounceSeconds } from '../../src/engine/Bounce.js'
 import { Project } from '../../src/model/Project.js'
@@ -49,8 +50,9 @@ class StrictOffline extends OfflineContext {
 }
 
 /** The place a render runs in, saying when it is closed. */
-const frameWith = OfflineContext => async () => ({ OfflineContext, AudioWorkletNode: OfflineWorkletNode, close () { frameWith.closed++ } })
+const frameWith = OfflineContext => async () => ({ OfflineContext, AudioWorkletNode: OfflineWorkletNode, importModule: frameWith.importModule, close () { frameWith.closed++ } })
 frameWith.closed = 0
+frameWith.importModule = async () => ({})
 
 const loaderFactory = () => ({})
 function project () {
@@ -94,6 +96,17 @@ describe('bounce', () => {
     expect(progress.length).toBe(context.suspends.length)
     expect(progress.at(-1)).toBeLessThan(1)
     expect(progress.every((p, i) => i === 0 || p > progress[i - 1])).toBe(true)
+  })
+
+  it('loads a foreign plugin in the frame the render runs in, with what the page has agreed to', async () => {
+    const p = new Project()
+    p.apply([{ op: 'addTrack', id: 'a' }, { op: 'addNode', id: 'n', track: 'a', pluginIri: 'https://e.org/wam/' }])
+    const asked = []
+    const foreign = { trust: {}, within: place => ({ add: async (iri, context) => { asked.push([place, iri, context]); throw new Error('stop here') } }) }
+    const makeLoader = () => ({ loadProfile: async iri => { throw new ForeignFound(iri) } })
+    const { errors } = await bounce({ snapshot: p.snapshot(), makeLoader, foreign, fetchBytes: async () => new ArrayBuffer(0), hostConfig: HOST, echoModuleUrl: ECHO, seconds: 1, openFrame: frameWith(StrictOffline) })
+    expect(asked).toEqual([[{ importModule: frameWith.importModule, AudioWorkletNode: OfflineWorkletNode }, 'https://e.org/wam/', StrictOffline.last]])
+    expect(errors.join()).toMatch(/stop here/)
   })
 
   it('does not queue another suspension when cancelled during a render', async () => {

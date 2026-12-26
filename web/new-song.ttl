@@ -1,0 +1,158 @@
+# web/new-song.ttl
+#
+# What New song on the simple page opens (docs/phone-songs.md): a drum kit playing a plain two bar beat, so a song never begins with silence.
+# Four blocks of two bars, all of them A, about 19 seconds. An ordinary session, relative as the presets are.
+# It has no title: the page gives each song its own.
+
+@prefix jig:  <http://purl.org/stuff/jigdaw/> .
+@prefix trn:  <http://purl.org/stuff/transmissions/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<>
+    a jig:Project ;
+    jig:revision 1 ;
+    jig:keyRoot 0 ; jig:keyScale "major" ;
+    jig:track <#track-1> ;
+    jig:node <#node-1> ;
+    jig:region <#region-1> , <#region-2> , <#region-3> , <#region-4> ;
+    jig:transport <#transport> .
+
+<#track-1> a jig:Track ; rdfs:label "Drums" ; jig:gain 0.36 ; jig:midiInput <#node-1> ; jig:clip <#clip-1> , <#clip-2> , <#clip-3> , <#clip-4> .
+
+<#node-1>
+    a jig:Node ;
+    jig:onTrack <#track-1> ;
+    rdfs:label "Drum kit" ;
+    jig:plugin <plugins/drumkit/> .
+
+<#clip-1>
+    a jig:MidiClip ;
+    trn:startBeat 0.0 ; trn:lengthBeats 8.0 ;
+    jig:note <#clip-1-n1> , <#clip-1-n2> , <#clip-1-n3> , <#clip-1-n4> , <#clip-1-n5> , <#clip-1-n6> , <#clip-1-n7> , <#clip-1-n8> , <#clip-1-n9> , <#clip-1-n10> , <#clip-1-n11> , <#clip-1-n12> , <#clip-1-n13> , <#clip-1-n14> , <#clip-1-n15> , <#clip-1-n16> , <#clip-1-n17> , <#clip-1-n18> , <#clip-1-n19> , <#clip-1-n20> , <#clip-1-n21> , <#clip-1-n22> , <#clip-1-n23> , <#clip-1-n24> , <#clip-1-n25> .
+<#clip-1-n1> a jig:Note ; trn:startBeat 0.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-1-n2> a jig:Note ; trn:startBeat 0.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-1-n3> a jig:Note ; trn:startBeat 0.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-1-n4> a jig:Note ; trn:startBeat 1.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-1-n5> a jig:Note ; trn:startBeat 1.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-1-n6> a jig:Note ; trn:startBeat 1.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-1-n7> a jig:Note ; trn:startBeat 2.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-1-n8> a jig:Note ; trn:startBeat 2.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-1-n9> a jig:Note ; trn:startBeat 2.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-1-n10> a jig:Note ; trn:startBeat 3.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-1-n11> a jig:Note ; trn:startBeat 3.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-1-n12> a jig:Note ; trn:startBeat 3.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-1-n13> a jig:Note ; trn:startBeat 4.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-1-n14> a jig:Note ; trn:startBeat 4.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-1-n15> a jig:Note ; trn:startBeat 4.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-1-n16> a jig:Note ; trn:startBeat 5.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-1-n17> a jig:Note ; trn:startBeat 5.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-1-n18> a jig:Note ; trn:startBeat 5.5 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-1-n19> a jig:Note ; trn:startBeat 5.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-1-n20> a jig:Note ; trn:startBeat 6.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-1-n21> a jig:Note ; trn:startBeat 6.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-1-n22> a jig:Note ; trn:startBeat 6.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-1-n23> a jig:Note ; trn:startBeat 7.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-1-n24> a jig:Note ; trn:startBeat 7.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-1-n25> a jig:Note ; trn:startBeat 7.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+
+<#clip-2>
+    a jig:MidiClip ;
+    trn:startBeat 8.0 ; trn:lengthBeats 8.0 ;
+    jig:note <#clip-2-n1> , <#clip-2-n2> , <#clip-2-n3> , <#clip-2-n4> , <#clip-2-n5> , <#clip-2-n6> , <#clip-2-n7> , <#clip-2-n8> , <#clip-2-n9> , <#clip-2-n10> , <#clip-2-n11> , <#clip-2-n12> , <#clip-2-n13> , <#clip-2-n14> , <#clip-2-n15> , <#clip-2-n16> , <#clip-2-n17> , <#clip-2-n18> , <#clip-2-n19> , <#clip-2-n20> , <#clip-2-n21> , <#clip-2-n22> , <#clip-2-n23> , <#clip-2-n24> , <#clip-2-n25> .
+<#clip-2-n1> a jig:Note ; trn:startBeat 0.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-2-n2> a jig:Note ; trn:startBeat 0.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-2-n3> a jig:Note ; trn:startBeat 0.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-2-n4> a jig:Note ; trn:startBeat 1.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-2-n5> a jig:Note ; trn:startBeat 1.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-2-n6> a jig:Note ; trn:startBeat 1.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-2-n7> a jig:Note ; trn:startBeat 2.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-2-n8> a jig:Note ; trn:startBeat 2.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-2-n9> a jig:Note ; trn:startBeat 2.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-2-n10> a jig:Note ; trn:startBeat 3.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-2-n11> a jig:Note ; trn:startBeat 3.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-2-n12> a jig:Note ; trn:startBeat 3.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-2-n13> a jig:Note ; trn:startBeat 4.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-2-n14> a jig:Note ; trn:startBeat 4.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-2-n15> a jig:Note ; trn:startBeat 4.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-2-n16> a jig:Note ; trn:startBeat 5.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-2-n17> a jig:Note ; trn:startBeat 5.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-2-n18> a jig:Note ; trn:startBeat 5.5 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-2-n19> a jig:Note ; trn:startBeat 5.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-2-n20> a jig:Note ; trn:startBeat 6.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-2-n21> a jig:Note ; trn:startBeat 6.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-2-n22> a jig:Note ; trn:startBeat 6.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-2-n23> a jig:Note ; trn:startBeat 7.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-2-n24> a jig:Note ; trn:startBeat 7.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-2-n25> a jig:Note ; trn:startBeat 7.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+
+<#clip-3>
+    a jig:MidiClip ;
+    trn:startBeat 16.0 ; trn:lengthBeats 8.0 ;
+    jig:note <#clip-3-n1> , <#clip-3-n2> , <#clip-3-n3> , <#clip-3-n4> , <#clip-3-n5> , <#clip-3-n6> , <#clip-3-n7> , <#clip-3-n8> , <#clip-3-n9> , <#clip-3-n10> , <#clip-3-n11> , <#clip-3-n12> , <#clip-3-n13> , <#clip-3-n14> , <#clip-3-n15> , <#clip-3-n16> , <#clip-3-n17> , <#clip-3-n18> , <#clip-3-n19> , <#clip-3-n20> , <#clip-3-n21> , <#clip-3-n22> , <#clip-3-n23> , <#clip-3-n24> , <#clip-3-n25> .
+<#clip-3-n1> a jig:Note ; trn:startBeat 0.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-3-n2> a jig:Note ; trn:startBeat 0.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-3-n3> a jig:Note ; trn:startBeat 0.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-3-n4> a jig:Note ; trn:startBeat 1.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-3-n5> a jig:Note ; trn:startBeat 1.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-3-n6> a jig:Note ; trn:startBeat 1.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-3-n7> a jig:Note ; trn:startBeat 2.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-3-n8> a jig:Note ; trn:startBeat 2.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-3-n9> a jig:Note ; trn:startBeat 2.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-3-n10> a jig:Note ; trn:startBeat 3.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-3-n11> a jig:Note ; trn:startBeat 3.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-3-n12> a jig:Note ; trn:startBeat 3.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-3-n13> a jig:Note ; trn:startBeat 4.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-3-n14> a jig:Note ; trn:startBeat 4.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-3-n15> a jig:Note ; trn:startBeat 4.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-3-n16> a jig:Note ; trn:startBeat 5.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-3-n17> a jig:Note ; trn:startBeat 5.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-3-n18> a jig:Note ; trn:startBeat 5.5 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-3-n19> a jig:Note ; trn:startBeat 5.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-3-n20> a jig:Note ; trn:startBeat 6.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-3-n21> a jig:Note ; trn:startBeat 6.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-3-n22> a jig:Note ; trn:startBeat 6.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-3-n23> a jig:Note ; trn:startBeat 7.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-3-n24> a jig:Note ; trn:startBeat 7.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-3-n25> a jig:Note ; trn:startBeat 7.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+
+<#clip-4>
+    a jig:MidiClip ;
+    trn:startBeat 24.0 ; trn:lengthBeats 8.0 ;
+    jig:note <#clip-4-n1> , <#clip-4-n2> , <#clip-4-n3> , <#clip-4-n4> , <#clip-4-n5> , <#clip-4-n6> , <#clip-4-n7> , <#clip-4-n8> , <#clip-4-n9> , <#clip-4-n10> , <#clip-4-n11> , <#clip-4-n12> , <#clip-4-n13> , <#clip-4-n14> , <#clip-4-n15> , <#clip-4-n16> , <#clip-4-n17> , <#clip-4-n18> , <#clip-4-n19> , <#clip-4-n20> , <#clip-4-n21> , <#clip-4-n22> , <#clip-4-n23> , <#clip-4-n24> , <#clip-4-n25> .
+<#clip-4-n1> a jig:Note ; trn:startBeat 0.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-4-n2> a jig:Note ; trn:startBeat 0.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-4-n3> a jig:Note ; trn:startBeat 0.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-4-n4> a jig:Note ; trn:startBeat 1.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-4-n5> a jig:Note ; trn:startBeat 1.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-4-n6> a jig:Note ; trn:startBeat 1.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-4-n7> a jig:Note ; trn:startBeat 2.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-4-n8> a jig:Note ; trn:startBeat 2.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-4-n9> a jig:Note ; trn:startBeat 2.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-4-n10> a jig:Note ; trn:startBeat 3.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-4-n11> a jig:Note ; trn:startBeat 3.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-4-n12> a jig:Note ; trn:startBeat 3.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-4-n13> a jig:Note ; trn:startBeat 4.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-4-n14> a jig:Note ; trn:startBeat 4.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-4-n15> a jig:Note ; trn:startBeat 4.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-4-n16> a jig:Note ; trn:startBeat 5.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-4-n17> a jig:Note ; trn:startBeat 5.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-4-n18> a jig:Note ; trn:startBeat 5.5 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-4-n19> a jig:Note ; trn:startBeat 5.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-4-n20> a jig:Note ; trn:startBeat 6.0 ; trn:lengthBeats 0.25 ; trn:pitch 36 ; trn:velocity 110 .
+<#clip-4-n21> a jig:Note ; trn:startBeat 6.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-4-n22> a jig:Note ; trn:startBeat 6.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+<#clip-4-n23> a jig:Note ; trn:startBeat 7.0 ; trn:lengthBeats 0.25 ; trn:pitch 40 ; trn:velocity 100 .
+<#clip-4-n24> a jig:Note ; trn:startBeat 7.0 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 90 .
+<#clip-4-n25> a jig:Note ; trn:startBeat 7.5 ; trn:lengthBeats 0.25 ; trn:pitch 42 ; trn:velocity 65 .
+
+<#region-1> a jig:Region ; rdfs:label "A" ; trn:startBeat 0.0 ; trn:lengthBeats 8.0 .
+<#region-2> a jig:Region ; rdfs:label "A" ; trn:startBeat 8.0 ; trn:lengthBeats 8.0 .
+<#region-3> a jig:Region ; rdfs:label "A" ; trn:startBeat 16.0 ; trn:lengthBeats 8.0 .
+<#region-4> a jig:Region ; rdfs:label "A" ; trn:startBeat 24.0 ; trn:lengthBeats 8.0 .
+
+<#transport>
+    a jig:Transport ;
+    jig:beatsPerBar 4 ; jig:beatUnit 4 ;
+    jig:loopStart 0.0 ; jig:loopEnd 32.0 ; jig:loopEnabled true ;
+    jig:tempoPoint <#t0> .
+<#t0> a jig:TempoPoint ; jig:atBeat 0.0 ; jig:bpm 100.0 .

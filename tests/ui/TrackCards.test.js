@@ -13,22 +13,35 @@ function build () {
   const cards = createTrackCards(document, {
     onSwitch: (id, on) => calls.push(['switch', id, on]),
     onLevel: (id, level) => calls.push(['level', id, level]),
-    onOpen: id => calls.push(['open', id])
+    onOpen: id => calls.push(['open', id]),
+    onBeat: id => calls.push(['beat', id])
   })
   document.body.append(cards.element)
   const state = [
-    { id: 't1', label: 'Lead', on: true, level: 1 },
-    { id: 't2', label: 'Drums', on: false, level: 0.5 }
+    { id: 't1', label: 'Lead', on: true, level: 1, part: null },
+    { id: 't2', label: 'Drums', on: false, level: 0.5, part: 'drums' }
   ]
   cards.draw(state)
   return { cards, calls, state }
 }
 
 describe('the track cards', () => {
+  it('offers the beat only where it can be drawn, and says where it was made in the studio', () => {
+    const { cards, calls, state } = build()
+    const shown = () => [...document.querySelectorAll('.card')].map(c => [!c.querySelector('[id^=beat-]').hidden, !c.querySelector('.note').hidden])
+    expect(shown()).toEqual([[false, false], [false, false]])
+    cards.draw([{ ...state[0], beat: 'studio' }, { ...state[1], beat: 'chords' }])
+    expect(shown()).toEqual([[false, true], [true, false]])
+    expect(document.getElementById('beat-t2').textContent).toBe('Change the chords')
+    document.getElementById('beat-t2').dispatchEvent(event('click'))
+    expect(calls).toEqual([['beat', 't2']])
+  })
+
   it('draws one card per track, with its name and On or Off said in words and by state', () => {
     build()
     expect([...document.querySelectorAll('.card h3')].map(h => h.textContent)).toEqual(['Lead', 'Drums'])
     const [lead, drums] = [...document.querySelectorAll('.switch')]
+    expect([...document.querySelectorAll('.card .part')].map(p => [p.dataset.part, p.querySelector('svg').getAttribute('aria-hidden')]), 'a picture for the one that is a part, beside its name').toEqual([['drums', 'true']])
     expect([lead.textContent, lead.getAttribute('aria-pressed')]).toEqual(['On', 'true'])
     expect([drums.textContent, drums.getAttribute('aria-pressed')]).toEqual(['Off', 'false'])
     expect(lead.getAttribute('aria-label')).toBe('Lead: on. Press to turn it off')

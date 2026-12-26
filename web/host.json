@@ -9,5 +9,6 @@
   "alignTracks": true,
   "maxTrackDelayMs": 2000,
   "handoffMinutes": 30,
-  "recoverySeconds": 30
+  "recoverySeconds": 30,
+  "songSaveMs": 1500
 }

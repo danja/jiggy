@@ -13,7 +13,7 @@ import { LoadError, CompositeFound, ForeignFound, STEPS } from './LoadError.js'
 import { isComposite, readComposite, compositeProfile } from '../rdf/CompositeReader.js'
 import { instantiate } from './Instantiate.js'
 
-const PROFILE_ACCEPT = 'text/turtle, application/ld+json;q=0.9'
+export const PROFILE_ACCEPT = 'text/turtle, application/ld+json;q=0.9'
 
 // What is likely wrong when a fetch fails outright. A server that went quiet has said nothing about its headers (PatientFetch.js).
 const hint = (cause, what) => (cause?.name === 'TimeoutError' ? '' : `. If ${what} is on another origin, it must be served with Access-Control-Allow-Origin.`)

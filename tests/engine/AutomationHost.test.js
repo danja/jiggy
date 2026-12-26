@@ -66,6 +66,20 @@ describe('playing envelopes on parameters', () => {
     expect(cutoff.events.map(e => [e.kind, e.time])).toEqual([['set', 6], ['ramp', 7], ['curve', 7]])
   })
 
+  it('tells a parameter that has to be fed how far the scheduler has reached, and leaves an AudioParam alone', () => {
+    const { host, cutoff } = setup()
+    host.advance(6)
+    host.apply(envelope, { kind: 'set', at: 6, value: 100 })
+    host.advance(6.1)
+    const reached = []
+    cutoff.sendUntil = time => reached.push(time)
+    host.advance(6.2)
+    expect(reached).toEqual([6.2])
+    host.stop()
+    host.advance(6.3)
+    expect(reached).toEqual([6.2])
+  })
+
   it('ignores a parameter the plugin does not have, and says a refusal once, not on every tick', () => {
     const { host, logs } = setup()
     host.apply({ id: 'e9', target: { node: 'ghost', symbol: 'x' } }, { kind: 'set', at: 1, value: 1 })

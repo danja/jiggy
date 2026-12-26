@@ -440,7 +440,8 @@ export function createArrangement (ctx) {
     fitTimeline()
     if (pianoRoll.clipId) {
       const clip = project?.clip(pianoRoll.clipId)
-      if (clip) pianoRoll.draw(clip)
+      // Undo may have put another key back, as well as other notes.
+      if (clip) { pianoRoll.setKey(project.key); pianoRoll.draw(clip) }
       else pianoRoll.hide()
     }
     // A clip or track that has gone leaves the selection, and the dock follows.

@@ -6,8 +6,9 @@
 // Levels are set with one gain for the whole file and nothing else. There is no limiter, so a loudness that would take the true peak over
 // the ceiling is not reached, and the caller is told by how much.
 import { measureLoudness, measureStereo } from './AudioAnalysis.js'
+import { rateOf } from '../model/ExportOptions.js'
 
-export { BIT_DEPTHS, EXPORT_FORMAT, FILE_TYPES, MOST_TAIL_SECONDS, NORMALIZE, SAMPLE_RATES, exportFormat } from '../model/ExportOptions.js'
+export { BITRATES, BIT_DEPTHS, EXPORT_FORMAT, FILE_TYPES, LOSSY, MOST_TAIL_SECONDS, NORMALIZE, SAMPLE_RATES, exportFormat, rateOf } from '../model/ExportOptions.js'
 
 const divisor = (a, b) => b === 0 ? a : divisor(b, a % b)
 
@@ -79,7 +80,7 @@ export function prepareExport (rendered, format) {
   const channels = Array.from({ length: rendered.numberOfChannels }, (_, c) => rendered.getChannelData(c))
   const [left, right] = channels
   const mixed = format.channels === 1 && right ? [left.map((x, i) => (x + right[i]) / 2)] : channels
-  const sampleRate = format.sampleRate ?? rendered.sampleRate
+  const sampleRate = rateOf(format, rendered.sampleRate)
   const converted = resample(mixed, rendered.sampleRate, sampleRate)
   const levels = levelsOf(converted, sampleRate)
   const { integratedLufs, truePeakDbTP } = levels.loudness

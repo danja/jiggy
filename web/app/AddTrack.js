@@ -10,6 +10,7 @@
 // dismissed while a load is still under way.
 import { MAX_RESULTS } from '../../src/catalogue/limits.js'
 import { createSoundChooser, groupsFrom, phraseFor } from '../../src/ui/SoundChooser.js'
+import { withConsent } from './Consent.js'
 
 export function createAddTrack (ctx) {
   const { document, log } = ctx
@@ -46,7 +47,7 @@ export function createAddTrack (ctx) {
    */
   async function loadSound (sound, d) {
     if (sound.kind === 'chain') {
-      const made = await ctx.chains.use(d, sound.label)
+      const made = await withConsent(document, d, () => ctx.chains.use(d, sound.label))
       if (!made.ok) { log(made.message, 'error'); return null }
       return { trackId: made.trackId, nodeIds: made.nodeIds, playsId: d.project.track(made.trackId).midiInput }
     }

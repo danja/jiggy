@@ -295,6 +295,8 @@ var init_Vocabulary = __esm({
         loopEnd: `${JIG}loopEnd`,
         loopEnabled: `${JIG}loopEnabled`,
         alignTracks: `${JIG}alignTracks`,
+        keyRoot: `${JIG}keyRoot`,
+        keyScale: `${JIG}keyScale`,
         launchQuantise: `${JIG}launchQuantise`,
         Master: `${JIG}Master`,
         master: `${JIG}master`,
@@ -341,6 +343,7 @@ var init_Vocabulary = __esm({
         exportFileType: `${JIG}exportFileType`,
         exportBitDepth: `${JIG}exportBitDepth`,
         exportDither: `${JIG}exportDither`,
+        exportBitrate: `${JIG}exportBitrate`,
         exportSampleRate: `${JIG}exportSampleRate`,
         exportChannels: `${JIG}exportChannels`,
         exportLevel: `${JIG}exportLevel`,
@@ -621,23 +624,23 @@ var require_base64_js = __commonJS({
       var tmp;
       var len2 = uint8.length;
       var extraBytes = len2 % 3;
-      var parts = [];
+      var parts2 = [];
       var maxChunkLength = 16383;
       for (var i3 = 0, len22 = len2 - extraBytes; i3 < len22; i3 += maxChunkLength) {
-        parts.push(encodeChunk(uint8, i3, i3 + maxChunkLength > len22 ? len22 : i3 + maxChunkLength));
+        parts2.push(encodeChunk(uint8, i3, i3 + maxChunkLength > len22 ? len22 : i3 + maxChunkLength));
       }
       if (extraBytes === 1) {
         tmp = uint8[len2 - 1];
-        parts.push(
+        parts2.push(
           lookup[tmp >> 2] + lookup[tmp << 4 & 63] + "=="
         );
       } else if (extraBytes === 2) {
         tmp = (uint8[len2 - 2] << 8) + uint8[len2 - 1];
-        parts.push(
+        parts2.push(
           lookup[tmp >> 10] + lookup[tmp >> 4 & 63] + lookup[tmp << 2 & 63] + "="
         );
       }
-      return parts.join("");
+      return parts2.join("");
     }
   }
 });
@@ -2963,12 +2966,12 @@ var require_events = __commonJS({
         m = _getMaxListeners(target2);
         if (m > 0 && existing.length > m && !existing.warned) {
           existing.warned = true;
-          var w = new Error("Possible EventEmitter memory leak detected. " + existing.length + " " + String(type) + " listeners added. Use emitter.setMaxListeners() to increase limit");
-          w.name = "MaxListenersExceededWarning";
-          w.emitter = target2;
-          w.type = type;
-          w.count = existing.length;
-          ProcessEmitWarning(w);
+          var w2 = new Error("Possible EventEmitter memory leak detected. " + existing.length + " " + String(type) + " listeners added. Use emitter.setMaxListeners() to increase limit");
+          w2.name = "MaxListenersExceededWarning";
+          w2.emitter = target2;
+          w2.type = type;
+          w2.count = existing.length;
+          ProcessEmitWarning(w2);
         }
       }
       return target2;
@@ -4188,7 +4191,7 @@ var require_end_of_stream = __commonJS({
       PromisePrototypeThen(stream[kIsClosedPromise].promise, resolverFn, resolverFn);
       return nop;
     }
-    function finished2(stream, opts) {
+    function finished3(stream, opts) {
       var _opts;
       let autoCleanup = false;
       if (opts === null) {
@@ -4212,7 +4215,7 @@ var require_end_of_stream = __commonJS({
       });
     }
     module.exports = eos;
-    module.exports.finished = finished2;
+    module.exports.finished = finished3;
   }
 });
 
@@ -4230,11 +4233,11 @@ var require_destroy = __commonJS({
     var { kIsDestroyed, isDestroyed, isFinished, isServerRequest } = require_utils();
     var kDestroy = Symbol2("kDestroy");
     var kConstruct = Symbol2("kConstruct");
-    function checkError(err, w, r) {
+    function checkError(err, w2, r) {
       if (err) {
         err.stack;
-        if (w && !w.errored) {
-          w.errored = err;
+        if (w2 && !w2.errored) {
+          w2.errored = err;
         }
         if (r && !r.errored) {
           r.errored = err;
@@ -4243,17 +4246,17 @@ var require_destroy = __commonJS({
     }
     function destroy(err, cb) {
       const r = this._readableState;
-      const w = this._writableState;
-      const s = w || r;
-      if (w !== null && w !== void 0 && w.destroyed || r !== null && r !== void 0 && r.destroyed) {
+      const w2 = this._writableState;
+      const s = w2 || r;
+      if (w2 !== null && w2 !== void 0 && w2.destroyed || r !== null && r !== void 0 && r.destroyed) {
         if (typeof cb === "function") {
           cb();
         }
         return this;
       }
-      checkError(err, w, r);
-      if (w) {
-        w.destroyed = true;
+      checkError(err, w2, r);
+      if (w2) {
+        w2.destroyed = true;
       }
       if (r) {
         r.destroyed = true;
@@ -4275,10 +4278,10 @@ var require_destroy = __commonJS({
         }
         called = true;
         const r = self2._readableState;
-        const w = self2._writableState;
-        checkError(err2, w, r);
-        if (w) {
-          w.closed = true;
+        const w2 = self2._writableState;
+        checkError(err2, w2, r);
+        if (w2) {
+          w2.closed = true;
         }
         if (r) {
           r.closed = true;
@@ -4304,25 +4307,25 @@ var require_destroy = __commonJS({
     }
     function emitCloseNT(self2) {
       const r = self2._readableState;
-      const w = self2._writableState;
-      if (w) {
-        w.closeEmitted = true;
+      const w2 = self2._writableState;
+      if (w2) {
+        w2.closeEmitted = true;
       }
       if (r) {
         r.closeEmitted = true;
       }
-      if (w !== null && w !== void 0 && w.emitClose || r !== null && r !== void 0 && r.emitClose) {
+      if (w2 !== null && w2 !== void 0 && w2.emitClose || r !== null && r !== void 0 && r.emitClose) {
         self2.emit("close");
       }
     }
     function emitErrorNT(self2, err) {
       const r = self2._readableState;
-      const w = self2._writableState;
-      if (w !== null && w !== void 0 && w.errorEmitted || r !== null && r !== void 0 && r.errorEmitted) {
+      const w2 = self2._writableState;
+      if (w2 !== null && w2 !== void 0 && w2.errorEmitted || r !== null && r !== void 0 && r.errorEmitted) {
         return;
       }
-      if (w) {
-        w.errorEmitted = true;
+      if (w2) {
+        w2.errorEmitted = true;
       }
       if (r) {
         r.errorEmitted = true;
@@ -4331,7 +4334,7 @@ var require_destroy = __commonJS({
     }
     function undestroy() {
       const r = this._readableState;
-      const w = this._writableState;
+      const w2 = this._writableState;
       if (r) {
         r.constructed = true;
         r.closed = false;
@@ -4343,32 +4346,32 @@ var require_destroy = __commonJS({
         r.ended = r.readable === false;
         r.endEmitted = r.readable === false;
       }
-      if (w) {
-        w.constructed = true;
-        w.destroyed = false;
-        w.closed = false;
-        w.closeEmitted = false;
-        w.errored = null;
-        w.errorEmitted = false;
-        w.finalCalled = false;
-        w.prefinished = false;
-        w.ended = w.writable === false;
-        w.ending = w.writable === false;
-        w.finished = w.writable === false;
+      if (w2) {
+        w2.constructed = true;
+        w2.destroyed = false;
+        w2.closed = false;
+        w2.closeEmitted = false;
+        w2.errored = null;
+        w2.errorEmitted = false;
+        w2.finalCalled = false;
+        w2.prefinished = false;
+        w2.ended = w2.writable === false;
+        w2.ending = w2.writable === false;
+        w2.finished = w2.writable === false;
       }
     }
     function errorOrDestroy(stream, err, sync) {
       const r = stream._readableState;
-      const w = stream._writableState;
-      if (w !== null && w !== void 0 && w.destroyed || r !== null && r !== void 0 && r.destroyed) {
+      const w2 = stream._writableState;
+      if (w2 !== null && w2 !== void 0 && w2.destroyed || r !== null && r !== void 0 && r.destroyed) {
         return this;
       }
-      if (r !== null && r !== void 0 && r.autoDestroy || w !== null && w !== void 0 && w.autoDestroy)
+      if (r !== null && r !== void 0 && r.autoDestroy || w2 !== null && w2 !== void 0 && w2.autoDestroy)
         stream.destroy(err);
       else if (err) {
         err.stack;
-        if (w && !w.errored) {
-          w.errored = err;
+        if (w2 && !w2.errored) {
+          w2.errored = err;
         }
         if (r && !r.errored) {
           r.errored = err;
@@ -4385,12 +4388,12 @@ var require_destroy = __commonJS({
         return;
       }
       const r = stream._readableState;
-      const w = stream._writableState;
+      const w2 = stream._writableState;
       if (r) {
         r.constructed = false;
       }
-      if (w) {
-        w.constructed = false;
+      if (w2) {
+        w2.constructed = false;
       }
       stream.once(kConstruct, cb);
       if (stream.listenerCount(kConstruct) > 1) {
@@ -4407,13 +4410,13 @@ var require_destroy = __commonJS({
         }
         called = true;
         const r = stream._readableState;
-        const w = stream._writableState;
-        const s = w || r;
+        const w2 = stream._writableState;
+        const s = w2 || r;
         if (r) {
           r.constructed = true;
         }
-        if (w) {
-          w.constructed = true;
+        if (w2) {
+          w2.constructed = true;
         }
         if (s.destroyed) {
           stream.emit(kDestroy, err);
@@ -6595,7 +6598,7 @@ var require_writable = __commonJS({
           state.prefinished = true;
           stream.emit("prefinish");
           state.pendingcb++;
-          process2.nextTick(finish, stream, state);
+          process2.nextTick(finish2, stream, state);
         }
       }
       state.sync = true;
@@ -6627,7 +6630,7 @@ var require_writable = __commonJS({
             process2.nextTick(
               (stream2, state2) => {
                 if (needFinish(state2)) {
-                  finish(stream2, state2);
+                  finish2(stream2, state2);
                 } else {
                   state2.pendingcb--;
                 }
@@ -6637,12 +6640,12 @@ var require_writable = __commonJS({
             );
           } else if (needFinish(state)) {
             state.pendingcb++;
-            finish(stream, state);
+            finish2(stream, state);
           }
         }
       }
     }
-    function finish(stream, state) {
+    function finish2(stream, state) {
       state.pendingcb--;
       state.finished = true;
       const onfinishCallbacks = state[kOnFinished].splice(0);
@@ -6681,8 +6684,8 @@ var require_writable = __commonJS({
       writable: {
         __proto__: null,
         get() {
-          const w = this._writableState;
-          return !!w && w.writable !== false && !w.destroyed && !w.errored && !w.ending && !w.ended;
+          const w2 = this._writableState;
+          return !!w2 && w2.writable !== false && !w2.destroyed && !w2.errored && !w2.ending && !w2.ended;
         },
         set(val) {
           if (this._writableState) {
@@ -7023,9 +7026,9 @@ var require_duplexify = __commonJS({
     }
     function _duplexify(pair) {
       const r = pair.readable && typeof pair.readable.read !== "function" ? Readable.wrap(pair.readable) : pair.readable;
-      const w = pair.writable;
+      const w2 = pair.writable;
       let readable = !!isReadable(r);
-      let writable = !!isWritable(w);
+      let writable = !!isWritable(w2);
       let ondrain;
       let onfinish;
       let onreadable;
@@ -7043,12 +7046,12 @@ var require_duplexify = __commonJS({
       d = new Duplexify({
         // TODO (ronag): highWaterMark?
         readableObjectMode: !!(r !== null && r !== void 0 && r.readableObjectMode),
-        writableObjectMode: !!(w !== null && w !== void 0 && w.writableObjectMode),
+        writableObjectMode: !!(w2 !== null && w2 !== void 0 && w2.writableObjectMode),
         readable,
         writable
       });
       if (writable) {
-        eos(w, (err) => {
+        eos(w2, (err) => {
           writable = false;
           if (err) {
             destroyer(r, err);
@@ -7056,24 +7059,24 @@ var require_duplexify = __commonJS({
           onfinished(err);
         });
         d._write = function(chunk, encoding, callback) {
-          if (w.write(chunk, encoding)) {
+          if (w2.write(chunk, encoding)) {
             callback();
           } else {
             ondrain = callback;
           }
         };
         d._final = function(callback) {
-          w.end();
+          w2.end();
           onfinish = callback;
         };
-        w.on("drain", function() {
+        w2.on("drain", function() {
           if (ondrain) {
             const cb = ondrain;
             ondrain = null;
             cb();
           }
         });
-        w.on("finish", function() {
+        w2.on("finish", function() {
           if (onfinish) {
             const cb = onfinish;
             onfinish = null;
@@ -7123,7 +7126,7 @@ var require_duplexify = __commonJS({
           callback(err);
         } else {
           onclose = callback;
-          destroyer(w, err);
+          destroyer(w2, err);
           destroyer(r, err);
         }
       };
@@ -7406,9 +7409,9 @@ var require_pipeline = __commonJS({
     var Readable;
     var addAbortListener;
     function destroyer(stream, reading, writing) {
-      let finished2 = false;
+      let finished3 = false;
       stream.on("close", () => {
-        finished2 = true;
+        finished3 = true;
       });
       const cleanup = eos(
         stream,
@@ -7417,13 +7420,13 @@ var require_pipeline = __commonJS({
           writable: writing
         },
         (err) => {
-          finished2 = !err;
+          finished3 = !err;
         }
       );
       return {
         destroy: (err) => {
-          if (finished2) return;
-          finished2 = true;
+          if (finished3) return;
+          finished3 = true;
           destroyImpl.destroyer(stream, err || new ERR_STREAM_DESTROYED("pipe"));
         },
         cleanup
@@ -7447,7 +7450,7 @@ var require_pipeline = __commonJS({
       }
       yield* Readable.prototype[SymbolAsyncIterator].call(val);
     }
-    async function pumpToNode(iterable, writable, finish, { end }) {
+    async function pumpToNode(iterable, writable, finish2, { end }) {
       let error2;
       let onresolve = null;
       const resume = (err) => {
@@ -7494,15 +7497,15 @@ var require_pipeline = __commonJS({
           writable.end();
           await wait();
         }
-        finish();
+        finish2();
       } catch (err) {
-        finish(error2 !== err ? aggregateTwoErrors(error2, err) : err);
+        finish2(error2 !== err ? aggregateTwoErrors(error2, err) : err);
       } finally {
         cleanup();
         writable.off("drain", resume);
       }
     }
-    async function pumpToWeb(readable, writable, finish, { end }) {
+    async function pumpToWeb(readable, writable, finish2, { end }) {
       if (isTransformStream(writable)) {
         writable = writable.writable;
       }
@@ -7517,13 +7520,13 @@ var require_pipeline = __commonJS({
         if (end) {
           await writer.close();
         }
-        finish();
+        finish2();
       } catch (err) {
         try {
           await writer.abort(err);
-          finish(err);
+          finish2(err);
         } catch (err2) {
-          finish(err2);
+          finish2(err2);
         }
       }
     }
@@ -7554,7 +7557,7 @@ var require_pipeline = __commonJS({
       let value2;
       const destroys = [];
       let finishCount = 0;
-      function finish(err) {
+      function finish2(err) {
         finishImpl(err, --finishCount === 0);
       }
       function finishImpl(err, final) {
@@ -7588,7 +7591,7 @@ var require_pipeline = __commonJS({
         if (isNodeStream(stream)) {
           let onError2 = function(err) {
             if (err && err.name !== "AbortError" && err.code !== "ERR_STREAM_PREMATURE_CLOSE") {
-              finish(err);
+              finish2(err);
             }
           };
           var onError = onError2;
@@ -7654,22 +7657,22 @@ var require_pipeline = __commonJS({
                   if (end) {
                     pt.end();
                   }
-                  process2.nextTick(finish);
+                  process2.nextTick(finish2);
                 },
                 (err) => {
                   pt.destroy(err);
-                  process2.nextTick(finish, err);
+                  process2.nextTick(finish2, err);
                 }
               );
             } else if (isIterable(ret, true)) {
               finishCount++;
-              pumpToNode(ret, pt, finish, {
+              pumpToNode(ret, pt, finish2, {
                 end
               });
             } else if (isReadableStream2(ret) || isTransformStream(ret)) {
               const toRead = ret.readable || ret;
               finishCount++;
-              pumpToNode(toRead, pt, finish, {
+              pumpToNode(toRead, pt, finish2, {
                 end
               });
             } else {
@@ -7685,7 +7688,7 @@ var require_pipeline = __commonJS({
         } else if (isNodeStream(stream)) {
           if (isReadableNodeStream(ret)) {
             finishCount += 2;
-            const cleanup = pipe(ret, stream, finish, {
+            const cleanup = pipe(ret, stream, finish2, {
               end
             });
             if (isReadable(stream) && isLastStream) {
@@ -7694,12 +7697,12 @@ var require_pipeline = __commonJS({
           } else if (isTransformStream(ret) || isReadableStream2(ret)) {
             const toRead = ret.readable || ret;
             finishCount++;
-            pumpToNode(toRead, stream, finish, {
+            pumpToNode(toRead, stream, finish2, {
               end
             });
           } else if (isIterable(ret)) {
             finishCount++;
-            pumpToNode(ret, stream, finish, {
+            pumpToNode(ret, stream, finish2, {
               end
             });
           } else {
@@ -7713,17 +7716,17 @@ var require_pipeline = __commonJS({
         } else if (isWebStream(stream)) {
           if (isReadableNodeStream(ret)) {
             finishCount++;
-            pumpToWeb(makeAsyncIterable(ret), stream, finish, {
+            pumpToWeb(makeAsyncIterable(ret), stream, finish2, {
               end
             });
           } else if (isReadableStream2(ret) || isIterable(ret)) {
             finishCount++;
-            pumpToWeb(ret, stream, finish, {
+            pumpToWeb(ret, stream, finish2, {
               end
             });
           } else if (isTransformStream(ret)) {
             finishCount++;
-            pumpToWeb(ret.readable, stream, finish, {
+            pumpToWeb(ret.readable, stream, finish2, {
               end
             });
           } else {
@@ -7743,11 +7746,11 @@ var require_pipeline = __commonJS({
       }
       return ret;
     }
-    function pipe(src, dst, finish, { end }) {
+    function pipe(src, dst, finish2, { end }) {
       let ended = false;
       dst.on("close", () => {
         if (!ended) {
-          finish(new ERR_STREAM_PREMATURE_CLOSE());
+          finish2(new ERR_STREAM_PREMATURE_CLOSE());
         }
       });
       src.pipe(dst, {
@@ -7765,7 +7768,7 @@ var require_pipeline = __commonJS({
           src.once("end", endFn2);
         }
       } else {
-        finish();
+        finish2();
       }
       eos(
         src,
@@ -7776,9 +7779,9 @@ var require_pipeline = __commonJS({
         (err) => {
           const rState = src._readableState;
           if (err && err.code === "ERR_STREAM_PREMATURE_CLOSE" && rState && rState.ended && !rState.errored && !rState.errorEmitted) {
-            src.once("end", finish).once("error", finish);
+            src.once("end", finish2).once("error", finish2);
           } else {
-            finish(err);
+            finish2(err);
           }
         }
       );
@@ -7788,7 +7791,7 @@ var require_pipeline = __commonJS({
           readable: false,
           writable: true
         },
-        finish
+        finish2
       );
     }
     module.exports = {
@@ -8003,7 +8006,7 @@ var require_operators = __commonJS({
     var { validateAbortSignal, validateInteger, validateObject } = require_validators();
     var kWeakHandler = require_primordials().Symbol("kWeak");
     var kResistStopPropagation = require_primordials().Symbol("kResistStopPropagation");
-    var { finished: finished2 } = require_end_of_stream();
+    var { finished: finished3 } = require_end_of_stream();
     var staticCompose = require_compose();
     var { addAbortSignalNoValidate } = require_add_abort_signal();
     var { isWritable, isNodeStream } = require_utils();
@@ -8186,7 +8189,7 @@ var require_operators = __commonJS({
       }
       return false;
     }
-    async function every(fn, options = void 0) {
+    async function every2(fn, options = void 0) {
       if (typeof fn !== "function") {
         throw new ERR_INVALID_ARG_TYPE("fn", ["Function", "AsyncFunction"], fn);
       }
@@ -8250,7 +8253,7 @@ var require_operators = __commonJS({
         });
         this.once("error", () => {
         });
-        await finished2(this.destroy(err));
+        await finished3(this.destroy(err));
         throw err;
       }
       const ac = new AbortController2();
@@ -8386,7 +8389,7 @@ var require_operators = __commonJS({
       compose
     };
     module.exports.promiseReturningOperators = {
-      every,
+      every: every2,
       forEach: forEach2,
       reduce,
       toArray: toArray2,
@@ -8403,7 +8406,7 @@ var require_promises = __commonJS({
     var { ArrayPrototypePop, Promise: Promise2 } = require_primordials();
     var { isIterable, isNodeStream, isWebStream } = require_utils();
     var { pipelineImpl: pl } = require_pipeline();
-    var { finished: finished2 } = require_end_of_stream();
+    var { finished: finished3 } = require_end_of_stream();
     require_stream();
     function pipeline(...streams) {
       return new Promise2((resolve, reject) => {
@@ -8432,7 +8435,7 @@ var require_promises = __commonJS({
       });
     }
     module.exports = {
-      finished: finished2,
+      finished: finished3,
       pipeline
     };
   }
@@ -8643,10 +8646,10 @@ var init_util = __esm({
 var require_fromStream = __commonJS({
   "node_modules/rdf-dataset-ext/fromStream.js"(exports, module) {
     var { promisify: promisify2 } = (init_util(), __toCommonJS(util_exports));
-    var { finished: finished2 } = require_browser3();
+    var { finished: finished3 } = require_browser3();
     async function fromStream3(dataset2, stream) {
       stream.on("data", (quad3) => dataset2.add(quad3));
-      await promisify2(finished2)(stream);
+      await promisify2(finished3)(stream);
       return dataset2;
     }
     module.exports = fromStream3;
@@ -9130,7 +9133,7 @@ var require_NQuads = __commonJS({
        *
        * @return {string} the N-Quad.
        */
-      static serializeQuadComponents(s, p, o2, g) {
+      static serializeQuadComponents(s, p, o2, g2) {
         let nquad = "";
         if (s.termType === TYPE_NAMED_NODE) {
           nquad += `<${s.value}>`;
@@ -9152,10 +9155,10 @@ var require_NQuads = __commonJS({
             nquad += `^^<${o2.datatype.value}>`;
           }
         }
-        if (g.termType === TYPE_NAMED_NODE) {
-          nquad += ` <${g.value}>`;
-        } else if (g.termType === TYPE_BLANK_NODE) {
-          nquad += ` ${g.value}`;
+        if (g2.termType === TYPE_NAMED_NODE) {
+          nquad += ` <${g2.value}>`;
+        } else if (g2.termType === TYPE_BLANK_NODE) {
+          nquad += ` ${g2.value}`;
         }
         nquad += " .\n";
         return nquad;
@@ -12256,11 +12259,11 @@ var init_Context = __esm({
         object = object || [null];
         graph = graph || [null];
         const matches = [];
-        for (const g of graph) {
+        for (const g2 of graph) {
           for (const s of subject) {
             for (const p of predicate) {
               for (const o2 of object) {
-                for (const quad3 of this.dataset.match(s, p, o2, g)) {
+                for (const quad3 of this.dataset.match(s, p, o2, g2)) {
                   matches.push(quad3);
                 }
               }
@@ -13340,12 +13343,12 @@ var init_DatasetCore = __esm({
               if (index2) {
                 const values2 = key2 ? key2 in index2 ? [key2] : [] : Object.keys(index2);
                 for (let l = 0; l < values2.length; l++) {
-                  const parts = {
+                  const parts2 = {
                     [name0]: value0,
                     [name1]: value1,
                     [name2]: values2[l]
                   };
-                  const quad3 = this._getQuad(parts.subject, parts.predicate, parts.object, graph);
+                  const quad3 = this._getQuad(parts2.subject, parts2.predicate, parts2.object, graph);
                   if (array) {
                     array.push(quad3);
                   } else if (callback(quad3)) {
@@ -13557,17 +13560,17 @@ function asNumber(term5) {
   if (!Number.isFinite(n2)) throw new Error(`not a number: ${term5.value}`);
   return n2;
 }
-function resolveLocation(location2, baseIRI) {
-  return new URL(location2, baseIRI).toString();
+function resolveLocation(location, baseIRI) {
+  return new URL(location, baseIRI).toString();
 }
-function rebaseLocation(location2, canonical, retrieval) {
-  if (!location2 || !canonical || !retrieval || canonical === retrieval) return location2;
-  return location2.startsWith(canonical) ? retrieval + location2.slice(canonical.length) : location2;
+function rebaseLocation(location, canonical, retrieval) {
+  if (!location || !canonical || !retrieval || canonical === retrieval) return location;
+  return location.startsWith(canonical) ? retrieval + location.slice(canonical.length) : location;
 }
 function readResource(dataset2, term5, baseIRI, canonical) {
   if (!term5) return null;
-  const location2 = one(dataset2, term5, jig.location);
-  const resolved = location2 ? resolveLocation(location2.value, baseIRI) : null;
+  const location = one(dataset2, term5, jig.location);
+  const resolved = location ? resolveLocation(location.value, baseIRI) : null;
   return {
     iri: term5.value,
     location: rebaseLocation(resolved, canonical, baseIRI),
@@ -16259,7 +16262,7 @@ var require_ms = __commonJS({
     var m = s * 60;
     var h2 = m * 60;
     var d = h2 * 24;
-    var w = d * 7;
+    var w2 = d * 7;
     var y = d * 365.25;
     module.exports = function(val, options) {
       options = options || {};
@@ -16296,7 +16299,7 @@ var require_ms = __commonJS({
         case "weeks":
         case "week":
         case "w":
-          return n2 * w;
+          return n2 * w2;
         case "days":
         case "day":
         case "d":
@@ -16550,7 +16553,7 @@ var require_browser4 = __commonJS({
   "node_modules/debug/src/browser.js"(exports, module) {
     exports.formatArgs = formatArgs;
     exports.save = save;
-    exports.load = load;
+    exports.load = load2;
     exports.useColors = useColors;
     exports.storage = localstorage();
     exports.destroy = /* @__PURE__ */ (() => {
@@ -16686,7 +16689,7 @@ var require_browser4 = __commonJS({
       } catch (error2) {
       }
     }
-    function load() {
+    function load2() {
       let r;
       try {
         r = exports.storage.getItem("debug") || exports.storage.getItem("DEBUG");
@@ -17840,9 +17843,13 @@ async function adoptWamNode(wam, { state = null, place }) {
   if (state !== null) await inner.setState(state);
   const node = context.createGain();
   const out = context.createGain();
-  const { audioInputs, audioOutputs } = ends(wam);
+  const { audioOutputs } = ends(wam);
   node.channelCount = 2;
   node.channelCountMode = "explicit";
+  const quiet = context.createConstantSource();
+  quiet.offset.value = 0;
+  quiet.connect(node);
+  quiet.start();
   if (inner.numberOfInputs > 0) node.connect(inner);
   if (inner.numberOfOutputs > 0) inner.connect(out);
   if (audioOutputs === 0) {
@@ -17856,9 +17863,8 @@ async function adoptWamNode(wam, { state = null, place }) {
     disconnect: { value: (...args) => out.disconnect(...args) },
     numberOfOutputs: { value: audioOutputs },
     parameters: { value: new Map(Object.entries(infos).map(([id, info]) => [id, new ForeignParam(inner, id, info, values2[id].value)])) },
-    port: { value: new ForeignPort(inner, place) }
+    port: { value: new ForeignPort(inner, place, () => quiet.stop()) }
   });
-  node.jigdawNeedsDriving = audioInputs === 0 && audioOutputs === 0;
   return node;
 }
 async function foreignProfile(declared, wam) {
@@ -17984,9 +17990,11 @@ var init_WamAdapter = __esm({
     ForeignPort = class {
       #node;
       #stopListening;
-      constructor(node, place) {
+      #onDispose;
+      constructor(node, place, onDispose) {
         this.#node = node;
         this.onmessage = null;
+        this.#onDispose = onDispose;
         this.#stopListening = listenForNotes(node, place, (message) => this.#deliver(message));
       }
       #deliver(message) {
@@ -18030,6 +18038,7 @@ var init_WamAdapter = __esm({
             return;
           case "dispose":
             this.#stopListening();
+            this.#onDispose();
             try {
               this.#node.destroy?.();
             } catch {
@@ -18090,8 +18099,8 @@ async function loadForeignPlugin(profile, context, {
     STEPS.fetchResource,
     openForeign(profile, { trust, fetch: fetchImpl })
   );
-  const load = adapters[opened.adapter];
-  if (!load) {
+  const load2 = adapters[opened.adapter];
+  if (!load2) {
     throw new LoadError(
       STEPS.constructNode,
       `no adapter module for "${opened.adapter}"`
@@ -18107,7 +18116,7 @@ async function loadForeignPlugin(profile, context, {
     STEPS.registerProcessor,
     served.install(opened.origin, opened.digest)
   );
-  const { adoptWamNode: adoptWamNode2, foreignProfile: foreignProfile2 } = await load();
+  const { adoptWamNode: adoptWamNode2, foreignProfile: foreignProfile2 } = await load2();
   let module;
   try {
     module = await stage(
@@ -22520,6 +22529,39 @@ function voicing(tree, prefix = []) {
 init_ProfileReader();
 init_Integrity();
 
+// src/model/Scale.js
+var SCALES = Object.freeze({
+  major: [0, 2, 4, 5, 7, 9, 11],
+  minor: [0, 2, 3, 5, 7, 8, 10],
+  dorian: [0, 2, 3, 5, 7, 9, 10],
+  mixolydian: [0, 2, 4, 5, 7, 9, 10],
+  majorPentatonic: [0, 2, 4, 7, 9],
+  minorPentatonic: [0, 3, 5, 7, 10],
+  blues: [0, 3, 5, 6, 7, 10]
+});
+var KEY_NAMES = Object.freeze(["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]);
+var SCALE_NAMES = Object.freeze(Object.keys(SCALES));
+function degrees(root, scale) {
+  if (!Number.isInteger(root) || root < 0 || root > 11) throw new Error(`root must be a whole number from 0 to 11: ${root}`);
+  const steps = SCALES[scale];
+  if (!steps) throw new Error(`no such scale: ${scale}; use one of ${SCALE_NAMES.join(", ")}`);
+  return steps.map((step) => (step + root) % 12);
+}
+function checkKey(key) {
+  if (key === null || typeof key !== "object") throw new Error("a key is a root and a scale");
+  degrees(key.root, key.scale);
+  return Object.freeze({ root: key.root, scale: key.scale });
+}
+function snapPitch(pitch, root, scale) {
+  const set = new Set(degrees(root, scale));
+  for (let distance = 0; distance <= 12; distance++) {
+    for (const candidate of [pitch - distance, pitch + distance]) {
+      if (candidate >= 0 && candidate <= 127 && set.has(candidate % 12)) return candidate;
+    }
+  }
+  throw new Error(`no pitch of the scale near ${pitch}`);
+}
+
 // src/model/ArrangementOps.js
 var MASTER_TRACK = "master";
 var DEFAULT_MASTER = Object.freeze({ gain: 1, pan: 0, muted: false, audioInput: null });
@@ -22540,10 +22582,12 @@ function checkNoteRange({ lowNote, highNote }, what = "a note range") {
   };
 }
 function emptyArrangement() {
-  return { master: { ...DEFAULT_MASTER }, sends: /* @__PURE__ */ new Map(), markers: /* @__PURE__ */ new Map(), regions: /* @__PURE__ */ new Map(), envelopes: /* @__PURE__ */ new Map() };
+  return { key: null, master: { ...DEFAULT_MASTER }, sends: /* @__PURE__ */ new Map(), markers: /* @__PURE__ */ new Map(), regions: /* @__PURE__ */ new Map(), envelopes: /* @__PURE__ */ new Map() };
 }
 function cloneArrangement(state) {
   return {
+    // Frozen, and replaced whole.
+    key: state.key,
     master: { ...state.master },
     sends: new Map([...state.sends].map(([id, s]) => [id, { ...s }])),
     markers: new Map([...state.markers].map(([id, m]) => [id, { ...m }])),
@@ -22614,6 +22658,12 @@ function checkTarget(state, target2) {
   return { node: target2.node, symbol: target2.symbol };
 }
 var ARRANGEMENT_OPERATIONS = {
+  /** The key the music is in, `{ root, scale }`, or null for not stated. It moves no note: that is `src/model/KeyChange.js`. */
+  setKey(state, change2) {
+    if (change2.key === void 0) throw new Error("needs a key, or null for none");
+    state.key = change2.key === null ? null : checkKey(change2.key);
+    return "key";
+  },
   setMaster(state, change2) {
     const next = { ...state.master };
     if (change2.gain !== void 0) {
@@ -22782,6 +22832,7 @@ function checkSignaturePoints(initialBeatsPerBar, points) {
 }
 function arrangementChanges(snapshot) {
   return [
+    { op: "setKey", key: snapshot.key },
     { op: "setMaster", ...snapshot.master },
     ...snapshot.tracks.filter((t) => t.output).map((t) => ({ op: "setTrack", id: t.id, output: t.output })),
     ...snapshot.sends.map((s) => ({ op: "addSend", ...s })),
@@ -22808,6 +22859,7 @@ function arrangementReconcile(current2, target2) {
   for (const t of target2.tracks) {
     if (outputs(currentTracks.get(t.id) ?? {}) !== outputs(t)) changes.push({ op: "setTrack", id: t.id, output: outputs(t) });
   }
+  if (!same4(current2.key, target2.key)) changes.push({ op: "setKey", key: target2.key });
   if (!same4(current2.master, target2.master)) changes.push({ op: "setMaster", ...target2.master });
   for (const [key, , add] of table) {
     const live = new Map(current2[key].map((x) => [x.id, x]));
@@ -23676,8 +23728,10 @@ var Engine = class {
 };
 
 // src/model/ExportOptions.js
-var FILE_TYPES = Object.freeze(["wav", "flac", "aiff"]);
+var FILE_TYPES = Object.freeze(["wav", "flac", "aiff", "mp3", "ogg"]);
+var LOSSY = Object.freeze(["mp3", "ogg"]);
 var BIT_DEPTHS = Object.freeze([16, 24, 32]);
+var BITRATES = Object.freeze([128, 192, 256, 320]);
 var SAMPLE_RATES = Object.freeze([44100, 48e3, 96e3]);
 var NORMALIZE = Object.freeze(["none", "loudness", "peak"]);
 var MOST_TAIL_SECONDS = 30;
@@ -23685,6 +23739,7 @@ var EXPORT_FORMAT = Object.freeze({
   fileType: "wav",
   bitDepth: 16,
   dither: false,
+  bitrate: 256,
   sampleRate: null,
   channels: 2,
   normalize: "none",
@@ -23701,6 +23756,7 @@ var RULES = {
   fileType: [(value2) => FILE_TYPES.includes(value2), `is one of ${FILE_TYPES.join(", ")}`],
   bitDepth: [(value2) => BIT_DEPTHS.includes(value2), "is 16, 24 or 32"],
   dither: [(value2) => typeof value2 === "boolean", "is true or false"],
+  bitrate: [(value2) => BITRATES.includes(value2), `is one of ${BITRATES.join(", ")}`],
   sampleRate: [(value2) => value2 === null || SAMPLE_RATES.includes(value2), `is one of ${SAMPLE_RATES.join(", ")}`],
   channels: [(value2) => value2 === 1 || value2 === 2, "is 1 or 2"],
   normalize: [(value2) => NORMALIZE.includes(value2), `is one of ${NORMALIZE.join(", ")}`],
@@ -23742,9 +23798,19 @@ function filesWithFormats(files) {
   checkFileFormats(files);
   return files.length === 0 ? EXPORT_CHOICES.files : Object.freeze(files.map(({ part, source, format }) => Object.freeze({ part, source, format: Object.freeze({ ...FILE_FORMAT, ...format }) })));
 }
+var MOST_MP3_RATE = 48e3;
+function rateOf({ fileType, sampleRate }, projectRate) {
+  const rate = sampleRate ?? projectRate;
+  return fileType === "mp3" && ![44100, MOST_MP3_RATE].includes(rate) ? MOST_MP3_RATE : rate;
+}
 function exportFormat(given = {}) {
   check(RULES, given);
   const format = { ...EXPORT_FORMAT, ...given };
+  if (LOSSY.includes(format.fileType)) {
+    if (format.fileType === "mp3" && format.sampleRate > MOST_MP3_RATE) throw new Error(`an MP3 file is at most ${MOST_MP3_RATE} Hz`);
+    return { ...format, bitDepth: null, dither: false };
+  }
+  format.bitrate = null;
   if (format.dither && format.bitDepth !== 16) throw new Error("dither is for 16 bits");
   if (format.fileType !== "wav" && format.bitDepth === 32) throw new Error(`${format.fileType === "flac" ? "a FLAC" : "an AIFF"} file is 16 or 24 bits, and 32 bit float is for WAV`);
   return format;
@@ -24884,6 +24950,10 @@ var Project = class {
   get transport() {
     return this.#state.transport;
   }
+  /** The key the music is in, `{ root, scale }`, or null where the session does not say. */
+  get key() {
+    return this.#state.key;
+  }
   get master() {
     return this.#state.master;
   }
@@ -25030,6 +25100,7 @@ var Project = class {
         tempoPoints: this.#state.transport.tempoPoints.map((p) => ({ ...p })),
         signaturePoints: this.#state.transport.signaturePoints.map((p) => ({ ...p }))
       },
+      key: this.#state.key === null ? null : { ...this.#state.key },
       master: { ...this.#state.master },
       sends: [...this.#state.sends.values()].map((x) => ({ ...x })),
       markers: [...this.#state.markers.values()].map((x) => ({ ...x })),
@@ -25223,6 +25294,7 @@ function compileGraph(project, { latencyOf = () => 0, quantum = 128 } = {}) {
     }
   }
   const loopDelays = closing(nodes, (id) => outgoing.get(id) ?? []).map((c3) => ({ connection: c3.id, delayFrames: quantum }));
+  const unheardLoops = cycles.filter((cycle) => !crossing.some((c3) => cycle.includes(c3.from.node)));
   const arrival = new Map(nodes.map((id) => [id, componentArrival[componentIndex.get(id)]]));
   const order = componentOrder.flatMap((i2) => components[i2]);
   const sinks = componentOrder.filter((i2) => compOutgoing[i2].length === 0);
@@ -25235,6 +25307,7 @@ function compileGraph(project, { latencyOf = () => 0, quantum = 128 } = {}) {
     arrival,
     compensation,
     loopDelays,
+    unheardLoops,
     totalLatency
   };
 }
@@ -27294,9 +27367,10 @@ var Transport = class _Transport {
       loop: this.#loop.enabled ? { start: this.#loop.start, end: this.#loop.end } : null
     };
   }
-  /** Build one from a project's transport, so the two cannot disagree. */
-  static fromProject(project, sampleRate) {
+  /** Build one from a project's transport, so the two cannot disagree. `loop`, `{ start, end, enabled }`, stands in for the project's own while something else comes round. */
+  static fromProject(project, sampleRate, { loop = null } = {}) {
     const t = project.transport;
+    const { start, end, enabled } = loop ?? { start: t.loopStart, end: t.loopEnd, enabled: t.loopEnabled };
     const tempoPoints = tempoMap(project);
     return new _Transport({
       tempoPoints,
@@ -27304,9 +27378,9 @@ var Transport = class _Transport {
       beatsPerBar: t.beatsPerBar,
       beatUnit: t.beatUnit,
       signaturePoints: t.signaturePoints,
-      loopStart: t.loopStart,
-      loopEnd: t.loopEnd,
-      loopEnabled: t.loopEnabled
+      loopStart: start,
+      loopEnd: end,
+      loopEnabled: enabled
     });
   }
 };
@@ -27367,9 +27441,23 @@ var Inspections = class {
   }
 };
 
+// src/ops/UnheardLoops.js
+var UnheardLoops = class {
+  // As of the last edit, so that each is said once.
+  #known = /* @__PURE__ */ new Set();
+  /** In words, each loop in `compiled` that was not there or was heard at the last edit. */
+  said(compiled, { project, labelOf }) {
+    const loops = new Map(compiled.unheardLoops.filter((loop) => loop.every((id) => project.node(id))).map((loop) => [[...loop].sort().join(" "), loop]));
+    const fresh = [...loops].filter(([key]) => !this.#known.has(key)).map(([, loop]) => loop);
+    this.#known = new Set(loops.keys());
+    const name = (id) => project.node(id).label ?? labelOf(id) ?? id;
+    return fresh.map((loop) => loop.length === 1 ? `${name(loop[0])} feeds only itself, so it is not heard. Connect it to a plugin outside the loop as well.` : `${loop.map(name).join(" and ")} feed only each other, so they are not heard. Connect one of them to a plugin outside the loop as well.`);
+  }
+};
+
 // src/ops/SnapshotMerge.js
 var COLLECTIONS = Object.freeze(["tracks", "nodes", "connections", "clips", "sends", "markers", "regions", "envelopes"]);
-var SINGLES = Object.freeze(["transport", "master"]);
+var SINGLES = Object.freeze(["transport", "master", "key"]);
 var same = (a2, b) => a2 === b || JSON.stringify(a2) === JSON.stringify(b);
 var isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 var plain = ({ position: position2, ...entity }) => entity;
@@ -28043,6 +28131,7 @@ var WORDS = Object.freeze({
   addSend: "Add a send",
   setSend: "Change a send",
   removeSend: "Remove a send",
+  setKey: "Change the key",
   setMaster: "Change the master",
   setTransport: "Change tempo, loop or time signature"
 });
@@ -28097,6 +28186,7 @@ function stampedDispatcher(dispatcher, stamp) {
 // src/ops/OpDispatcher.js
 var isOpen = (group) => group !== null && !group.closed;
 var OpDispatcher = class {
+  #loopNow = null;
   #project;
   #engine;
   #listeners = /* @__PURE__ */ new Set();
@@ -28119,6 +28209,7 @@ var OpDispatcher = class {
   // What may refuse an agent's edit, or null (guardEdits).
   #guard = null;
   // The last snapshot taken, which is still the project while the revision is the same.
+  #unheard = new UnheardLoops();
   #lastSnapshot = null;
   // The undo or redo in progress. A second waits for it.
   #stepping = null;
@@ -28306,7 +28397,14 @@ var OpDispatcher = class {
   }
   /** The musical clock, built from the project so the two cannot disagree. */
   transport(sampleRate = this.#engine?.context?.sampleRate ?? 48e3) {
-    return Transport.fromProject(this.#project, sampleRate);
+    return Transport.fromProject(this.#project, sampleRate, { loop: this.#loopNow });
+  }
+  /**
+   * Have something else come round than the session's own loop, `{ start, end, enabled }` in beats, or null for the session's again. It is what is
+   * heard now and no part of the session, so there is nothing to save or to undo.
+   */
+  setLoopNow(loop) {
+    this.#loopNow = loop;
   }
   /**
    * Send the transport position to every plugin.
@@ -28457,7 +28555,9 @@ var OpDispatcher = class {
     else if (before) group.spans.push({ before, after });
     this.#emit({ type: "changed", revision: result.revision, results: result.results, compiled });
     if (alone) this.#emitEdited("edit", label, by, touched);
-    return { ok: true, applied: true, revision: result.revision, results: result.results, compiled };
+    const warnings = this.#unheard.said(compiled, { project: this.#project, labelOf: (id) => this.engineNode(id)?.profile?.label });
+    for (const message of warnings) this.#emit({ type: "warning", message });
+    return { ok: true, applied: true, revision: result.revision, results: result.results, compiled, ...warnings.length > 0 ? { warnings } : {} };
   }
   /** The project as it is, not taken again while nothing has changed. For the history: a node's drawn position may be stale. */
   #snapshot() {
@@ -28813,8 +28913,8 @@ var ClipPlayer = class {
   load(iri4) {
     if (this.#buffers.has(iri4)) return Promise.resolve(this.#buffers.get(iri4));
     if (this.#loading.has(iri4)) return this.#loading.get(iri4);
-    const wanted = () => this.#loading.get(iri4) === loading;
-    const loading = (async () => {
+    const wanted = () => this.#loading.get(iri4) === loading2;
+    const loading2 = (async () => {
       try {
         const bytes = await Promise.resolve().then(() => this.#fetchBytes(iri4));
         const buffer = await this.#context.decodeAudioData(bytes);
@@ -28830,8 +28930,8 @@ var ClipPlayer = class {
         if (wanted()) this.#loading.delete(iri4);
       }
     })();
-    this.#loading.set(iri4, loading);
-    return loading;
+    this.#loading.set(iri4, loading2);
+    return loading2;
   }
   /**
    * The loudest sample in each of `count` equal stretches of the first
@@ -28893,8 +28993,8 @@ var ClipPlayer = class {
       tail = shape;
     }
     tail.connect(destination);
-    const begin = Math.max(part.from, this.#context.currentTime - when);
-    source.start(when + begin, offset + begin, Math.max(0, part.to - begin));
+    const begin2 = Math.max(part.from, this.#context.currentTime - when);
+    source.start(when + begin2, offset + begin2, Math.max(0, part.to - begin2));
     this.#playing.add(source);
     source.onended = () => {
       this.#playing.delete(source);
@@ -28950,7 +29050,9 @@ var HOST_CONFIG_KEYS = Object.freeze({
   // forgotten, so a piece left over from last week is not offered as if it were what was just open.
   handoffMinutes: "a whole number of minutes, at least 1",
   // How often the studio page keeps a recovery copy of the open session, when it has changed (src/host/Recovery.js).
-  recoverySeconds: "a whole number of seconds, at least 1"
+  recoverySeconds: "a whole number of seconds, at least 1",
+  // How long after the last change the simple page keeps the open song (web/app/Songs.js).
+  songSaveMs: "a whole number of milliseconds, at least 1"
 });
 var BOOLEAN_KEYS = /* @__PURE__ */ new Set(["alignTracks"]);
 function readHostConfig(json) {
@@ -29042,10 +29144,10 @@ var Weighting = class {
     const y = c3[0] * x + z[0];
     z[0] = c3[1] * x - c3[3] * y + z[1];
     z[1] = c3[2] * x - c3[4] * y;
-    const w = c3[5] * y + z[2];
-    z[2] = c3[6] * y - c3[8] * w + z[3];
-    z[3] = c3[7] * y - c3[9] * w;
-    return w;
+    const w2 = c3[5] * y + z[2];
+    z[2] = c3[6] * y - c3[8] * w2 + z[3];
+    z[3] = c3[7] * y - c3[9] * w2;
+    return w2;
   }
   reset() {
     this.z.fill(0);
@@ -29586,13 +29688,13 @@ function splitClip(project, id, atBeat, { transport = null, newId = project.next
   const first3 = atBeat - clip.startBeat;
   const second = clip.lengthBeats - first3;
   if (clip.kind === "midi") {
-    const played = playedContent(clip);
-    const { left, right } = partition(played.notes, first3);
-    const events = partitionControllers(played.controllers, first3);
+    const played2 = playedContent(clip);
+    const { left, right } = partition(played2.notes, first3);
+    const events = partitionControllers(played2.controllers, first3);
     return [
       { op: "setClip", id, lengthBeats: first3, ...clip.loopBeats ? { loopBeats: null } : {} },
       { op: "setClipNotes", id, notes: left },
-      ...played.controllers.length ? [{ op: "setClipControllers", id, controllers: events.left }] : [],
+      ...played2.controllers.length ? [{ op: "setClipControllers", id, controllers: events.left }] : [],
       { op: "addClip", id: newId, track: clip.track, kind: "midi", startBeat: atBeat, lengthBeats: second, muted: clip.muted, ...clip.label ? { label: clip.label } : {}, notes: right, controllers: events.right }
     ];
   }
@@ -29635,10 +29737,10 @@ function trimClip(project, id, { from, to } = {}, { transport = null } = {}) {
     return [change2];
   }
   if (cut === 0) return [change2];
-  const played = playedContent(clip);
-  const { right } = partition(played.notes, cut);
+  const played2 = playedContent(clip);
+  const { right } = partition(played2.notes, cut);
   if (clip.loopBeats) change2.loopBeats = null;
-  return [change2, { op: "setClipNotes", id, notes: right }, ...played.controllers.length ? [{ op: "setClipControllers", id, controllers: partitionControllers(played.controllers, cut).right }] : []];
+  return [change2, { op: "setClipNotes", id, notes: right }, ...played2.controllers.length ? [{ op: "setClipControllers", id, controllers: partitionControllers(played2.controllers, cut).right }] : []];
 }
 function copyClips(project, ids) {
   const clips = ids.map((id) => {
@@ -29747,7 +29849,7 @@ async function restoreTrack(dispatcher, track) {
     return id;
   };
   return dispatcher.grouped((d) => d.withWiringHeld(async () => {
-    const apply = (changes) => {
+    const apply2 = (changes) => {
       const result = d.apply(changes);
       if (!result.ok) throw new Error(result.message);
     };
@@ -29772,7 +29874,7 @@ async function restoreTrack(dispatcher, track) {
         }
       }
       const rendered = project.clip(archive.renderedClip);
-      apply([
+      apply2([
         ...archive.connections.map((c3) => ({
           ...c3,
           id: project.connections.some((old) => old.id === c3.id) ? void 0 : c3.id,
@@ -29800,7 +29902,7 @@ async function restoreTrack(dispatcher, track) {
         ...rendered?.track === track.id ? [{ op: "removeClip", id: rendered.id }] : []
       ]);
     } catch (error2) {
-      if (loaded.size) apply([...loaded.values()].map((id) => ({ op: "removeNode", id })));
+      if (loaded.size) apply2([...loaded.values()].map((id) => ({ op: "removeNode", id })));
       throw error2;
     }
   }), { label: "Unfreeze track" });
@@ -30198,7 +30300,7 @@ function sessionTools({ dispatcher, catalogue, loadPlugin, openCollection, curso
           return ok({
             label: collection.label,
             comment: collection.comment ?? null,
-            warnings: warnings.map((w) => w.message),
+            warnings: warnings.map((w2) => w2.message),
             members: members.map((m) => m.ok ? { iri: m.iri, label: m.profile.label, ok: true, notes: m.notes } : { iri: m.iri, label: m.listedLabel, ok: false, step: m.step, message: m.message })
           });
         } catch (error2) {
@@ -30922,33 +31024,6 @@ function closeAutomation(project, { fromBeat, toBeat, trackIds }, { transport })
   });
 }
 
-// src/model/Scale.js
-var SCALES = Object.freeze({
-  major: [0, 2, 4, 5, 7, 9, 11],
-  minor: [0, 2, 3, 5, 7, 8, 10],
-  dorian: [0, 2, 3, 5, 7, 9, 10],
-  mixolydian: [0, 2, 4, 5, 7, 9, 10],
-  majorPentatonic: [0, 2, 4, 7, 9],
-  minorPentatonic: [0, 3, 5, 7, 10],
-  blues: [0, 3, 5, 6, 7, 10]
-});
-var SCALE_NAMES = Object.freeze(Object.keys(SCALES));
-function degrees(root, scale) {
-  if (!Number.isInteger(root) || root < 0 || root > 11) throw new Error(`root must be a whole number from 0 to 11: ${root}`);
-  const steps = SCALES[scale];
-  if (!steps) throw new Error(`no such scale: ${scale}; use one of ${SCALE_NAMES.join(", ")}`);
-  return steps.map((step) => (step + root) % 12);
-}
-function snapPitch(pitch, root, scale) {
-  const set = new Set(degrees(root, scale));
-  for (let distance = 0; distance <= 12; distance++) {
-    for (const candidate of [pitch - distance, pitch + distance]) {
-      if (candidate >= 0 && candidate <= 127 && set.has(candidate % 12)) return candidate;
-    }
-  }
-  throw new Error(`no pitch of the scale near ${pitch}`);
-}
-
 // src/model/NoteTransform.js
 function quantize(notes, { grid: grid2, strength = 1, ends: ends2 = false } = {}) {
   if (!(Number.isFinite(grid2) && grid2 > 0)) throw new Error(`grid must be a number of beats above zero: ${grid2}`);
@@ -31009,11 +31084,11 @@ function humanize(notes, { timing = 0, velocity = 0, seed } = {}) {
   if (!(Number.isFinite(velocity) && velocity >= 0)) throw new Error(`velocity must be from zero up: ${velocity}`);
   const next = draw(seed);
   return notes.map((note) => {
-    const shift = (next() * 2 - 1) * timing;
+    const shift2 = (next() * 2 - 1) * timing;
     const change2 = (next() * 2 - 1) * velocity;
     return {
       ...note,
-      startBeat: Math.max(0, note.startBeat + shift),
+      startBeat: Math.max(0, note.startBeat + shift2),
       velocity: Math.min(127, Math.max(1, Math.round(note.velocity + change2)))
     };
   });
@@ -31032,12 +31107,12 @@ function strum(notes, { spread, direction = "up" } = {}) {
   if (!(Number.isFinite(spread) && spread > 0)) throw new Error(`spread must be beats above zero: ${spread}`);
   if (direction !== "up" && direction !== "down") throw new Error(`direction must be up or down: ${direction}`);
   const order = /* @__PURE__ */ new Map();
-  const chords = /* @__PURE__ */ new Map();
+  const chords2 = /* @__PURE__ */ new Map();
   notes.forEach((note, i2) => {
     const key = note.startBeat;
-    chords.set(key, [...chords.get(key) ?? [], i2]);
+    chords2.set(key, [...chords2.get(key) ?? [], i2]);
   });
-  for (const members of chords.values()) {
+  for (const members of chords2.values()) {
     const sorted = [...members].sort((a2, b) => notes[a2].pitch - notes[b].pitch || a2 - b);
     if (direction === "down") sorted.reverse();
     sorted.forEach((index, place) => order.set(index, place));
@@ -31088,8 +31163,8 @@ function euclid(pulses, steps, rotation = 0) {
   if (!Number.isInteger(pulses) || pulses < 0 || pulses > steps) throw new Error(`pulses is a whole number from 0 to the ${steps} steps: ${pulses}`);
   if (!Number.isInteger(rotation)) throw new Error(`rotation is a whole number of steps: ${rotation}`);
   const base = Array.from({ length: steps }, (_, i2) => i2 * pulses % steps < pulses);
-  const shift = (rotation % steps + steps) % steps;
-  return base.map((_, i2) => base[(i2 - shift + steps) % steps]);
+  const shift2 = (rotation % steps + steps) % steps;
+  return base.map((_, i2) => base[(i2 - shift2 + steps) % steps]);
 }
 function describeEuclidean(project, clipId, { pitch, pulses, steps, rotation = 0, stepBeats = 0.25, velocity = 100, lengthBeats = null } = {}) {
   const clip = project.clip(clipId);
@@ -31530,14 +31605,14 @@ function chainSwapChanges(project, nodeId2, delta, { passesAudio }) {
   const middle2 = neighbours[0];
   const a2 = delta === -1 ? middle2.from.node : nodeId2;
   const b = delta === -1 ? nodeId2 : middle2.to.node;
-  const nameOf = (id) => project.node(id)?.label ?? id;
+  const nameOf3 = (id) => project.node(id)?.label ?? id;
   if (!passesAudio(a2) || !passesAudio(b)) {
-    throw new Error(`${nameOf(a2)} and ${nameOf(b)} cannot swap: each has to take audio and give audio`);
+    throw new Error(`${nameOf3(a2)} and ${nameOf3(b)} cannot swap: each has to take audio and give audio`);
   }
   if (project.node(a2).track !== project.node(b).track) throw new Error("only plugins on one track are reordered");
   const before = into(a2);
   const after = outOf(b);
-  if (into(b).length !== 1 || outOf(a2).length !== 1) throw new Error(`${nameOf(a2)} and ${nameOf(b)} are joined to other things as well, so the chain is not a plain one`);
+  if (into(b).length !== 1 || outOf(a2).length !== 1) throw new Error(`${nameOf3(a2)} and ${nameOf3(b)} are joined to other things as well, so the chain is not a plain one`);
   if (before.length > 1 || after.length > 1) throw new Error("the chain branches here, so swapping would have to guess which branch goes where");
   if (before.length === 1 && before[0].from.node === b) throw new Error("these plugins feed each other in a loop");
   const p = before[0] ?? null;
@@ -31589,7 +31664,7 @@ function graphTools({ dispatcher }) {
           ...highNote === void 0 ? {} : { highNote }
         };
         const result = dispatcher.apply([change2]);
-        return result.ok ? ok({ revision: result.revision, connection: result.results[0] }) : failed(result.message, { kind: result.kind });
+        return result.ok ? ok({ revision: result.revision, connection: result.results[0], ...result.warnings ? { warnings: result.warnings } : {} }) : failed(result.message, { kind: result.kind });
       }
     },
     {
@@ -31876,15 +31951,15 @@ var WILDCARDS = Object.freeze({
 var cleanName = (text) => text.replace(/[^\p{L}\p{N}._-]+/gu, "-").replace(/-{2,}/g, "-").replace(/^[-.]+|[-.]+$/g, "");
 var dateName = (date) => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((n2) => String(n2).padStart(2, "0")).join("-");
 function fileNames(pattern, files) {
-  const unknown = (pattern.match(/\$[a-z]*/gi) ?? []).find((w) => !Object.hasOwn(WILDCARDS, w));
+  const unknown = (pattern.match(/\$[a-z]*/gi) ?? []).find((w2) => !Object.hasOwn(WILDCARDS, w2));
   if (unknown !== void 0) throw new Error(`no such wildcard: ${unknown}. There are ${Object.keys(WILDCARDS).join(", ")}`);
   const digits = Math.max(2, String(files.length).length);
   const taken = /* @__PURE__ */ new Set();
   return files.map((values2, i2) => {
     const all = { ...values2, filenumber: String(i2 + 1).padStart(digits, "0") };
-    const parts = pattern.trim().split("/").map((part) => cleanName(part.replace(/\$[a-z]+/g, (w) => all[w.slice(1)])));
-    if (parts.includes("")) throw new Error(`The pattern leaves file ${i2 + 1} without a name.`);
-    const name = `${parts.join("/")}.${values2.ending}`;
+    const parts2 = pattern.trim().split("/").map((part) => cleanName(part.replace(/\$[a-z]+/g, (w2) => all[w2.slice(1)])));
+    if (parts2.includes("")) throw new Error(`The pattern leaves file ${i2 + 1} without a name.`);
+    const name = `${parts2.join("/")}.${values2.ending}`;
     const key = name.normalize("NFC").toLowerCase();
     if (taken.has(key)) throw new Error(`Two files would be called ${name}. Add $filenumber to the pattern to tell them apart.`);
     taken.add(key);
@@ -31951,7 +32026,7 @@ function prepareExport(rendered, format) {
   const channels = Array.from({ length: rendered.numberOfChannels }, (_, c3) => rendered.getChannelData(c3));
   const [left, right] = channels;
   const mixed = format.channels === 1 && right ? [left.map((x, i2) => (x + right[i2]) / 2)] : channels;
-  const sampleRate = format.sampleRate ?? rendered.sampleRate;
+  const sampleRate = rateOf(format, rendered.sampleRate);
   const converted = resample(mixed, rendered.sampleRate, sampleRate);
   const levels = levelsOf2(converted, sampleRate);
   const { integratedLufs, truePeakDbTP } = levels.loudness;
@@ -31970,10 +32045,11 @@ function prepareExport(rendered, format) {
 var RENDER_MODES = Object.freeze(["freeze", "unfreeze", "replace", "adjacent", "consolidate"]);
 var LEVELS_SECONDS = Object.freeze({ usual: 3, most: 20 });
 var FORMAT_PROPERTIES = {
-  fileType: { type: "string", enum: [...FILE_TYPES], description: `${EXPORT_FORMAT.fileType} when left out. flac holds the same samples in fewer bytes, and aiff the same ones for a program that wants it, both at 16 or 24 bits` },
-  bitDepth: { type: "integer", enum: [...BIT_DEPTHS], description: `${EXPORT_FORMAT.bitDepth} when left out. 32 is float, for wav, which holds peaks above full scale` },
+  fileType: { type: "string", enum: [...FILE_TYPES], description: `${EXPORT_FORMAT.fileType} when left out. flac holds the same samples in fewer bytes, and aiff the same ones for a program that wants it, both at 16 or 24 bits. mp3 and ogg (Ogg Vorbis) are small and leave some of the sound out: use them to share a mix, not to work on it further` },
+  bitDepth: { type: "integer", enum: [...BIT_DEPTHS], description: `${EXPORT_FORMAT.bitDepth} when left out. 32 is float, for wav, which holds peaks above full scale. Nothing for mp3 and ogg` },
+  bitrate: { type: "integer", enum: [...BITRATES], description: `For mp3 and ogg, in kbit/s: ${EXPORT_FORMAT.bitrate} when left out. An ogg is about that in stereo, and less in mono` },
   dither: { type: "boolean", description: "For 16 bits only: a faint steady hiss in place of the error of rounding" },
-  sampleRate: { type: "integer", enum: [...SAMPLE_RATES], description: "Converted after the render. The rate the project plays at when left out" },
+  sampleRate: { type: "integer", enum: [...SAMPLE_RATES], description: "Converted after the render. The rate the project plays at when left out. An mp3 is at most 48000" },
   channels: { type: "integer", enum: [1, 2], description: "1 is both sides averaged" },
   normalize: { type: "string", enum: [...NORMALIZE], description: "loudness brings it to targetLufs and peak brings its true peak to ceilingDbTP, with one gain for the whole file and no limiter" },
   targetLufs: { type: "number", minimum: -40, maximum: -5, description: `For loudness: ${EXPORT_FORMAT.targetLufs} when left out` },
@@ -32149,7 +32225,7 @@ function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems
     },
     {
       name: "audio_export_mix",
-      description: "Render the stereo mix of the whole project, time selection, or a named region and download a WAV, FLAC or AIFF in the paired browser. Without options it is a 16 bit stereo WAV at the level of the mix. The result has the levels of the file, with integrated loudness in LUFS and true peak, the gainDb that normalize gave it, and shortByDb, how far under targetLufs the peak ceiling kept it.",
+      description: "Render the stereo mix of the whole project, time selection, or a named region and download a WAV, FLAC, AIFF, MP3 or OGG in the paired browser. Without options it is a 16 bit stereo WAV at the level of the mix. The result has the levels of the file, with integrated loudness in LUFS and true peak, the gainDb that normalize gave it, and shortByDb, how far under targetLufs the peak ceiling kept it.",
       inputSchema: {
         type: "object",
         properties: {
@@ -32173,13 +32249,13 @@ function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems
     },
     {
       name: "audio_export_several",
-      description: "Render several WAV, FLAC or AIFF files and download them in one ZIP in the paired browser: each of parts, of each of sources, named by pattern. Quicker than one export each, since every source is rendered once and cut. The options for the file are those of audio_export_mix. normalize sets each file of the mix by itself and leaves tracks as they leave their faders. Returns each file with its length and levels, and in silent the names of those of a track with no sound there, which are left out.",
+      description: "Render several WAV, FLAC, AIFF, MP3 or OGG files and download them in one ZIP in the paired browser: each of parts, of each of sources, named by pattern. Quicker than one export each, since every source is rendered once and cut. The options for the file are those of audio_export_mix. normalize sets each file of the mix by itself and leaves tracks as they leave their faders. Returns each file with its length and levels, and in silent the names of those of a track with no sound there, which are left out.",
       inputSchema: {
         type: "object",
         properties: {
           parts: { type: "array", minItems: 1, items: { type: "string" }, description: "Region ids, project for the whole of it and loop for the time selection. Every region when left out" },
           sources: { type: "array", minItems: 1, items: { type: "string" }, description: "mix, and track ids. The mix when left out" },
-          pattern: { type: "string", description: `The name of each file, without its ending. A slash makes a folder. ${FILE_PATTERN} when left out. ${Object.entries(WILDCARDS).map(([w, means]) => `${w} is ${means}`).join(", ")}` },
+          pattern: { type: "string", description: `The name of each file, without its ending. A slash makes a folder. ${FILE_PATTERN} when left out. ${Object.entries(WILDCARDS).map(([w2, means]) => `${w2} is ${means}`).join(", ")}` },
           fileFormats: {
             type: "array",
             description: "Files written otherwise than the rest, each named by its part and source, with only the options that are different",
@@ -32194,10 +32270,10 @@ function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems
           ...FORMAT_PROPERTIES
         }
       },
-      async handler({ parts, sources, pattern, fileFormats, expectedRevision, ...format } = {}) {
+      async handler({ parts: parts2, sources, pattern, fileFormats, expectedRevision, ...format } = {}) {
         if (!exportBatch) return failed("Exporting files requires the Jiggy studio");
         try {
-          const result = await exportBatch({ parts, sources, pattern, fileFormats, expectedRevision, format, by });
+          const result = await exportBatch({ parts: parts2, sources, pattern, fileFormats, expectedRevision, format, by });
           return result ? ok(result) : failed("The person at the page cancelled the export");
         } catch (error2) {
           return failed(error2.message);
@@ -32206,7 +32282,7 @@ function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems
     },
     {
       name: "audio_export_stems",
-      description: "Render tracks to a ZIP of stems, a WAV, FLAC or AIFF each, taken at the fader and before the master, and request a download in the paired browser. Without trackIds they are the tracks that play straight to the master and are not muted, which add up to the mix: a bus holds what feeds it. Returns the filename, the entry names, any track that was silent and so left out, the revision, and in overFullScale the files whose loudest peaks are cut off, which bitDepth 32 avoids.",
+      description: "Render tracks to a ZIP of stems, a WAV, FLAC, AIFF, MP3 or OGG each, taken at the fader and before the master, and request a download in the paired browser. Without trackIds they are the tracks that play straight to the master and are not muted, which add up to the mix: a bus holds what feeds it. Returns the filename, the entry names, any track that was silent and so left out, the revision, and in overFullScale the files whose loudest peaks are cut off, which bitDepth 32 avoids.",
       inputSchema: {
         type: "object",
         properties: { trackIds: { type: "array", minItems: 1, items: { type: "string" } }, expectedRevision: { type: "integer" }, ...STEM_FORMAT }
@@ -32392,7 +32468,7 @@ function performanceTools({ dispatcher, onPlay, onStop, onPanic, launcher, reel,
     },
     {
       name: "transport_configure",
-      description: "Set the tempo, time signature or loop.",
+      description: "Set the tempo, time signature, loop or key. The key is what the note roll and the grids of the simple page go by, `{ root, scale }` with root in semitones above C, or null for none. It moves no notes.",
       inputSchema: {
         type: "object",
         properties: {
@@ -32400,13 +32476,18 @@ function performanceTools({ dispatcher, onPlay, onStop, onPanic, launcher, reel,
           beatsPerBar: { type: "integer" },
           loopStart: { type: "number" },
           loopEnd: { type: "number" },
-          loopEnabled: { type: "boolean" }
+          loopEnabled: { type: "boolean" },
+          key: {
+            type: ["object", "null"],
+            required: ["root", "scale"],
+            properties: { root: { type: "integer", minimum: 0, maximum: 11 }, scale: { type: "string", enum: [...SCALE_NAMES] } }
+          }
         }
       },
-      async handler({ tempo, ...rest } = {}) {
+      async handler({ tempo, key, ...rest } = {}) {
         const change2 = { op: "setTransport", ...rest };
         if (tempo !== void 0) change2.tempoPoints = [{ atBeat: 0, bpm: tempo }];
-        const result = dispatcher.apply([change2]);
+        const result = dispatcher.apply([...key !== void 0 && Object.keys(change2).length === 1 ? [] : [change2], ...key === void 0 ? [] : [{ op: "setKey", key }]]);
         return result.ok ? ok({ revision: result.revision }) : failed(result.message);
       }
     },
@@ -32422,6 +32503,7 @@ function performanceTools({ dispatcher, onPlay, onStop, onPanic, launcher, reel,
           errors: compiled.errors,
           compensation: compiled.compensation,
           loopDelays: compiled.loopDelays,
+          unheardLoops: compiled.unheardLoops,
           totalLatencyFrames: compiled.totalLatency,
           nodes: dispatcher.project.nodes.map((n2) => {
             const entry = dispatcher.engineNode(n2.id);
@@ -32534,10 +32616,10 @@ function revisionTools(dispatcher, shared) {
       if (knownSession !== current2.sessionId || knownRevision !== current2.revision) return changed2();
       return new Promise((resolve) => {
         const unsubscribe = dispatcher.subscribe(() => {
-          if (dispatcher.revision !== knownRevision) finish();
+          if (dispatcher.revision !== knownRevision) finish2();
         });
-        const timer = setTimeout(finish, WAIT_MS);
-        function finish() {
+        const timer = setTimeout(finish2, WAIT_MS);
+        function finish2() {
           clearTimeout(timer);
           unsubscribe();
           resolve(changed2());
@@ -33484,14 +33566,14 @@ function audioBetween(transport, clips, passes, start, end) {
     const offS = transport.secondsAtBeat(clip.off);
     const fadeIn = clip.fadeInBeats > 0 ? transport.secondsAtBeat(clip.on + clip.fadeInBeats) - onS : 0;
     const fadeOut = clip.fadeOutBeats > 0 ? offS - transport.secondsAtBeat(clip.off - clip.fadeOutBeats) : 0;
-    const every = clip.loopBeats ?? clip.off - clip.on;
+    const every2 = clip.loopBeats ?? clip.off - clip.on;
     for (const pass of passes) {
       const nearest2 = Math.max(onS, pass.lo, start - pass.shift);
-      for (let k = Math.max(0, Math.floor((transport.beatAtSeconds(nearest2) - clip.on) / every) - 1); clip.on + k * every < clip.off; k++) {
-        const repeatS = transport.secondsAtBeat(clip.on + k * every);
+      for (let k = Math.max(0, Math.floor((transport.beatAtSeconds(nearest2) - clip.on) / every2) - 1); clip.on + k * every2 < clip.off; k++) {
+        const repeatS = transport.secondsAtBeat(clip.on + k * every2);
         if (repeatS >= pass.hi || repeatS + pass.shift >= end) break;
         const lo = Math.max(repeatS, pass.lo);
-        const hi = Math.min(offS, pass.hi, transport.secondsAtBeat(clip.on + (k + 1) * every));
+        const hi = Math.min(offS, pass.hi, transport.secondsAtBeat(clip.on + (k + 1) * every2));
         if (hi <= lo) continue;
         const heard = lo + pass.shift;
         if (heard < start || heard >= end) continue;
@@ -33807,11 +33889,11 @@ function clicksBetween(transport, start, end, { playedFrom = 0 } = {}) {
 }
 function countIn(transport, bars) {
   if (!Number.isInteger(bars) || bars < 0) throw new Error(`a count-in is a whole number of bars, not ${bars}`);
-  const beats = bars * transport.beatsPerBar;
+  const beats2 = bars * transport.beatsPerBar;
   const length = transport.secondsAtBeat(1);
   const clicks = [];
-  for (let i2 = 0; i2 < beats; i2++) clicks.push({ at: -(beats - i2) * length, accent: i2 % transport.beatsPerBar === 0 });
-  return { clicks, duration: beats * length };
+  for (let i2 = 0; i2 < beats2; i2++) clicks.push({ at: -(beats2 - i2) * length, accent: i2 % transport.beatsPerBar === 0 });
+  return { clicks, duration: beats2 * length };
 }
 var Metronome = class {
   #now;
@@ -34231,6 +34313,7 @@ var EXPORT_TERMS = Object.freeze([
   { option: "fileType", term: jig4.exportFileType, kind: "string" },
   { option: "bitDepth", term: jig4.exportBitDepth, kind: "integer" },
   { option: "dither", term: jig4.exportDither, kind: "boolean" },
+  { option: "bitrate", term: jig4.exportBitrate, kind: "integer" },
   { option: "sampleRate", term: jig4.exportSampleRate, kind: "integer" },
   { option: "channels", term: jig4.exportChannels, kind: "integer" },
   { option: "normalize", term: jig4.exportLevel, kind: "string" },
@@ -34302,6 +34385,8 @@ function writeProject(project, { iri: iri4, created = null, states = /* @__PURE_
   if (author) lines.push(`    dcterms:creator ${string(author)} ;`);
   if (notes) lines.push(`    rdfs:comment ${string(notes)} ;`);
   if (project.settings.alignTracks !== null) lines.push(`    ${term3(jig5.alignTracks)} ${project.settings.alignTracks ? "true" : "false"} ;`);
+  const { key } = project;
+  if (key !== null) lines.push(`    ${term3(jig5.keyRoot)} ${integer(key.root)} ; ${term3(jig5.keyScale)} ${string(key.scale)} ;`);
   if (created) lines.push(`    dcterms:created ${string(created)}^^xsd:dateTime ;`);
   lines.push(`    ${term3(jig5.revision)} ${integer(project.revision)} ;`);
   if (tracks.length > 0) {
@@ -34474,14 +34559,14 @@ function writeEditor(project, { iri: iri4 } = {}) {
   }
   for (const track of [...project.tracks].sort(byId2)) {
     const { order, color, laneSize, laneHeight, folder, folderCollapsed } = editor.track(track.id);
-    const parts = [];
-    if (order !== null) parts.push(`${term3(jig5.order)} ${integer(order)}`);
-    if (color !== null) parts.push(`${term3(jig5.color)} ${string(color)}`);
-    if (laneSize !== DEFAULT_LANE_SIZE) parts.push(`${term3(jig5.laneSize)} ${string(laneSize)}`);
-    if (laneHeight !== null) parts.push(`${term3(jig5.laneHeight)} ${integer(laneHeight)}`);
-    if (folder !== null) parts.push(`${term3(jig5.folder)} ${string(folder)}`);
-    if (folderCollapsed) parts.push(`${term3(jig5.folderCollapsed)} true`);
-    if (parts.length > 0) lines.push(`<#${track.id}> ${parts.join(" ; ")} .`);
+    const parts2 = [];
+    if (order !== null) parts2.push(`${term3(jig5.order)} ${integer(order)}`);
+    if (color !== null) parts2.push(`${term3(jig5.color)} ${string(color)}`);
+    if (laneSize !== DEFAULT_LANE_SIZE) parts2.push(`${term3(jig5.laneSize)} ${string(laneSize)}`);
+    if (laneHeight !== null) parts2.push(`${term3(jig5.laneHeight)} ${integer(laneHeight)}`);
+    if (folder !== null) parts2.push(`${term3(jig5.folder)} ${string(folder)}`);
+    if (folderCollapsed) parts2.push(`${term3(jig5.folderCollapsed)} true`);
+    if (parts2.length > 0) lines.push(`<#${track.id}> ${parts2.join(" ; ")} .`);
   }
   for (const clip of [...project.clips].sort(byId2)) {
     const { color } = editor.clip(clip.id);
@@ -34516,13 +34601,13 @@ function writeScripts(project, { iri: iri4, savedAt = null } = {}) {
     ""
   ];
   for (const s of scripts) {
-    const parts = [`a ${term3(jig5.Script)}`];
-    if (s.label) parts.push(`rdfs:label ${string(s.label)}`);
-    parts.push(`${term3(jig5.scriptLanguage)} ${term3(s.language)}`);
-    parts.push(`${term3(jig5.scriptSource)} ${string(s.source)}`);
+    const parts2 = [`a ${term3(jig5.Script)}`];
+    if (s.label) parts2.push(`rdfs:label ${string(s.label)}`);
+    parts2.push(`${term3(jig5.scriptLanguage)} ${term3(s.language)}`);
+    parts2.push(`${term3(jig5.scriptSource)} ${string(s.source)}`);
     const when = s.savedAt ?? savedAt;
-    if (when) parts.push(`dcterms:modified ${string(when)}^^xsd:dateTime`);
-    lines.push(`<#${s.id}> ${parts.join(" ;\n    ")} .`, "");
+    if (when) parts2.push(`dcterms:modified ${string(when)}^^xsd:dateTime`);
+    lines.push(`<#${s.id}> ${parts2.join(" ;\n    ")} .`, "");
   }
   return lines.join("\n");
 }
@@ -34646,6 +34731,11 @@ function readBoolean(term5, what = "alignTracks") {
   if (term5.value === "false" || term5.value === "0") return false;
   throw new Error(`${what} is true or false, not "${term5.value}"`);
 }
+function readKey(dataset2, iri4) {
+  const root = number3(one2(dataset2, iri4, jig7.keyRoot), "keyRoot");
+  const scale = value(one2(dataset2, iri4, jig7.keyScale));
+  return root === null && scale === null ? null : checkKey({ root, scale });
+}
 function findProject(dataset2) {
   const found = [];
   for (const quad3 of dataset2) {
@@ -34740,6 +34830,8 @@ function readNoteRange(dataset2, subject, id) {
 }
 function readArrangement(dataset2, iri4, tracks) {
   const changes = [];
+  const key = readKey(dataset2, iri4);
+  if (key !== null) changes.push({ op: "setKey", key });
   const masterIri = value(one2(dataset2, iri4, jig7.master));
   if (masterIri) {
     const channel = readChannel(dataset2, masterIri, "master");
@@ -35049,8 +35141,8 @@ function askConsent(document2, request) {
 // web/app/LoadProgress.js
 function pluginName(iri4) {
   try {
-    const parts = new URL(iri4).pathname.split("/").filter(Boolean);
-    return parts[parts.length - 1] ?? iri4;
+    const parts2 = new URL(iri4).pathname.split("/").filter(Boolean);
+    return parts2[parts2.length - 1] ?? iri4;
   } catch {
     return String(iri4);
   }
@@ -35289,7 +35381,7 @@ function checkName(name) {
 }
 function writeZip(entries) {
   const encoder3 = new TextEncoder();
-  const parts = [];
+  const parts2 = [];
   const central = [];
   let offset = 0;
   for (const { name, bytes } of entries) {
@@ -35310,7 +35402,7 @@ function writeZip(entries) {
     local.setUint32(22, data.length, true);
     local.setUint16(26, nameBytes.length, true);
     local.setUint16(28, 0, true);
-    parts.push(new Uint8Array(local.buffer), nameBytes, data);
+    parts2.push(new Uint8Array(local.buffer), nameBytes, data);
     const entry = new DataView(new ArrayBuffer(46));
     entry.setUint32(0, CENTRAL, true);
     entry.setUint16(4, 20, true);
@@ -35334,7 +35426,7 @@ function writeZip(entries) {
   end.setUint16(10, entries.length, true);
   end.setUint32(12, centralSize, true);
   end.setUint32(16, offset, true);
-  const all = [...parts, ...central, new Uint8Array(end.buffer)];
+  const all = [...parts2, ...central, new Uint8Array(end.buffer)];
   const out = new Uint8Array(all.reduce((n2, p) => n2 + p.length, 0));
   let at = 0;
   for (const p of all) {
@@ -35436,8 +35528,8 @@ function createSessions(ctx2) {
     ctx2.script?.captureInto(dispatcher.project, savedAt);
     const turtle = writeProject(dispatcher.project, { iri: media.base, created: savedAt, states });
     const all = media.ofSession();
-    const played = new Set(dispatcher.project.clips.filter((c3) => c3.kind === "audio").map((c3) => c3.source));
-    const carried = usedOnly ? all.filter((iri4) => played.has(iri4)) : all;
+    const played2 = new Set(dispatcher.project.clips.filter((c3) => c3.kind === "audio").map((c3) => c3.source));
+    const carried = usedOnly ? all.filter((iri4) => played2.has(iri4)) : all;
     const held2 = [.../* @__PURE__ */ new Set([...carried, ...media.creditsFor(carried)])];
     const audioIn = (iris) => iris.filter((iri4) => !iri4.endsWith(".ttl")).length;
     const packed = packSession({
@@ -35539,9 +35631,9 @@ function createSessions(ctx2) {
     for (const message of opened.errors) log2(message, "error");
     progress.finished({ ...opened, ...stillMissing(opened.missing) });
     if (!opened.ok) return opened;
-    const played = d.project.clips.filter((c3) => c3.kind === "audio").map((c3) => c3.source);
-    ctx2.media.keepOnly([...supplied, ...played, ...ctx2.arrangement.copiedSources()]);
-    ctx2.clipPlayer.keepOnly(played);
+    const played2 = d.project.clips.filter((c3) => c3.kind === "audio").map((c3) => c3.source);
+    ctx2.media.keepOnly([...supplied, ...played2, ...ctx2.arrangement.copiedSources()]);
+    ctx2.clipPlayer.keepOnly(played2);
     try {
       let layout = { positions: /* @__PURE__ */ new Map(), tracks: /* @__PURE__ */ new Map() };
       if (editor !== null) {
@@ -35571,7 +35663,7 @@ function createSessions(ctx2) {
     try {
       d.project.setSettings(read.settings);
     } catch (error2) {
-      d.project.setSettings({ alignTracks: null });
+      d.project.setSettings(EMPTY_SETTINGS);
       log2(`project settings ignored: ${error2.message}`, "error");
     }
     ctx2.align?.fromSession();
@@ -35584,11 +35676,11 @@ function createSessions(ctx2) {
     missingAudio.check();
     return opened;
   }
-  const nameOf = (id) => {
+  const nameOf3 = (id) => {
     const n2 = ctx2.dispatcher.project.node(id);
     return n2?.label ?? (n2 ? pluginName(n2.pluginIri) : id);
   };
-  const stillMissing = (nodeIds) => nodeIds.length > 0 ? { missing: nodeIds.map(nameOf), retry: () => loadAgain(nodeIds) } : {};
+  const stillMissing = (nodeIds) => nodeIds.length > 0 ? { missing: nodeIds.map(nameOf3), retry: () => loadAgain(nodeIds) } : {};
   async function agree(d, missing) {
     const answers = /* @__PURE__ */ new Map();
     for (const { request } of missing) {
@@ -35600,7 +35692,7 @@ function createSessions(ctx2) {
   }
   async function loadAgain(nodeIds) {
     const d = ctx2.dispatcher;
-    const names = new Map(nodeIds.map((id) => [id, nameOf(id)]));
+    const names = new Map(nodeIds.map((id) => [id, nameOf3(id)]));
     const pressed = document2.activeElement;
     let result = await d.loadAgain({ nodeIds, onLoading: progress.loading });
     const agreed = result.ok ? await agree(d, result.missing) : [];
@@ -35681,7 +35773,7 @@ function createPwa(ctx2) {
   const { window: window2, document: document2, $: $2, log: log2 } = ctx2;
   let offered = null;
   function showNetwork() {
-    $2("net-state").textContent = window2.navigator.onLine ? "" : "Offline. The page and the plugins you have opened still work.";
+    $2("net-state").textContent = window2.navigator.onLine ? "" : "Offline. New songs, and anything you have opened before, still work.";
   }
   function watchForUpdates(registration) {
     registration.addEventListener("updatefound", () => {
@@ -36018,6 +36110,7 @@ function createVoice(ctx2, { getUserMedia: getUserMedia2, processorUrl = null, W
   let recorder = null;
   let live = null;
   const recording = () => live !== null;
+  const unrecorded = (changes) => ctx2.dispatcher.withoutRecording((d) => d.apply(changes));
   async function start() {
     if (live) return;
     await ctx2.runtime.ensureRunning();
@@ -36025,7 +36118,7 @@ function createVoice(ctx2, { getUserMedia: getUserMedia2, processorUrl = null, W
     const stream = await openMicrophone(getUserMedia2);
     const carrier = dispatcher.project.nextId("track");
     try {
-      const added = dispatcher.apply([{ op: "addTrack", id: carrier, label: "Microphone", channel: { muted: true } }]);
+      const added = await unrecorded([{ op: "addTrack", id: carrier, label: "Microphone", channel: { muted: true } }]);
       if (!added.ok) throw new Error(added.message);
       engine.openInput(carrier, stream);
       recorder ??= new TrackRecorder({ engine, context: engine.context, processorUrl: resolvedUrl, WorkletNode });
@@ -36037,7 +36130,7 @@ function createVoice(ctx2, { getUserMedia: getUserMedia2, processorUrl = null, W
     } catch (error2) {
       engine.closeInput(carrier);
       stream.getTracks().forEach((t) => t.stop());
-      if (dispatcher.project.track(carrier)) dispatcher.apply([{ op: "removeTrack", id: carrier }]);
+      if (dispatcher.project.track(carrier)) await unrecorded([{ op: "removeTrack", id: carrier }]);
       throw error2;
     }
     onState(true);
@@ -36052,7 +36145,8 @@ function createVoice(ctx2, { getUserMedia: getUserMedia2, processorUrl = null, W
     const { takes } = await recorder.stop();
     engine.closeInput(carrier);
     const silent = takes.isSilent(carrier);
-    let changes = [{ op: "removeTrack", id: carrier }];
+    await unrecorded([{ op: "removeTrack", id: carrier }]);
+    let changes = [];
     let made = null;
     if (silent) {
       log2("Nothing was heard, so nothing was kept. Check the microphone is not muted.", "error");
@@ -36070,13 +36164,13 @@ function createVoice(ctx2, { getUserMedia: getUserMedia2, processorUrl = null, W
       made = dispatcher.project.nextId("track");
       changes = [
         { op: "addTrack", id: made, label: `Recording ${count2}` },
-        { op: "addClip", track: made, kind: "audio", startBeat, lengthBeats, source: iri4, offsetSeconds: 0 },
-        ...changes
+        { op: "addClip", track: made, kind: "audio", startBeat, lengthBeats, source: iri4, offsetSeconds: 0 }
       ];
     }
+    if (made === null) return null;
     const result = dispatcher.apply(changes);
     if (!result.ok) throw new Error(result.message);
-    if (made) log2("Kept your recording as a new track.", "ok");
+    log2("Kept your recording as a new track.", "ok");
     return made;
   }
   return { start, stop, recording, toggle: () => live ? stop() : start() };
@@ -36110,11 +36204,11 @@ async function paceByBraking(context, { tickSeconds, lookaheadSeconds, tempoMove
   if (!moduleUrl) throw new Error("this browser cannot pause a render, and was not given the module that slows one down");
   await context.audioWorklet.addModule(moduleUrl);
   const frames = (seconds) => Math.max(QUANTUM2, Math.round(seconds * context.sampleRate));
-  const every = frames(tickSeconds);
+  const every2 = frames(tickSeconds);
   const brake = new AudioWorkletNode(context, "jigdaw-render-brake", {
     numberOfInputs: 0,
     outputChannelCount: [1],
-    processorOptions: { every, slack: tempoMoves ? every : frames(SLACK_SECONDS), limit: frames(lookaheadSeconds) }
+    processorOptions: { every: every2, slack: tempoMoves ? every2 : frames(SLACK_SECONDS), limit: frames(lookaheadSeconds) }
   });
   let ended = false;
   const end = (error2) => {
@@ -36522,8 +36616,8 @@ function bounceSeconds(project, transport, { tailSeconds: tailSeconds2 = 2, mini
   const beatsPerBar = project.transport.beatsPerBar;
   const loop = includeLoop && project.transport.loopEnabled ? project.transport.loopEnd : 0;
   const lastClip = Math.max(0, ...project.arrangementClips.map((c3) => c3.startBeat + c3.lengthBeats));
-  const beats = Math.max(loop, lastClip, minimumBars * beatsPerBar);
-  return transport.secondsAtBeat(Math.ceil(beats / beatsPerBar) * beatsPerBar) + tailSeconds2;
+  const beats2 = Math.max(loop, lastClip, minimumBars * beatsPerBar);
+  return transport.secondsAtBeat(Math.ceil(beats2 / beatsPerBar) * beatsPerBar) + tailSeconds2;
 }
 
 // src/engine/RenderFrame.js
@@ -36556,6 +36650,30 @@ function barBeat(beat, bars) {
   const at = typeof bars === "number" ? { bar: Math.floor(beat / bars), start: Math.floor(beat / bars) * bars } : bars.at(beat);
   const within = beat - at.start + 1;
   return `bar ${at.bar + 1} beat ${Number.isInteger(within) ? within : within.toFixed(2).replace(/0+$/, "")}`;
+}
+
+// web/app/Encoders.js
+var loading = /* @__PURE__ */ new Map();
+function load(url) {
+  if (!loading.has(url)) {
+    const module = (async () => {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`${url} answered ${response.status}`);
+      return WebAssembly.compile(await response.arrayBuffer());
+    })();
+    loading.set(url, module);
+    module.catch(() => loading.delete(url));
+  }
+  return loading.get(url);
+}
+async function encodersFor(document2, formats) {
+  const types = [...new Set(formats.map((f) => f.fileType))].filter((type) => LOSSY.includes(type));
+  return Object.fromEntries(await Promise.all(types.map(async (type) => [
+    type,
+    await load(new URL(`encoders/${type}.wasm`, document2.baseURI).href).catch((error2) => {
+      throw new Error(`The ${type.toUpperCase()} encoder did not load: ${error2.message}`);
+    })
+  ])));
 }
 
 // src/host/Aiff.js
@@ -36616,26 +36734,26 @@ function md5() {
     let [a2, b, c3, d] = state;
     for (let i2 = 0; i2 < 64; i2++) {
       const round2 = i2 >> 4;
-      let f, g;
+      let f, g2;
       if (round2 === 0) {
         f = b & c3 | ~b & d;
-        g = i2;
+        g2 = i2;
       } else if (round2 === 1) {
         f = d & b | ~d & c3;
-        g = 5 * i2 + 1 & 15;
+        g2 = 5 * i2 + 1 & 15;
       } else if (round2 === 2) {
         f = b ^ c3 ^ d;
-        g = 3 * i2 + 5 & 15;
+        g2 = 3 * i2 + 5 & 15;
       } else {
         f = c3 ^ (b | ~d);
-        g = 7 * i2 & 15;
+        g2 = 7 * i2 & 15;
       }
-      const sum = a2 + f + CONSTANTS[i2] + words[g] | 0;
-      const shift = SHIFTS[round2][i2 & 3];
+      const sum = a2 + f + CONSTANTS[i2] + words[g2] | 0;
+      const shift2 = SHIFTS[round2][i2 & 3];
       a2 = d;
       d = c3;
       c3 = b;
-      b = b + (sum << shift | sum >>> 32 - shift) | 0;
+      b = b + (sum << shift2 | sum >>> 32 - shift2) | 0;
     }
     state[0] += a2;
     state[1] += b;
@@ -36670,6 +36788,16 @@ function md5() {
     }
   };
 }
+
+// src/host/Pause.js
+var pause = () => new Promise((resolve) => {
+  const { port1, port2 } = new MessageChannel();
+  port1.onmessage = () => {
+    port1.close();
+    resolve();
+  };
+  port2.postMessage(null);
+});
 
 // src/host/Flac.js
 var BLOCK = 4096;
@@ -36727,8 +36855,8 @@ function windowOf(length) {
   if (!WINDOWS.has(length)) {
     const edge = length / 4;
     WINDOWS.set(length, Float64Array.from({ length }, (_, i2) => {
-      const near2 = Math.min(i2, length - 1 - i2);
-      return near2 >= edge ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * (near2 + 0.5) / edge);
+      const near3 = Math.min(i2, length - 1 - i2);
+      return near3 >= edge ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * (near3 + 0.5) / edge);
     }));
   }
   return WINDOWS.get(length);
@@ -36761,22 +36889,22 @@ function predictorOf(samples, bits) {
   if (best === null) return null;
   const largest = Math.max(...best.predictor.map(Math.abs));
   const limit = 2 ** (PRECISION - 1);
-  const shift = Math.min(MOST_SHIFT, PRECISION - 2 - Math.floor(Math.log2(largest)));
-  if (!(shift >= 0)) return null;
+  const shift2 = Math.min(MOST_SHIFT, PRECISION - 2 - Math.floor(Math.log2(largest)));
+  if (!(shift2 >= 0)) return null;
   let owed = 0;
   const coefficients = best.predictor.map((c3) => {
-    owed += c3 * 2 ** shift;
+    owed += c3 * 2 ** shift2;
     const whole = Math.max(-limit, Math.min(limit - 1, Math.round(owed)));
     owed -= whole;
     return whole;
   });
-  return { coefficients, shift };
+  return { coefficients, shift: shift2 };
 }
-function residualOf(samples, coefficients, shift) {
+function residualOf(samples, coefficients, shift2) {
   const order = coefficients.length;
   const n2 = samples.length;
   const residual = new Int32Array(n2 - order);
-  const scale = 2 ** -shift;
+  const scale = 2 ** -shift2;
   for (let i2 = order; i2 < n2; i2++) {
     let sum = 0;
     for (let j = 0; j < order; j++) sum += coefficients[j] * samples[i2 - 1 - j];
@@ -36804,9 +36932,9 @@ function coded(residual, order, blockLength) {
   let best = null;
   for (let partitionOrder = most; ; partitionOrder--) {
     const length = blockLength / 2 ** partitionOrder;
-    const parts = Array.from(sums, (sum, i2) => rice(sum, i2 === 0 ? length - order : length));
-    const cost = parts.reduce((total, p) => total + p.cost + 5, 6);
-    if (best === null || cost < best.cost) best = { values: values2, partitionOrder, parameters: parts.map((p) => p.parameter), cost };
+    const parts2 = Array.from(sums, (sum, i2) => rice(sum, i2 === 0 ? length - order : length));
+    const cost = parts2.reduce((total, p) => total + p.cost + 5, 6);
+    if (best === null || cost < best.cost) best = { values: values2, partitionOrder, parameters: parts2.map((p) => p.parameter), cost };
     if (partitionOrder === 0) return best;
     const whole = new Float64Array(sums.length / 2);
     for (let i2 = 0; i2 < whole.length; i2++) whole[i2] = sums[2 * i2] + sums[2 * i2 + 1];
@@ -36817,13 +36945,13 @@ function subframeOf(samples, bits) {
   const n2 = samples.length;
   if (samples.every((s) => s === samples[0])) return { kind: "constant", samples, bits, cost: 8 + bits };
   let best = { kind: "verbatim", samples, bits, cost: 8 + n2 * bits };
-  const consider = (kind, coefficients, shift, extra) => {
+  const consider = (kind, coefficients, shift2, extra) => {
     const order = coefficients.length;
-    const residual = residualOf(samples, coefficients, shift);
+    const residual = residualOf(samples, coefficients, shift2);
     if (residual === null) return;
     const code = coded(residual, order, n2);
     const cost = 8 + order * bits + extra + code.cost;
-    if (cost < best.cost) best = { kind, samples, bits, coefficients, shift, code, cost };
+    if (cost < best.cost) best = { kind, samples, bits, coefficients, shift: shift2, code, cost };
   };
   const predictor = predictorOf(samples, bits);
   if (predictor) consider("predicted", predictor.coefficients, predictor.shift, 9 + PRECISION * predictor.coefficients.length);
@@ -36843,7 +36971,7 @@ function subframeOf(samples, bits) {
   consider("fixed", FIXED[n2 > 4 ? left.indexOf(Math.min(...left)) : 0], 0, 0);
   return best;
 }
-function writeSubframe(out, { kind, samples, bits, coefficients, shift, code }) {
+function writeSubframe(out, { kind, samples, bits, coefficients, shift: shift2, code }) {
   const order = coefficients?.length ?? 0;
   out.put({ constant: 0, verbatim: 1, fixed: 8 + order, predicted: 31 + order }[kind] << 1, 8);
   if (kind === "constant") {
@@ -36857,7 +36985,7 @@ function writeSubframe(out, { kind, samples, bits, coefficients, shift, code }) 
   for (let i2 = 0; i2 < order; i2++) out.put(samples[i2], bits);
   if (kind === "predicted") {
     out.put(PRECISION - 1, 4);
-    out.put(shift, 5);
+    out.put(shift2, 5);
     for (const c3 of coefficients) out.put(c3, PRECISION);
   }
   const { values: values2, partitionOrder, parameters } = code;
@@ -36901,14 +37029,6 @@ function writeFrame(out, { number: number6, length, sampleRate, bits, assignment
   out.put(out.written().reduce((crc, byte) => crc << 8 & 65535 ^ CRC16[crc >> 8 ^ byte], 0), 16);
   return out.written().slice();
 }
-var pause = () => new Promise((resolve) => {
-  const { port1, port2 } = new MessageChannel();
-  port1.onmessage = () => {
-    port1.close();
-    resolve();
-  };
-  port2.postMessage(null);
-});
 async function encodeFlac(channels, sampleRate, { bits = 16, dither = false, signal } = {}) {
   if (channels.length !== 1 && channels.length !== 2) throw new Error(`encodeFlac writes one or two channels: ${channels.length}`);
   const frames = channels[0].length;
@@ -36973,20 +37093,240 @@ async function encodeFlac(channels, sampleRate, { bits = 16, dither = false, sig
   return file;
 }
 
+// node_modules/wasm-media-encoders/dist/esnext/index.mjs
+var A = { mimeType: "audio/mpeg", parseParams: function(A3) {
+  switch (A3.bitrate) {
+    case void 0:
+    case 8:
+    case 16:
+    case 24:
+    case 32:
+    case 40:
+    case 48:
+    case 64:
+    case 80:
+    case 96:
+    case 112:
+    case 128:
+    case 160:
+    case 192:
+    case 224:
+    case 256:
+    case 320:
+      break;
+    default:
+      throw Error(`Invalid constant bitrate ${A3.bitrate}`);
+  }
+  switch (A3.outputSampleRate) {
+    case void 0:
+    case 8e3:
+    case 11025:
+    case 12e3:
+    case 16e3:
+    case 22050:
+    case 24e3:
+    case 32e3:
+    case 44100:
+    case 48e3:
+      break;
+    default:
+      throw Error(`Invalid output sample rate ${A3.outputSampleRate}`);
+  }
+  if (void 0 !== A3.vbrQuality && (A3.vbrQuality < 0 || A3.vbrQuality >= 10)) throw Error(`Invalid VBR quality: ${A3.vbrQuality}`);
+  let C2 = new Int32Array(3);
+  return C2[0] = A3.bitrate ?? 0, new Float32Array(C2.buffer)[1] = A3.vbrQuality ?? (void 0 !== A3.bitrate ? -1 : 4), C2[2] = A3.outputSampleRate ?? 0, C2;
+} };
+var C = { mimeType: "audio/ogg", parseParams: function(A3) {
+  let C2 = A3.vbrQuality ?? 3, Q2 = void 0 !== A3.oggSerialNo ? Math.min(Math.max(Math.floor(A3.oggSerialNo), -2147483648), 2147483647) : Math.floor(4294967296 * Math.random()) + -2147483648;
+  if (C2 < -1 || C2 > 10) throw Error(`Invalid VBR quality ${C2}`);
+  let g2 = new Int32Array(2);
+  return new Float32Array(g2.buffer)[0] = C2, g2[1] = Q2, g2;
+} };
+async function Q(A3) {
+  let C2 = { wasi_snapshot_preview1: { proc_exit: (A4) => {
+    throw Error(`fatal error exit(${A4})`);
+  } }, env: { emscripten_notify_memory_growth: () => {
+  } } };
+  "string" != typeof A3 || WebAssembly.instantiateStreaming || (A3 = "undefined" == typeof fetch ? await (function(A4) {
+    let C3 = A4.split(",");
+    if (2 !== C3.length || false === /^data:application\/(octet-stream|wasm);base64$/.test(C3[0])) throw Error("Passed non-data URI");
+    return Buffer.from(C3[1], "base64");
+  })(A3) : await (await fetch(A3)).arrayBuffer());
+  let Q2 = await ("string" == typeof A3 ? WebAssembly.instantiateStreaming(fetch(A3), C2) : WebAssembly.instantiate(A3, C2)), g2 = { ...(Q2.instance || Q2).exports, module: Q2.module || A3, getInt32Array(A4, C3) {
+    return new Int32Array(this.memory.buffer, A4, C3);
+  }, getFloat32Array(A4, C3) {
+    return new Float32Array(this.memory.buffer, A4, C3);
+  }, getUint8Array(A4, C3) {
+    return new Uint8Array(this.memory.buffer, A4, C3);
+  }, getString(A4) {
+    let C3 = this.getUint8Array(A4), Q3 = C3.indexOf(0);
+    return String.fromCharCode(...C3.slice(0, Q3));
+  } };
+  return g2._initialize(), g2;
+}
+var g = { [A.mimeType]: A, [C.mimeType]: C };
+var D = class A2 {
+  mimeType;
+  module;
+  parseParams;
+  ref;
+  channelCount;
+  get_pcm(A3) {
+    let C2 = this.module.enc_get_pcm(this.ref, A3);
+    if (!C2) throw Error("PCM buffer allocation failed");
+    let Q2 = this.module.getInt32Array(C2, this.channelCount);
+    return Array.from({ length: this.channelCount }, (C3, g2) => this.module.getFloat32Array(Q2[g2], A3));
+  }
+  get_out_buf(A3) {
+    let C2 = this.module.enc_get_out_buf(this.ref);
+    return this.module.getUint8Array(C2, A3);
+  }
+  get_common_params(A3) {
+    switch (A3.channels) {
+      case 1:
+      case 2:
+        break;
+      default:
+        throw Error(`Invalid channel count: ${A3.channels}. ${this.mimeType} supports 1 or 2 channels.`);
+    }
+    if ("number" != typeof A3.sampleRate) throw Error(`Invalid sample rate: ${A3.sampleRate}`);
+    return new Uint32Array([A3.channels, A3.sampleRate]);
+  }
+  constructor(A3, C2, Q2, g2) {
+    this.mimeType = A3, this.module = C2, this.parseParams = Q2;
+    let D2 = this.module.version ? this.module.getString(this.module.version()) : "unknown (< 0.7.0)", w2 = this.module.getString(this.module.mime_type()), E = B();
+    if (null == g2 || g2(C2.module, D2, w2), E != D2) throw Error(`JS and WASM version mismatch. JS version: ${E} WASM version: ${D2}`);
+    if (A3 != w2) throw Error(`Loaded incorrect WASM for MIME type. JS expected ${A3}, WASM is ${w2}`);
+  }
+  static async create(C2, D2, w2) {
+    return new A2(C2, await Q(D2), g[C2].parseParams, w2);
+  }
+  configure(A3) {
+    this.ref && (this.module.enc_free(this.ref), this.ref = 0);
+    let C2 = this.get_common_params(A3), Q2 = this.parseParams(A3), g2 = this.module.malloc(C2.byteLength + Q2.byteLength);
+    if (!g2) throw Error("Failed to allocate parameter buffer");
+    this.module.getInt32Array(g2, C2.length).set(C2), this.module.getInt32Array(g2 + C2.byteLength, Q2.length).set(Q2), this.channelCount = A3.channels;
+    try {
+      if (this.ref = this.module.enc_init(g2), !this.ref) throw Error("Encoder initialization failed");
+    } finally {
+      this.module.free(g2);
+    }
+  }
+  encode(A3) {
+    if (A3.length !== this.channelCount) throw Error(`encode must be called with channel number (${this.channelCount}) of Float32Arrays`);
+    let C2 = this.get_pcm(A3[0].length);
+    C2.forEach((C3, Q3) => C3.set(A3[Q3]));
+    let Q2 = this.module.enc_encode(this.ref, C2[0].length);
+    if (Q2 < 0) throw Error(`Error while encoding: ${Q2}`);
+    return this.get_out_buf(Q2);
+  }
+  finalize() {
+    let A3 = this.module.enc_flush(this.ref);
+    if (A3 < 0) throw Error(`Error while encoding: ${A3}`);
+    return this.get_out_buf(A3);
+  }
+};
+var w = D.create;
+var B = function() {
+  return "wasm-media-encoders-0.7.0";
+};
+
+// src/host/Mp3Info.js
+var FRAME_SAMPLES = 1152;
+var ENCODER_DELAY = 576;
+var BITRATES2 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
+var RATES2 = [44100, 48e3, 32e3];
+var CRC = Uint16Array.from({ length: 256 }, (_, n2) => {
+  for (let k = 0; k < 8; k++) n2 = n2 & 1 ? n2 >> 1 ^ 40961 : n2 >> 1;
+  return n2;
+});
+var crcOf = (bytes) => bytes.reduce((crc, byte) => crc >> 8 ^ CRC[(crc ^ byte) & 255], 0);
+function headerAt(bytes, at) {
+  const bitrate = BITRATES2[bytes[at + 2] >> 4];
+  const rate = RATES2[bytes[at + 2] >> 2 & 3];
+  if (bytes[at] !== 255 || bytes[at + 1] !== 251 || !bitrate || !rate) throw new Error(`there is no MP3 frame at byte ${at}`);
+  const size = Math.floor(144e3 * bitrate / rate);
+  return { bitrate, mono: bytes[at + 3] >> 6 === 3, size, whole: size + (bytes[at + 2] >> 1 & 1) };
+}
+function infoFrame(music, length) {
+  let frames = 0;
+  for (let at = 0; at < music.length; at += headerAt(music, at).whole) frames++;
+  const { bitrate, mono, size } = headerAt(music, 0);
+  const padding = frames * FRAME_SAMPLES - ENCODER_DELAY - length;
+  if (padding < 0 || padding > 4095) throw new Error(`${frames} MP3 frames do not hold ${length} samples`);
+  const bytes = new Uint8Array(size);
+  const view = new DataView(bytes.buffer);
+  const ascii = (at, text) => {
+    for (let i2 = 0; i2 < text.length; i2++) bytes[at + i2] = text.charCodeAt(i2);
+  };
+  bytes.set(music.subarray(0, 4));
+  bytes[2] &= ~2;
+  const xing = 4 + (mono ? 17 : 32);
+  ascii(xing, "Info");
+  view.setUint32(xing + 4, 15);
+  view.setUint32(xing + 8, frames);
+  view.setUint32(xing + 12, size + music.length);
+  for (let i2 = 0; i2 < 100; i2++) bytes[xing + 16 + i2] = Math.floor(i2 * 256 / 100);
+  const lame = xing + 120;
+  ascii(lame, "LAME3.100");
+  bytes[lame + 9] = 1;
+  bytes[lame + 20] = Math.min(bitrate, 255);
+  bytes[lame + 21] = ENCODER_DELAY >> 4;
+  bytes[lame + 22] = (ENCODER_DELAY & 15) << 4 | padding >> 8;
+  bytes[lame + 23] = padding & 255;
+  view.setUint32(lame + 28, size + music.length);
+  view.setUint16(lame + 32, crcOf(music));
+  view.setUint16(lame + 34, crcOf(bytes.subarray(0, lame + 34)));
+  return bytes;
+}
+
+// src/host/LossyEncoder.js
+var VORBIS_QUALITY = Object.freeze({ 128: 4, 192: 6, 256: 8, 320: 9 });
+var SETTINGS = {
+  mp3: { mimeType: "audio/mpeg", settings: (bitrate) => ({ bitrate }) },
+  // The number tells streams in one file apart, and there is one. Left out it is random, and no two exports would be alike.
+  ogg: { mimeType: "audio/ogg", settings: (bitrate) => ({ vbrQuality: VORBIS_QUALITY[bitrate], oggSerialNo: 1 }) }
+};
+var STRETCH2 = 65536;
+async function encodeLossy(channels, sampleRate, { type, bitrate, module, signal }) {
+  const { mimeType, settings } = SETTINGS[type];
+  const frames = channels[0].length;
+  if (channels.some((channel) => channel.length !== frames)) throw new Error("every channel must be the same length");
+  const encoder3 = await w(mimeType, module);
+  encoder3.configure({ sampleRate, channels: channels.length, ...settings(bitrate) });
+  const pieces = [];
+  for (let start = 0; start < frames; start += STRETCH2) {
+    if (start > 0) await pause();
+    signal?.throwIfAborted();
+    pieces.push(encoder3.encode(channels.map((channel) => channel.subarray(start, start + STRETCH2))).slice());
+  }
+  pieces.push(encoder3.finalize().slice());
+  const music = new Uint8Array(await new Blob(pieces).arrayBuffer());
+  if (type !== "mp3") return music;
+  const info = infoFrame(music, frames);
+  const file = new Uint8Array(info.length + music.length);
+  file.set(info);
+  file.set(music, info.length);
+  return file;
+}
+
 // web/app/RenderedAudio.js
 var channelsOf = (buffer) => Array.from({ length: buffer.numberOfChannels }, (_, i2) => buffer.getChannelData(i2));
 var wavOf = (buffer, options) => encodeWav(channelsOf(buffer), buffer.sampleRate, options);
-var MEDIA_TYPES2 = Object.freeze({ wav: "audio/wav", flac: "audio/flac", aiff: "audio/aiff" });
-async function fileOf(rendered, format, { signal } = {}) {
+var MEDIA_TYPES2 = Object.freeze({ wav: "audio/wav", flac: "audio/flac", aiff: "audio/aiff", mp3: "audio/mpeg", ogg: "audio/ogg" });
+async function fileOf(rendered, format, { signal, encoders }) {
   const prepared = prepareExport(rendered, format);
   if (prepared.levels.nonFinite) throw new Error("The render contains non-finite samples");
-  const { bitDepth: bits, dither } = format;
+  const { bitDepth: bits, dither, bitrate, fileType: type } = format;
   const { buffer } = prepared;
+  const lossy = () => encodeLossy(channelsOf(buffer), buffer.sampleRate, { type, bitrate, module: encoders[type], signal });
   const bytes = await {
     wav: () => wavOf(buffer, { float: bits === 32, bits, dither }),
     flac: () => encodeFlac(channelsOf(buffer), buffer.sampleRate, { bits, dither, signal }),
-    aiff: () => encodeAiff(channelsOf(buffer), buffer.sampleRate, { bits, dither })
-  }[format.fileType]();
+    aiff: () => encodeAiff(channelsOf(buffer), buffer.sampleRate, { bits, dither }),
+    mp3: lossy,
+    ogg: lossy
+  }[type]();
   return { ...prepared, bytes };
 }
 function between3(buffer, seconds, endSeconds = buffer.length / buffer.sampleRate) {
@@ -37146,8 +37486,9 @@ function formatFields(document2, format, { withLevel = true, legend: words = "Fi
     for (const [key, x] of Object.entries({ min, max, step, value: value2 })) input.setAttribute(key, x);
     return row(words2, input);
   };
-  const type = choice("fileType", "Type", FILE_TYPES.map((t) => [t, { wav: "WAV", flac: "FLAC, the same sound in a smaller file", aiff: "AIFF, for programs that want one" }[t]]), format.fileType);
+  const type = choice("fileType", "Type", FILE_TYPES.map((t) => [t, { wav: "WAV", flac: "FLAC, the same sound in a smaller file", aiff: "AIFF, for programs that want one", mp3: "MP3, small and plays anywhere", ogg: "Ogg Vorbis, small, and better than an MP3 of its size" }[t]]), format.fileType);
   const bits = choice("bitDepth", "Bit depth", BIT_DEPTHS.map((n2) => [String(n2), n2 === 32 ? "32 bit float" : `${n2} bit`]), String(format.bitDepth));
+  const bitrate = choice("bitrate", "Bitrate", BITRATES.map((n2) => [String(n2), `${n2} kbit/s`]), String(format.bitrate));
   const box = document2.createElement("input");
   Object.assign(box, { type: "checkbox", name: "dither", checked: format.dither });
   const dither = row("Dither, for a cleaner fade to silence", box);
@@ -37168,11 +37509,22 @@ function formatFields(document2, format, { withLevel = true, legend: words = "Fi
   };
   const [most, float] = ["24", "32"].map((n2) => [...bits.control.options].find((o2) => o2.value === n2));
   const typed = ({ control }) => control.value.trim() === "" ? NaN : Number(control.value);
+  const asProject = rate.control.options[0];
+  const tooFast = [...rate.control.options].filter((o2) => Number(o2.value) > 48e3);
   const update = () => {
-    float.hidden = float.disabled = type.control.value !== "wav";
+    const fileType = type.control.value;
+    const lossy = LOSSY.includes(fileType);
+    float.hidden = float.disabled = !lossy && fileType !== "wav";
     if (float.disabled && bits.control.value === "32") most.selected = true;
     show(level, withLevel);
-    show(dither, bits.control.value === "16");
+    show(bits, !lossy);
+    show(bitrate, lossy);
+    show(dither, !lossy && bits.control.value === "16");
+    const mp3 = fileType === "mp3";
+    for (const option of tooFast) option.hidden = option.disabled = mp3;
+    if (mp3 && Number(rate.control.value) > 48e3) asProject.selected = true;
+    const written = rateOf({ fileType, sampleRate: null }, format.projectRate);
+    asProject.textContent = written === format.projectRate ? `${kilohertz(written)}, as the project` : `${kilohertz(written)}, the most an MP3 has`;
     show(target2, level.control.value === "loudness");
     show(ceiling, level.control.value !== "none");
     show(tail, whole);
@@ -37194,6 +37546,7 @@ function formatFields(document2, format, { withLevel = true, legend: words = "Fi
         fileType: type.control.value,
         bitDepth,
         dither: bitDepth === 16 && box.checked,
+        bitrate: Number(bitrate.control.value),
         sampleRate: rate.control.value === "" ? null : Number(rate.control.value),
         channels: Number(channels.control.value),
         ...withLevel ? { normalize: normalize2 } : {},
@@ -37433,11 +37786,12 @@ function createStems(ctx2, { render, alone, loopRange, baseName, download, showP
     if (expectedRevision !== void 0 && expectedRevision !== d.project.revision) throw new Error("Stale project revision");
     const range = loopRange(d.project);
     const chosen = chosenFrom(d, trackIds);
+    const encoders = await encodersFor(ctx2.document, [format]);
     const snapshot = await captureRenderSnapshot(d);
     const entries = [];
     const silent = await renderEach(chosen, { besideMix: true, range, snapshot, tailSeconds: format.tailSeconds }, async ({ label, buffer, trackLatencySeconds, mixLatencySeconds }) => {
       const name2 = `${String(entries.length + 1).padStart(2, "0")}-${label.replace(/[^\w.-]+/g, "-")}.${format.fileType}`;
-      const { bytes, levels } = await fileOf(held(buffer, Math.round((mixLatencySeconds - trackLatencySeconds) * buffer.sampleRate)), format);
+      const { bytes, levels } = await fileOf(held(buffer, Math.round((mixLatencySeconds - trackLatencySeconds) * buffer.sampleRate)), format, { encoders });
       entries.push({ name: name2, bytes, over: format.bitDepth !== 32 && levels.peakDbFS > 0 });
     });
     const zip = writeZip(entries);
@@ -37577,7 +37931,7 @@ function ownFormats(document2, { fileFormats, common }) {
 }
 
 // web/app/BatchDialog.js
-function chooseBatch(document2, { parts, sources, format, fileFormats, pattern, filesFor, pickFolder, toFolder }) {
+function chooseBatch(document2, { parts: parts2, sources, format, fileFormats, pattern, filesFor, pickFolder, toFolder }) {
   const element = (tag, properties = {}, ...children) => {
     const made = Object.assign(document2.createElement(tag), properties);
     made.append(...children);
@@ -37598,13 +37952,13 @@ function chooseBatch(document2, { parts, sources, format, fileFormats, pattern, 
   };
   const dialog = element("dialog", { className: "chooser render-options" });
   dialog.setAttribute("aria-labelledby", "export-batch-heading");
-  const part = boxes("Parts", "batch-part", parts);
+  const part = boxes("Parts", "batch-part", parts2);
   const source = boxes("Of", "batch-source", sources);
   const fields = formatFields(document2, format);
   fields.element.append(element("p", { textContent: "Level is for files of the mix. A track is as it leaves its fader, so the tracks still add up." }));
   const own = ownFormats(document2, { fileFormats, common: () => ({ ...format, ...fields.read() }) });
   const typed = element("input", { type: "text", name: "pattern", required: true, maxLength: MOST_PATTERN, value: pattern, autocomplete: "off", spellcheck: false });
-  const wildcards = element("p", { id: "export-batch-wildcards", textContent: `${Object.entries(WILDCARDS).map(([w, means]) => `${w} is ${means}`).join(", ")}. A slash makes a folder.` });
+  const wildcards = element("p", { id: "export-batch-wildcards", textContent: `${Object.entries(WILDCARDS).map(([w2, means]) => `${w2} is ${means}`).join(", ")}. A slash makes a folder.` });
   const preview = element("p", { id: "export-batch-names" });
   typed.setAttribute("aria-describedby", "export-batch-names export-batch-wildcards");
   const naming = element("fieldset", { className: "render-format render-names" }, element("legend", { textContent: "Names" }), element("label", {}, "Pattern", typed), preview, wildcards);
@@ -37798,11 +38152,11 @@ function createBatch(ctx2, { render, alone, loopRange, namedRegions, stemTracks,
     }
     throw new Error(`${where2}: a level is for files of the mix`);
   }
-  function plan2(d, { parts, sources = ["mix"], pattern = FILE_PATTERN, format = {}, fileFormats = [] }) {
+  function plan2(d, { parts: parts2, sources = ["mix"], pattern = FILE_PATTERN, format = {}, fileFormats = [] }) {
     const { project } = d;
     const all = possibleParts(project);
-    const ofParts = parts ? pick(all, parts, "no such region") : all.filter((p) => p.number);
-    if (ofParts.length === 0) throw new Error(parts ? "Choose at least one part of the project." : "There are no regions. Choose the whole project instead, or add a region.");
+    const ofParts = parts2 ? pick(all, parts2, "no such region") : all.filter((p) => p.number);
+    if (ofParts.length === 0) throw new Error(parts2 ? "Choose at least one part of the project." : "There are no regions. Choose the whole project instead, or add a region.");
     const ofSources = pick(possibleSources(d), sources, "no such track, or nothing on it makes sound");
     if (ofSources.length === 0) throw new Error("Choose the mix or at least one track.");
     checkFileFormats(fileFormats);
@@ -37836,6 +38190,7 @@ function createBatch(ctx2, { render, alone, loopRange, namedRegions, stemTracks,
     const { signal } = controller;
     const progress = showProgress(ctx2.document, count(files.length, "file"), "Export several", { cancel: () => controller.abort(), by });
     try {
+      const encoders = await encodersFor(ctx2.document, files.map((f) => f.format));
       const snapshot = await captureRenderSnapshot(d, signal);
       const timing = d.transport();
       const untilBeat = Math.max(...files.map((f) => f.part.range?.toBeat ?? 0));
@@ -37867,7 +38222,7 @@ function createBatch(ctx2, { render, alone, loopRange, namedRegions, stemTracks,
             continue;
           }
           try {
-            written.set(file, await fileOf(part, file.format, { signal }));
+            written.set(file, await fileOf(part, file.format, { signal, encoders }));
           } catch (error2) {
             throw new Error(`${file.name}: ${error2.message}`);
           }
@@ -37896,6 +38251,7 @@ function createBatch(ctx2, { render, alone, loopRange, namedRegions, stemTracks,
           name: name2,
           fileType: format2.fileType,
           bitDepth: format2.bitDepth,
+          bitrate: format2.bitrate,
           sampleRate: buffer.sampleRate,
           channels: buffer.numberOfChannels,
           seconds: buffer.length / buffer.sampleRate,
@@ -37921,16 +38277,16 @@ function createBatch(ctx2, { render, alone, loopRange, namedRegions, stemTracks,
     const d = await ctx2.runtime.ensureRunning();
     const window2 = ctx2.document.defaultView;
     const last = lastChoices();
-    const parts = possibleParts(d.project);
+    const parts2 = possibleParts(d.project);
     const bars = barsOf(d.project.transport);
     const where2 = (range) => range ? ` \xB7 ${barBeat(range.fromBeat, bars)} to ${barBeat(range.toBeat, bars)}` : "";
-    const regions = parts.some((p) => p.number);
+    const regions = parts2.some((p) => p.number);
     const tracks = ofArea ? ctx2.arrangement.razorArea().trackIds : ["mix"];
     const sources = possibleSources(d);
     const starts = (id) => sources.some((s) => tracks.includes(s.id)) ? tracks.includes(id) : id === "mix";
     const only = (chosen) => ({ ...chosen, fileFormats: chosen.fileFormats.filter((f) => chosen.parts.includes(f.part) && chosen.sources.includes(f.source)) });
     const choice = await chooseBatch(ctx2.document, {
-      parts: parts.map(({ id, name, number: number6, range }) => ({ id, label: name + where2(range), chosen: ofArea ? id === "area" : regions ? number6 !== "" : id === "project" })),
+      parts: parts2.map(({ id, name, number: number6, range }) => ({ id, label: name + where2(range), chosen: ofArea ? id === "area" : regions ? number6 !== "" : id === "project" })),
       sources: sources.map(({ id, label }) => ({ id, label: id === "mix" ? "The mix" : label, chosen: starts(id) })),
       format: { ...last, projectRate: ctx2.engine.context.sampleRate },
       fileFormats: last.files,
@@ -38090,6 +38446,7 @@ function createBounce(ctx2, { download = defaultDownload, bounceFn = bounce, sho
         cancel: () => controller.abort(),
         by
       });
+      const encoders = await encodersFor(ctx2.document, [format]);
       const { buffer: rendered, errors } = await render({
         range,
         exactRange: Boolean(range),
@@ -38101,7 +38458,7 @@ function createBounce(ctx2, { download = defaultDownload, bounceFn = bounce, sho
       });
       if (ctx2.dispatcher.project !== project || project.revision !== revision) throw new Error("The project changed during mix export");
       if (errors.length) throw new Error(errors.join(". "));
-      const { buffer, bytes, levels, gainDb, shortByDb } = await fileOf(rendered, format, { signal });
+      const { buffer, bytes, levels, gainDb, shortByDb } = await fileOf(rendered, format, { signal, encoders });
       download(bytes, name, MEDIA_TYPES2[format.fileType]);
       const { integratedLufs, truePeakDbTP } = levels.loudness;
       const message = [
@@ -38115,7 +38472,7 @@ function createBounce(ctx2, { download = defaultDownload, bounceFn = bounce, sho
       ].join(", ") + (shortByDb > 0.05 ? `. That is ${shortByDb.toFixed(1)} dB quieter than asked for, to keep the peak under ${format.ceilingDbTP} dBTP` : "") + (format.bitDepth !== 32 && levels.peakDbFS > 0 ? ". It is over full scale, so the loudest peaks are cut off" : "");
       progress.finish(message, buffer);
       log2(message, "ok");
-      return { bytes, name, revision, frames: buffer.length, sampleRate: buffer.sampleRate, fileType: format.fileType, bitDepth: format.bitDepth, channels: buffer.numberOfChannels, gainDb, shortByDb, levels };
+      return { bytes, name, revision, frames: buffer.length, sampleRate: buffer.sampleRate, fileType: format.fileType, bitDepth: format.bitDepth, bitrate: format.bitrate, channels: buffer.numberOfChannels, gainDb, shortByDb, levels };
     } catch (error2) {
       if (signal.aborted) {
         progress.finish("Render cancelled.");
@@ -38403,9 +38760,9 @@ var crystal = {
         p[j] = p[i2] * q2 + p[j] * c3;
         p[i2] = a2;
       });
-      const near2 = 1.6 / (2.1 - p[3]);
-      const close = 2.4 / (2.9 - p[2] * near2);
-      const size = near2 * close * cast.size * Math.min(1, pen.wide);
+      const near3 = 1.6 / (2.1 - p[3]);
+      const close = 2.4 / (2.9 - p[2] * near3);
+      const size = near3 * close * cast.size * Math.min(1, pen.wide);
       return [p[0] * size, p[1] * size, p[3]];
     });
     const bright = 0.6 * Math.sqrt(32 / cast.edges.length);
@@ -38625,17 +38982,17 @@ var lava = {
       const size = b.size * (0.8 + 0.3 * b.swollen);
       return [b.home + b.sway * Math.sin(0.7 * b.at + b.phase), 0.95 * Math.sin(b.at), size * size];
     });
-    for (let row = 0, g = 0; row < down; row++) {
+    for (let row = 0, g2 = 0; row < down; row++) {
       const y = row / (down - 1) * 2 - 1;
-      for (let column = 0; column < across; column++, g += 2) {
+      for (let column = 0; column < across; column++, g2 += 2) {
         const x = (column / (across - 1) * 2 - 1) * pen.wide;
         let height = 0;
         for (const [bx, by, square] of places) height += square / ((x - bx) ** 2 + (y - by) ** 2 + 4e-3);
         const inside2 = Math.min(1, Math.max(0, (height - 0.7) / 0.5));
         const deep = Math.log(height + 0.01);
         const line2 = 0.5 + 0.5 * Math.cos(TAU * (1.3 * deep - cast.run));
-        cast.grid[g] = inside2 * (0.12 + 0.88 * line2 ** 3) + 0.05 * line2 * (1 - inside2);
-        cast.grid[g + 1] = 0.35 * deep;
+        cast.grid[g2] = inside2 * (0.12 + 0.88 * line2 ** 3) + 0.05 * line2 * (1 - inside2);
+        cast.grid[g2 + 1] = 0.35 * deep;
       }
     }
     pen.field(cast.grid, across, down, 0.14);
@@ -38850,13 +39207,13 @@ var mountain = {
       const cv = Math.cos(N * v);
       const du = Math.cos(M * u2);
       const dv = Math.cos(M * v);
-      const w = cu * dv + sign * du * cv;
-      const moving = Math.min(1, Math.abs(w));
+      const w2 = cu * dv + sign * du * cv;
+      const moving = Math.min(1, Math.abs(w2));
       const wu = -N * Math.sin(N * u2) * dv - sign * M * Math.sin(M * u2) * cv;
       const wv = -M * cu * Math.sin(M * v) - sign * N * du * Math.sin(N * v);
       const far = jump + shake * moving;
-      const x = Math.abs(u2 - slide * w * wu + far * (random() - 0.5));
-      const y = Math.abs(v - slide * w * wv + far * (random() - 0.5));
+      const x = Math.abs(u2 - slide * w2 * wu + far * (random() - 0.5));
+      const y = Math.abs(v - slide * w2 * wv + far * (random() - 0.5));
       sand[i2] = x > 1 ? 2 - x : x;
       sand[i2 + 1] = y > 1 ? 2 - y : y;
       pen.dot((sand[i2] * 2 - 1) * pen.wide * 0.97, (sand[i2 + 1] * 2 - 1) * 0.95, moving, 0.22);
@@ -38902,8 +39259,8 @@ var tides = {
         const eddy = Math.cos((at - 0.5) ** 2 * 13 + deep * 9.2 - s.time * 0.26) * 0.22;
         let y = base + (slow + eddy) * lift + 4e-3 * s.treble * Math.sin(at * 60 + s.time * 2 + row);
         for (const ripple of cast.ripples) {
-          const near2 = 1 - Math.abs(Math.hypot(x - ripple.x, base - ripple.y) - ripple.radius) / 0.14;
-          if (near2 > 0) y -= near2 * near2 * ripple.strong * 0.09 * ripple.life / 2.2;
+          const near3 = 1 - Math.abs(Math.hypot(x - ripple.x, base - ripple.y) - ripple.radius) / 0.14;
+          if (near3 > 0) y -= near3 * near3 * ripple.strong * 0.09 * ripple.life / 2.2;
         }
         pen.to(x, y, deep, bright, i2 === 0);
       }
@@ -39142,13 +39499,13 @@ function createVisualiser({ width, height, look, seed = 1, after = null }) {
   function bend(dt) {
     const fade = current2.keep ** dt;
     const share = dt * 30;
-    for (let row = 0, g = 0; row < rows; row++) {
-      for (let column = 0; column < columns; column++, g += 2) {
+    for (let row = 0, g2 = 0; row < rows; row++) {
+      for (let column = 0; column < columns; column++, g2 += 2) {
         const x = (column * CELL - width / 2) / half;
         const y = (row * CELL - half) / half;
         mover.bend(x, y, Math.hypot(x, y), Math.atan2(y, x), moment, from);
-        grid2[g] = (x + (from[0] - x) * share) * half + width / 2;
-        grid2[g + 1] = (y + (from[1] - y) * share) * half + half;
+        grid2[g2] = (x + (from[0] - x) * share) * half + width / 2;
+        grid2[g2 + 1] = (y + (from[1] - y) * share) * half + half;
       }
     }
     const right = width - 1.001;
@@ -39252,12 +39609,12 @@ function createVisualiser({ width, height, look, seed = 1, after = null }) {
       for (let i2 = left; i2 <= right; i2++) {
         const dx = cx + i2 - x;
         const dy = cy + j - y;
-        const w = bright * Math.max(0, 1 - (dx * dx + dy * dy) / (2.25 * dot * dot));
-        if (w === 0) continue;
+        const w2 = bright * Math.max(0, 1 - (dx * dx + dy * dy) / (2.25 * dot * dot));
+        if (w2 === 0) continue;
         const p = ((cy + j) * width + cx + i2) * 3;
-        next[p] += colour[0] * w;
-        next[p + 1] += colour[1] * w;
-        next[p + 2] += colour[2] * w;
+        next[p] += colour[0] * w2;
+        next[p + 1] += colour[1] * w2;
+        next[p + 2] += colour[2] * w2;
       }
     }
   }
@@ -39328,10 +39685,10 @@ function createVisualiser({ width, height, look, seed = 1, after = null }) {
           const under = gains[below + k] + (gains[below + beside] - gains[below + k]) * across;
           const full = 255 * (over + (under - over) * down);
           const r = next[i2] * exposure;
-          const g = next[i2 + 1] * exposure;
+          const g2 = next[i2 + 1] * exposure;
           const b = next[i2 + 2] * exposure;
           pixels[o2] = full * r / (0.6 + r);
-          pixels[o2 + 1] = full * g / (0.6 + g);
+          pixels[o2 + 1] = full * g2 / (0.6 + g2);
           pixels[o2 + 2] = full * b / (0.6 + b);
           if (channels === 4) pixels[o2 + 3] = 255;
         }
@@ -39485,7 +39842,7 @@ function createVisuals(ctx2, { download, fetch: fetch2 = (...args) => globalThis
     own("shape-choice").hidden = canExport !== true;
     own("note").hidden = canExport !== false;
   }
-  function begin(after = null) {
+  function begin2(after = null) {
     const [width, height] = document2.fullscreenElement === panel ? SIZES[size] : shaped2(shape(), SIZES[size]);
     image = drawing.createImageData(width, height);
     visualiser = createVisualiser({ width, height, look: look(), seed, after });
@@ -39520,7 +39877,7 @@ function createVisuals(ctx2, { download, fetch: fetch2 = (...args) => globalThis
       spent = { frames: 0, ms: 0 };
       if (slow && size < SIZES.length - 1) {
         size += 1;
-        begin(visualiser);
+        begin2(visualiser);
       }
     }
   }
@@ -39532,7 +39889,7 @@ function createVisuals(ctx2, { download, fetch: fetch2 = (...args) => globalThis
     }
     panel.hidden = false;
     $2("visuals-open").setAttribute("aria-expanded", "true");
-    begin();
+    begin2();
     describe();
     running = true;
     last = null;
@@ -39643,7 +40000,7 @@ function createVisuals(ctx2, { download, fetch: fetch2 = (...args) => globalThis
     own("shape").value = "wide";
     own("shape").addEventListener("change", () => {
       panel.classList.toggle("tall", shape() !== "wide");
-      begin(visualiser);
+      begin2(visualiser);
     });
     const still = window2.matchMedia("(prefers-reduced-motion: reduce)").matches;
     choice.value = Object.keys(LOOKS).find((name) => Boolean(LOOKS[name].calm) === still);
@@ -39655,7 +40012,7 @@ function createVisuals(ctx2, { download, fetch: fetch2 = (...args) => globalThis
     own("close").addEventListener("click", close);
     own("new").addEventListener("click", () => {
       seed = anySeed();
-      begin();
+      begin2();
     });
     const filled = () => fill().catch((error2) => log2(`full screen: ${error2.message}`, "error"));
     own("full").addEventListener("click", filled);
@@ -39672,7 +40029,7 @@ function createVisuals(ctx2, { download, fetch: fetch2 = (...args) => globalThis
       const full = document2.fullscreenElement === panel;
       own("full").textContent = full ? "Leave full screen" : "Full screen";
       size = full ? 0 : SMALL;
-      if (running) begin(visualiser);
+      if (running) begin2(visualiser);
     });
     let quiet = null;
     const stir = () => {
@@ -39761,7 +40118,8 @@ function createHandoff({ indexedDB = globalThis.indexedDB, now = () => Date.now(
 }
 
 // web/app/Carry.js
-function createCarry(ctx2, { self: self2, offerText }) {
+function createCarry(ctx2, { self: self2, offerText, open = (bytes) => ctx2.sessions.openBytes(bytes), before = async () => {
+} }) {
   const { document: document2, $: $2, log: log2 } = ctx2;
   let handoff = null;
   async function store() {
@@ -39776,6 +40134,7 @@ function createCarry(ctx2, { self: self2, offerText }) {
   async function leave(href) {
     if (ctx2.dispatcher && ctx2.dispatcher.project.nodes.length > 0) log2("Taking your piece with you...");
     try {
+      await before();
       const d = ctx2.dispatcher;
       if (d && d.project.nodes.length > 0) {
         const packed = await ctx2.sessions.pack();
@@ -39811,7 +40170,7 @@ function createCarry(ctx2, { self: self2, offerText }) {
           log2("the piece is no longer there", "error");
           return;
         }
-        await ctx2.sessions.openBytes(piece.bytes);
+        await open(piece.bytes);
       } catch (error2) {
         log2(error2.message, "error");
       }
@@ -39825,6 +40184,1283 @@ function createCarry(ctx2, { self: self2, offerText }) {
     };
   }
   return { leave, carryOnClick, offer };
+}
+
+// src/host/KeptStore.js
+var INDEX = "index";
+var NAME_LIMIT = 60;
+var asPromise2 = (request) => new Promise((resolve, reject) => {
+  request.onsuccess = () => resolve(request.result);
+  request.onerror = () => reject(request.error ?? new Error("IndexedDB refused the request"));
+});
+var finished2 = (transaction) => new Promise((resolve, reject) => {
+  transaction.oncomplete = () => resolve();
+  transaction.onerror = () => reject(transaction.error ?? new Error("IndexedDB refused the transaction"));
+  transaction.onabort = () => reject(transaction.error ?? new Error("the transaction was aborted"));
+});
+function keptName(name, what) {
+  if (typeof name !== "string") throw new Error(`${what} needs a name`);
+  const text = name.trim().replace(/\s+/g, " ");
+  if (text === "") throw new Error(`${what} needs a name`);
+  if (text.length > NAME_LIMIT) throw new Error(`${what} name is at most ${NAME_LIMIT} characters`);
+  return text;
+}
+function createKeptStore({ database, store: storeName, what, indexedDB = globalThis.indexedDB, now = () => Date.now() }) {
+  if (!indexedDB) throw new Error(`this browser has no IndexedDB to keep ${what.replace(/^an? /, "")}s in`);
+  const open = () => new Promise((resolve, reject) => {
+    const request = indexedDB.open(database, 1);
+    request.onupgradeneeded = () => request.result.createObjectStore(storeName);
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error ?? new Error("IndexedDB could not be opened"));
+    request.onblocked = () => reject(new Error("IndexedDB is blocked by another tab"));
+  });
+  async function within(mode, work) {
+    const db2 = await open();
+    try {
+      const transaction = db2.transaction(storeName, mode);
+      const result = await work(transaction.objectStore(storeName));
+      await finished2(transaction);
+      return result;
+    } finally {
+      db2.close();
+    }
+  }
+  const keyOf3 = (name, of) => of === null ? `t:${name}` : `t:${of} ${name}`;
+  const isThis = (entry, name, of) => entry.name === name && (entry.of ?? null) === of;
+  const readIndex = async (store) => await asPromise2(store.get(INDEX)) ?? [];
+  return {
+    /** Everything kept, by name: `[{ name, savedAt, ...about }]`, and `of` where it is for something. */
+    list() {
+      return within("readonly", async (store) => [...await readIndex(store)].sort((a2, b) => a2.name < b.name ? -1 : a2.name > b.name ? 1 : 0));
+    },
+    /**
+     * Keep `record` under a name, with `about` in the list beside it. Replaces what has that name, unless `replace` is false: then nothing
+     * is written and null comes back. Otherwise the name as kept.
+     */
+    async save(name, record, { about: about2 = {}, replace = true, of = null } = {}) {
+      const key = keptName(name, what);
+      const savedAt = now();
+      return within("readwrite", async (store) => {
+        const index = await readIndex(store);
+        if (!replace && index.some((entry) => isThis(entry, key, of))) return null;
+        await asPromise2(store.put({ ...record, savedAt }, keyOf3(key, of)));
+        await asPromise2(store.put([...index.filter((entry) => !isThis(entry, key, of)), { ...about2, name: key, savedAt, ...of === null ? {} : { of } }], INDEX));
+        return key;
+      });
+    },
+    /** The record kept under a name, or null when there is none. */
+    get(name, { of = null } = {}) {
+      const key = keptName(name, what);
+      return within("readonly", async (store) => await asPromise2(store.get(keyOf3(key, of))) ?? null);
+    },
+    /** Forget one. Removing one that is not there is not an error. */
+    remove(name, { of = null } = {}) {
+      const key = keptName(name, what);
+      return within("readwrite", async (store) => {
+        const index = (await readIndex(store)).filter((entry) => !isThis(entry, key, of));
+        await asPromise2(store.delete(keyOf3(key, of)));
+        await asPromise2(store.put(index, INDEX));
+      });
+    }
+  };
+}
+
+// src/host/Songs.js
+function createSongs({ newId = () => crypto.randomUUID(), ...options } = {}) {
+  const store = createKeptStore({ database: "jiggy-songs", store: "songs", what: "a song", ...options });
+  const about2 = async (id) => (await store.list()).find((entry) => entry.name === id);
+  const described = ({ name, savedAt, title, parts: parts2, deleted }) => ({ id: name, savedAt, title, parts: parts2, deleted });
+  return {
+    /** Every song, the latest first, as `{ id, title, parts, savedAt, deleted }`. */
+    async list() {
+      return (await store.list()).map(described).sort((a2, b) => b.savedAt - a2.savedAt);
+    },
+    /**
+     * Keep a song: `{ kind, bytes, title, parts }`, `parts` how many tracks it has. `over` is what `keep` gave for the copy this one replaces, or null for a
+     * new song. Where that copy has been changed, deleted or removed since by somebody else, both are kept. Gives `{ id, savedAt }`.
+     */
+    async keep({ kind, bytes, title, parts: parts2 }, over = null) {
+      if (!(bytes instanceof Uint8Array) || kind !== "turtle" && kind !== "zip") throw new Error("a song needs kind and bytes");
+      const before = over && await about2(over.id);
+      const id = before && !before.deleted && before.savedAt === over.savedAt ? over.id : newId();
+      await store.save(id, { kind, bytes }, { about: { title, parts: parts2, deleted: false } });
+      return { id, savedAt: (await about2(id)).savedAt };
+    },
+    /** The song as kept, `{ id, savedAt, title, kind, bytes }`, or null. */
+    async get(id) {
+      const [record, entry] = [await store.get(id), await about2(id)];
+      return record && entry ? { id, savedAt: entry.savedAt, title: entry.title, kind: record.kind, bytes: record.bytes } : null;
+    },
+    /** Put a song among the deleted, or bring it back. Gives what `keep` gives, and `was`, when it was last kept before that. */
+    async setDeleted(id, deleted) {
+      const [record, entry] = [await store.get(id), await about2(id)];
+      if (!record || !entry) throw new Error("that song is no longer here");
+      await store.save(id, { kind: record.kind, bytes: record.bytes }, { about: { title: entry.title, parts: entry.parts, deleted } });
+      return { id, savedAt: (await about2(id)).savedAt, was: entry.savedAt };
+    },
+    /** Take a song out for good. */
+    remove(id) {
+      return store.remove(id);
+    }
+  };
+}
+
+// src/ui/SongList.js
+var parts = (n2) => `${n2} ${n2 === 1 ? "instrument" : "instruments"}`;
+function createSongList(document2, { onOpen, onDelete, onBringBack, onRemove, when = (ms) => new Date(ms).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }) }) {
+  const element = document2.createElement("div");
+  const songs = document2.createElement("ul");
+  songs.className = "songs";
+  const bin = document2.createElement("details");
+  const summary = document2.createElement("summary");
+  const deleted = document2.createElement("ul");
+  deleted.className = "songs";
+  bin.append(summary, deleted);
+  element.append(songs, bin);
+  const button = (words, name, onClick, className) => {
+    const b = document2.createElement("button");
+    b.type = "button";
+    b.className = className;
+    b.textContent = words;
+    b.setAttribute("aria-label", name);
+    b.addEventListener("click", onClick);
+    return b;
+  };
+  const row = (song, ...content) => {
+    const li = document2.createElement("li");
+    const about2 = document2.createElement("span");
+    about2.className = "note";
+    about2.textContent = `${parts(song.parts)}, ${when(song.savedAt)}`;
+    li.append(...content.slice(0, 1), about2, ...content.slice(1));
+    return li;
+  };
+  return {
+    element,
+    /** `list` as `Songs.list()` gives it, and the id of the one that is open. */
+    draw(list, { current: current2 = null } = {}) {
+      const [here, gone] = [list.filter((s) => !s.deleted), list.filter((s) => s.deleted)];
+      songs.replaceChildren(...here.map((song) => {
+        const open = button(song.title, `Open ${song.title}`, () => onOpen(song), "song-open");
+        if (song.id === current2) open.setAttribute("aria-current", "true");
+        return row(song, open, button("Delete", `Delete ${song.title}`, () => onDelete(song), "song-side"));
+      }));
+      deleted.replaceChildren(...gone.map((song) => {
+        const name = document2.createElement("span");
+        name.className = "song-name";
+        name.textContent = song.title;
+        return row(song, name, button("Bring back", `Bring back ${song.title}`, () => onBringBack(song), "song-side"), button("Remove for good", `Remove ${song.title} for good`, () => onRemove(song), "song-side"));
+      }));
+      summary.textContent = `Deleted songs (${gone.length})`;
+      bin.hidden = gone.length === 0;
+    },
+    /** Where the focus goes when the row it was in has gone. */
+    focus() {
+      (bin.hidden ? songs.querySelector("button") : summary)?.focus();
+    }
+  };
+}
+
+// web/app/Songs.js
+var TYPES = { turtle: ["ttl", "text/turtle"], zip: ["zip", "application/zip"] };
+function createSongShelf(ctx2, { download, onOpened, paused = () => false, store = createSongs(), navigator: navigator2 = globalThis.navigator }) {
+  const { document: document2, $: $2, log: log2 } = ctx2;
+  let kept = null;
+  let known = null;
+  let busy = false;
+  let opening = false;
+  let timer = null;
+  let working = Promise.resolve();
+  let warned = false;
+  const title = () => ctx2.dispatcher.project.info.title;
+  const state = () => JSON.stringify([ctx2.dispatcher.project.revision, title()]);
+  const settle = () => {
+    known = state();
+  };
+  const list = createSongList(document2, {
+    onOpen: (song) => run(() => openSong(song.id)),
+    onDelete: (song) => run(async () => {
+      await setDeleted(song, true);
+      await draw2();
+      list.focus();
+      log2(`Deleted ${song.title}. It is under Deleted songs, where you can bring it back.`);
+    }),
+    onBringBack: (song) => run(async () => {
+      await setDeleted(song, false);
+      await draw2();
+      list.focus();
+      log2(`${song.title} is back.`);
+    }),
+    onRemove: (song) => run(async () => {
+      await store.remove(song.id);
+      await draw2();
+      list.focus();
+      log2(`${song.title} is gone.`);
+    })
+  });
+  async function setDeleted(song, deleted) {
+    const { id, savedAt, was } = await store.setDeleted(song.id, deleted);
+    if (kept?.id === id && kept.savedAt === was) kept = { id, savedAt };
+  }
+  const run = (work) => work().catch((error2) => log2(error2.message, "error"));
+  async function draw2() {
+    const songs = await store.list();
+    list.draw(songs, { current: kept?.id ?? null });
+    $2("songs").hidden = songs.length === 0;
+    return songs;
+  }
+  async function save() {
+    const d = ctx2.dispatcher;
+    if (opening || paused() || !d || known === null || known === state()) return;
+    const now = state();
+    const packed = await ctx2.sessions.pack({ recorded: false });
+    const first3 = kept === null;
+    kept = await store.keep({ kind: packed.kind, bytes: packed.bytes, title: title(), parts: d.project.tracks.length }, kept);
+    known = now;
+    warned = false;
+    if (first3) navigator2.storage.persist().then((yes) => {
+      $2("songs-note").hidden = yes;
+    }).catch((error2) => log2(error2.message, "error"));
+    await draw2();
+  }
+  function keep() {
+    clearTimeout(timer);
+    const next = working.then(save);
+    working = next.catch(() => {
+    });
+    return next;
+  }
+  function changed2() {
+    clearTimeout(timer);
+    timer = setTimeout(() => keep().catch((error2) => log2(`your song could not be kept: ${error2.message}. Press Send my song to have it as a file.`, "error")), ctx2.hostConfig.songSaveMs);
+  }
+  const free = (wanted, songs) => {
+    const taken = new Set(songs.filter((s) => !s.deleted).map((s) => s.title));
+    let name = wanted;
+    for (let n2 = 2; taken.has(name); n2++) name = `${wanted} ${n2}`;
+    return name;
+  };
+  async function open(load2, options) {
+    if (busy) throw new Error("another song is still opening");
+    busy = true;
+    try {
+      return await replace(load2, options);
+    } finally {
+      busy = false;
+    }
+  }
+  async function replace(load2, { called, as = null, mine = false }) {
+    await ctx2.history.finish();
+    try {
+      await keep();
+    } catch (error2) {
+      if (!warned) {
+        warned = true;
+        throw new Error(`the song you have open could not be kept (${error2.message}), so it was left open. Send it to have it as a file, or press again to go on without it`);
+      }
+    }
+    opening = true;
+    const before = ctx2.dispatcher && state();
+    const touched = () => !ctx2.dispatcher || state() !== before;
+    let result;
+    try {
+      result = await load2();
+      if (!result?.ok) throw new Error("that could not be opened");
+      kept = as;
+      if (as === null) ctx2.dispatcher.project.setInfo({ title: free(title() ?? called, await store.list()) });
+      settle();
+      if (mine) known = "";
+    } catch (error2) {
+      if (touched()) {
+        kept = null;
+        if (ctx2.dispatcher) settle();
+      }
+      throw error2;
+    } finally {
+      opening = false;
+    }
+    $2("song-name").value = title();
+    if (mine) await keep();
+    await draw2();
+    ctx2.history.updateButtons();
+    onOpened(result);
+    return result;
+  }
+  async function openSong(id) {
+    await ctx2.history.finish();
+    await keep().catch(() => {
+    });
+    const song = await store.get(id);
+    if (!song) {
+      await draw2();
+      throw new Error("that song is no longer here");
+    }
+    return open(() => ctx2.sessions.openBytes(song.bytes), { called: song.title, as: { id, savedAt: song.savedAt } });
+  }
+  const openFile = (bytes, called) => open(() => ctx2.sessions.openBytes(bytes), { called, mine: true });
+  async function send() {
+    await ctx2.history.finish();
+    const { kind, bytes } = await ctx2.sessions.pack({ recorded: false });
+    const [ending, type] = TYPES[kind];
+    const name = `${cleanName(title()) || "song"}.${ending}`;
+    const files = [new File([bytes], name, { type })];
+    if (navigator2.canShare?.({ files })) {
+      try {
+        await navigator2.share({ files, title: title() });
+        log2(`Sent ${name}.`);
+        return;
+      } catch (error2) {
+        if (error2.name === "AbortError") {
+          log2("Not sent.");
+          return;
+        }
+        if (error2.name !== "NotAllowedError") throw error2;
+      }
+    }
+    download(bytes, name, type);
+    log2(`${name} is in your downloads. Send it to your computer and open it in the full studio.`);
+  }
+  function mount() {
+    $2("songs-mount").append(list.element);
+    $2("song-open").addEventListener("click", () => $2("song-file").click());
+    $2("song-file").addEventListener("change", (event) => run(async () => {
+      const file = event.target.files[0];
+      if (!file) return;
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      event.target.value = "";
+      await openFile(bytes, file.name.replace(/\.[^.]*$/, ""));
+    }));
+    $2("song-name").addEventListener("change", () => run(async () => {
+      const wanted = $2("song-name").value.trim();
+      if (wanted !== "") {
+        ctx2.dispatcher.project.setInfo({ title: wanted });
+        await keep();
+        onOpened(null);
+      }
+      $2("song-name").value = title();
+    }));
+    $2("send").addEventListener("click", () => run(send));
+    document2.addEventListener("visibilitychange", () => {
+      if (document2.visibilityState === "hidden") run(keep);
+    });
+    return run(draw2);
+  }
+  return { open, openFile, keep, changed: changed2, mount };
+}
+
+// web/app/Strokes.js
+var REST_MS = 700;
+function createStrokes(ctx2, { restMs = REST_MS } = {}) {
+  const { $: $2, log: log2 } = ctx2;
+  let open = null;
+  const updateButtons = () => {
+    $2("undo").disabled = !(open !== null || (ctx2.dispatcher?.canUndo() ?? false));
+    $2("redo").disabled = open !== null || !(ctx2.dispatcher?.canRedo() ?? false);
+  };
+  async function finish2() {
+    if (!open) return;
+    const { end, done, timer } = open;
+    open = null;
+    clearTimeout(timer);
+    end();
+    await done;
+    updateButtons();
+  }
+  function edit(key, label, fn) {
+    if (open?.key !== key) {
+      finish2();
+      const stroke = { key };
+      stroke.done = ctx2.dispatcher.grouped((d) => new Promise((resolve) => {
+        Object.assign(stroke, { d, end: resolve });
+      }), { label });
+      open = stroke;
+    }
+    clearTimeout(open.timer);
+    open.timer = setTimeout(finish2, restMs);
+    return fn(open.d);
+  }
+  async function step(back) {
+    await finish2();
+    const result = await (back ? ctx2.dispatcher.undo() : ctx2.dispatcher.redo());
+    updateButtons();
+    if (result.ok) log2(back ? "Took back the last change." : "Put the change back.");
+    else log2(result.message, "error");
+  }
+  function mount() {
+    $2("undo").addEventListener("click", () => step(true).catch((error2) => log2(error2.message, "error")));
+    $2("redo").addEventListener("click", () => step(false).catch((error2) => log2(error2.message, "error")));
+    updateButtons();
+  }
+  return { edit, finish: finish2, updateButtons, mount };
+}
+
+// src/model/StepPattern.js
+var MOST_BARS = 4;
+var NEAR3 = 1e-6;
+var STEPS3 = [1, 0.5, 0.25];
+var FINEST = STEPS3.at(-1);
+var patternBeats = (clip) => clip.loopBeats && clip.loopBeats < clip.lengthBeats ? clip.loopBeats : clip.lengthBeats;
+var isOn = (beat, step) => Math.abs(beat / step - Math.round(beat / step)) < NEAR3;
+var isAt = (note, beat) => Math.abs(note.startBeat - beat) < NEAR3;
+function sounding(notes, { pitches, together }, beat) {
+  const here = notes.filter((n2) => isAt(n2, beat) && pitches.includes(n2.pitch));
+  return together && !pitches.every((p) => here.some((n2) => n2.pitch === p)) ? [] : here;
+}
+var columnOf = (notes, columns, note) => columns.findIndex((c3) => sounding(notes, c3, note.startBeat).includes(note));
+function stepsOf(clip, { beatsPerBar, layout }) {
+  if (clip.kind !== "midi" || clip.locked) return null;
+  const beats2 = patternBeats(clip);
+  const bars = beats2 / beatsPerBar;
+  if (!(Number.isInteger(bars) && bars >= 1 && bars <= MOST_BARS)) return null;
+  const notes = clip.notes.filter((n2) => n2.startBeat < beats2);
+  const { columns } = layout;
+  const known = notes.filter((n2) => isOn(n2.startBeat, FINEST) && columnOf(notes, columns, n2) >= 0);
+  const step = STEPS3.filter((s) => s <= layout.step).find((s) => known.every((n2) => isOn(n2.startBeat, s)));
+  const on = new Set(known.flatMap((n2) => columns.flatMap((c3, i2) => sounding(notes, c3, n2.startBeat).includes(n2) ? [cellKey(i2, Math.round(n2.startBeat / step))] : [])));
+  return { bars, stepsPerBar: beatsPerBar / step, step, on, others: notes.length - known.length };
+}
+var cellKey = (column, step) => `${column}:${step}`;
+function toggleStep(clip, { column, step, beats: beats2, layout }) {
+  const { columns, longest, oneAtATime } = layout;
+  const at = step * beats2;
+  const wanted = columns[column];
+  const here = sounding(clip.notes, wanted, at);
+  if (here.length > 0) return clip.notes.filter((note) => !here.includes(note));
+  const drawn = (note) => columns.some((c3) => c3.pitches.includes(note.pitch));
+  const later = clip.notes.filter((n2) => drawn(n2) && n2.startBeat > at + NEAR3).map((n2) => n2.startBeat);
+  const room = Math.min(patternBeats(clip), ...oneAtATime ? later : []) - at;
+  const kept = !oneAtATime ? clip.notes : clip.notes.filter((n2) => !(drawn(n2) && isAt(n2, at))).map((n2) => drawn(n2) && n2.startBeat < at && n2.startBeat + n2.lengthBeats > at ? { ...n2, lengthBeats: at - n2.startBeat } : n2);
+  const pitches = wanted.together ? wanted.pitches : wanted.pitches.slice(0, 1);
+  return [...kept, ...pitches.map((pitch) => ({ startBeat: at, lengthBeats: Math.min(longest, room), pitch, velocity: 100 }))];
+}
+function stepAt(clip, beat, stepBeats) {
+  const inside2 = beat - clip.startBeat;
+  if (inside2 < 0 || inside2 >= clip.lengthBeats) return null;
+  return Math.floor(inside2 % patternBeats(clip) / stepBeats + NEAR3);
+}
+
+// src/model/SongParts.js
+var DRUMS = Object.freeze([
+  // General MIDI's pitches, the first being the one a new note gets.
+  { name: "Kick", pitches: [36, 35] },
+  { name: "Snare", pitches: [40, 38] },
+  { name: "Clap", pitches: [39] },
+  { name: "Hat", pitches: [42] },
+  { name: "Tom", pitches: [45] }
+]);
+var FIVE = { major: [0, 2, 4, 7, 9], minor: [0, 3, 5, 7, 10] };
+var CHORDS = {
+  major: [[[0, 4, 7], ""], [[2, 5, 9], "m"], [[5, 9, 12], ""], [[7, 11, 14], ""], [[9, 12, 16], "m"]],
+  minor: [[[0, 3, 7], "m"], [[3, 7, 10], ""], [[5, 8, 12], "m"], [[7, 10, 14], "m"], [[8, 12, 15], ""]]
+};
+var kindOf3 = ({ scale }) => SCALES[scale].includes(3) && !SCALES[scale].includes(4) ? "minor" : "major";
+var nameOf = (key, degree) => KEY_NAMES[(key.root + degree) % 12];
+var five = (octave, key) => FIVE[kindOf3(key)].map((degree) => ({ name: nameOf(key, degree), pitches: [octave + key.root + degree] }));
+var chords = (octave, key) => CHORDS[kindOf3(key)].map(([degrees2, ending]) => ({ name: nameOf(key, degrees2[0]) + ending, pitches: degrees2.map((d) => octave + key.root + d), together: true }));
+var every = (beats2, first3, column) => Array.from({ length: Math.ceil((8 - first3) / beats2) }, (_, i2) => [column, first3 + i2 * beats2]);
+var PARTS2 = Object.freeze([
+  {
+    name: "Drums",
+    words: "beat",
+    plugin: "drumkit",
+    gain: 0.36,
+    sounds: [
+      { name: "Plain", settings: {} },
+      { name: "Boomy", settings: { kick_pitch: 0.15, kick_decay: 0.75, kick_punch: 0.3, snare_tone: 0.3, tom1_pitch: 0.2, tom1_decay: 0.7, master_reverb: 0.35 } },
+      { name: "Tight", settings: { kick_pitch: 0.5, kick_decay: 0.2, snare_tone: 0.7, snare_snap: 0.8, hh_closed_decay: 0.12, tom1_decay: 0.2, master_reverb: 0 } },
+      { name: "Crunchy", settings: { kick_drive: 0.7, bit_crush: 0.55, master_drive: 0.6, master_reverb: 0.05 } },
+      { name: "Metal", settings: { snare_metal: 0.8, clap_metal: 0.7, hh_closed_metal: 0.8, tom1_metal: 0.8 } }
+    ],
+    layout: () => ({ columns: DRUMS, step: 0.5, longest: 0.25 }),
+    phrase: [...Array.from({ length: 16 }, (_, i2) => [3, i2 / 2, 0.25]), ...[0, 2, 4, 6].map((b) => [0, b, 0.25]), ...[1, 3, 5, 7].map((b) => [1, b, 0.25])],
+    others: [
+      // Four on the floor, with the hat between.
+      [...every(1, 0, 0), ...every(1, 0.5, 3), ...every(2, 1, 2)],
+      // Half time.
+      [...every(1, 0, 3), [0, 0], [0, 1.5], [0, 4], [0, 5.5], [1, 2], [1, 6], [2, 6]],
+      // A gallop on the tom.
+      [...every(2, 0, 0), ...every(2, 1, 1), ...every(4, 2.5, 4), ...every(4, 3.5, 4), ...every(1, 0.5, 3)],
+      // Off the beat.
+      [...every(0.5, 0, 3), [0, 0], [0, 1.5], [0, 3], [0, 4], [0, 5.5], [0, 6.5], [1, 1], [1, 3], [1, 5], [1, 7], [2, 7.5]],
+      // Claps in answer.
+      [...every(2, 0, 0), [2, 1], [2, 1.5], [2, 3], [2, 5], [2, 5.5], [2, 7], ...every(1, 0.5, 3)]
+    ].map((hits) => hits.map(([column, at]) => [column, at, 0.25]))
+  },
+  {
+    name: "Bass",
+    words: "notes",
+    plugin: "pulse",
+    gain: 0.4,
+    sounds: [
+      { name: "Warm", settings: { waveform: 0, cutoff: 900, attack: 5, release: 120 } },
+      { name: "Buzzy", settings: { waveform: 0, cutoff: 3500, attack: 2, release: 80 } },
+      { name: "Hollow", settings: { waveform: 1, cutoff: 700, attack: 5, release: 120 } },
+      { name: "Round", settings: { waveform: 2, cutoff: 1200, attack: 8, release: 200 } },
+      { name: "Robot", settings: { waveform: 1, cutoff: 5e3, attack: 1, release: 30 } }
+    ],
+    layout: (key) => ({ columns: five(36, key), step: 0.5, longest: 1, oneAtATime: true }),
+    phrase: [[0, 0, 1], [0, 1.5, 0.5], [0, 2, 1], [4, 4, 1], [4, 5.5, 0.5], [3, 6, 1]],
+    others: [
+      [...every(1, 0, 0), ...every(1, 0.5, 0)].filter(([, at]) => at !== 7.5).map(([c3, at]) => [at < 4 ? 0 : 3, at, 0.5]),
+      [[0, 0, 1], [2, 1, 1], [3, 2, 1], [2, 3, 1], [0, 4, 1], [2, 5, 1], [4, 6, 1], [3, 7, 1]],
+      [[0, 0, 1], [0, 2.5, 0.5], [0, 3, 1], [4, 4, 1], [4, 6.5, 0.5], [3, 7, 1]],
+      [[3, 0, 0.5], [3, 0.5, 0.5], [0, 1, 1], [3, 4, 0.5], [3, 4.5, 0.5], [1, 5, 1], [2, 7, 1]]
+    ]
+  },
+  {
+    name: "Chords",
+    words: "chords",
+    plugin: "canticle",
+    gain: 0.16,
+    sounds: [
+      { name: "Pad", settings: { model: 2 } },
+      { name: "Piano", settings: { model: 0 } },
+      { name: "Organ", settings: { model: 1, sustain: 0.95 } },
+      { name: "Bells", settings: { model: 4, sustain: 0.4, release: 0.6 } },
+      { name: "Choir", settings: { model: 2, attack: 0.3, ensemble: 3, movement: 0.5 } }
+    ],
+    layout: (key) => ({ columns: chords(48, key), step: 1, longest: 4, oneAtATime: true }),
+    phrase: [[0, 0, 4], [2, 4, 2], [3, 6, 2]],
+    others: [
+      [[4, 0, 4], [2, 4, 4]],
+      [[0, 0, 2], [3, 2, 2], [4, 4, 2], [2, 6, 2]],
+      [[2, 0, 4], [0, 4, 4]],
+      [[0, 0, 1], [0, 2, 1], [2, 4, 1], [3, 6, 1]],
+      [[1, 0, 4], [3, 4, 4]]
+    ]
+  },
+  {
+    name: "Tune",
+    words: "notes",
+    plugin: "canticle",
+    gain: 0.44,
+    sounds: [
+      { name: "Pluck", settings: { model: 3 } },
+      { name: "Piano", settings: { model: 0 } },
+      { name: "Whistle", settings: { model: 1, tone: 0.3, sustain: 0.95 } },
+      { name: "Bells", settings: { model: 4, sustain: 0.4, release: 0.6 } },
+      { name: "Music box", settings: { model: 3, range: 2, decay: 0.2, metal: 0.5 } }
+    ],
+    layout: (key) => ({ columns: five(72, key), step: 0.5, longest: 0.5 }),
+    phrase: [[2, 0, 0.5], [3, 1, 0.5], [4, 2, 0.5], [3, 3, 0.5], [2, 4, 0.5], [1, 5, 0.5], [0, 6, 0.5]],
+    others: [
+      [[0, 0], [1, 0.5], [2, 1], [3, 2], [2, 3], [0, 4], [1, 4.5], [2, 5], [0, 6]],
+      [[4, 0], [3, 0.5], [2, 1.5], [4, 2], [3, 2.5], [2, 3.5], [1, 4], [2, 5], [0, 6]],
+      [[2, 0], [2, 0.5], [2, 1.5], [3, 2], [2, 3], [1, 4], [1, 4.5], [1, 5.5], [2, 6], [0, 7]],
+      [[0, 0], [2, 1], [4, 2], [4, 3.5], [3, 4], [2, 5], [1, 6]],
+      [[3, 0.5], [3, 1], [4, 1.5], [2, 2.5], [3, 4.5], [3, 5], [1, 5.5], [0, 6.5]]
+    ].map((notes) => notes.map(([column, at]) => [column, at, 0.5]))
+  }
+]);
+function soundSettings(part, sound, usual) {
+  const symbols = [...new Set(part.sounds.flatMap((s) => Object.keys(s.settings)))];
+  return Object.fromEntries(symbols.map((symbol) => [symbol, sound.settings[symbol] ?? usual(symbol)]));
+}
+function phraseOf(part, key, beats2, phrase = part.phrase) {
+  const { columns } = part.layout(key);
+  return phrase.filter(([, at]) => at < beats2).flatMap(([column, at, long]) => {
+    const { pitches, together } = columns[column];
+    return (together ? pitches : pitches.slice(0, 1)).map((pitch) => ({ startBeat: at, lengthBeats: Math.min(long, beats2 - at), pitch, velocity: 90 }));
+  });
+}
+function surprise(part, key, beats2, now, random) {
+  const said = (notes) => JSON.stringify(notes.map((n2) => [n2.startBeat, n2.pitch]).sort((a2, b) => a2[0] - b[0] || a2[1] - b[1]));
+  const choices = [part.phrase, ...part.others].map((phrase) => phraseOf(part, key, beats2, phrase)).filter((notes) => said(notes) !== said(now));
+  return choices[Math.floor(random() * choices.length)];
+}
+function partOf2(clip, { drums, label, key, beatsPerBar }) {
+  if (!drums && key === null) return null;
+  const fits = PARTS2.filter((part) => part.name === "Drums" === drums).map((part) => ({ part, steps: stepsOf(clip, { beatsPerBar, layout: part.layout(key) }) })).filter(({ steps }) => steps && (steps.on.size > 0 || steps.others === 0)).sort((a2, b) => a2.steps.others - b.steps.others || (b.part.name === label) - (a2.part.name === label));
+  return fits[0]?.part ?? null;
+}
+
+// src/ui/StepGrid.js
+var MOVES = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
+function createStepGrid(document2, { onToggle, onBack, onSurprise }) {
+  const make = (tag, className, text = "") => {
+    const e = document2.createElement(tag);
+    if (className) e.className = className;
+    e.textContent = text;
+    return e;
+  };
+  const press = (words, run) => {
+    const b = make("button", "", words);
+    b.type = "button";
+    b.addEventListener("click", run);
+    return b;
+  };
+  const element = make("section", "beat");
+  element.id = "beat";
+  element.hidden = true;
+  element.setAttribute("aria-labelledby", "beat-title");
+  const title = make("h2");
+  title.id = "beat-title";
+  title.tabIndex = -1;
+  const head = make("div", "beat-head");
+  const back = press("Done", () => onBack());
+  back.id = "beat-back";
+  head.append(title, back);
+  const bars = make("div", "beat-bars");
+  bars.setAttribute("role", "group");
+  bars.setAttribute("aria-label", "Which bar");
+  const mount = make("div");
+  const others = make("p", "note");
+  const surprise2 = press("Surprise me", () => onSurprise());
+  surprise2.id = "beat-surprise";
+  element.append(head, bars, mount, others, surprise2);
+  let state = null;
+  let columns = [];
+  let shape = null;
+  let bar = 0;
+  let cells = [];
+  let rows = [];
+  let lit = null;
+  const position2 = (row, state2) => {
+    const beat = row * state2.step;
+    const [whole, part] = [Math.floor(beat) + 1, beat % 1];
+    return { short: part === 0 ? String(whole) : "", said: `beat ${whole}${{ 0: "", 0.25: " and a quarter", 0.5: " and a half", 0.75: " and three quarters" }[part]}` };
+  };
+  function build() {
+    lit = null;
+    bars.hidden = state.bars === 1;
+    bars.replaceChildren(...Array.from({ length: state.bars }, (_, i2) => press(`Bar ${i2 + 1}`, () => {
+      bar = i2;
+      draw2();
+    })));
+    const table = make("table", "steps");
+    const top = make("tr");
+    top.append(make("td", "step-name"), ...columns.map((c3) => {
+      const th = make("th", "", c3.name);
+      th.scope = "col";
+      return th;
+    }));
+    cells = [];
+    rows = Array.from({ length: state.stepsPerBar }, (_, row) => {
+      const { short } = position2(row, state);
+      const tr = make("tr", short ? "on-beat" : "");
+      const name = make("th", "step-name", short);
+      name.scope = "row";
+      cells.push(columns.map((_2, column) => press("", () => onToggle(column, bar * state.stepsPerBar + row))));
+      tr.append(name, ...cells[row].map((b) => {
+        const td = make("td");
+        td.append(b);
+        return td;
+      }));
+      return tr;
+    });
+    const [thead, tbody] = [make("thead"), make("tbody")];
+    thead.append(top);
+    tbody.append(...rows);
+    table.append(thead, tbody);
+    table.addEventListener("keydown", (event) => {
+      const move = MOVES[event.key];
+      const row = cells.findIndex((r) => r.includes(event.target));
+      if (!move || row < 0) return;
+      event.preventDefault();
+      const next = cells[row + move[1]]?.[cells[row].indexOf(event.target) + move[0]];
+      if (next) {
+        stopAt(next);
+        next.focus();
+      }
+    });
+    table.addEventListener("focusin", (event) => {
+      if (cells.some((r) => r.includes(event.target))) stopAt(event.target);
+    });
+    mount.replaceChildren(table);
+    stopAt(cells[0][0]);
+  }
+  const stopAt = (cell) => {
+    for (const b of cells.flat()) b.setAttribute("tabindex", b === cell ? "0" : "-1");
+  };
+  function draw2() {
+    [...bars.children].forEach((b, i2) => b.setAttribute("aria-pressed", String(i2 === bar)));
+    cells.forEach((line2, row) => line2.forEach((b, column) => {
+      const on = state.on.has(cellKey(column, bar * state.stepsPerBar + row));
+      b.setAttribute("aria-pressed", String(on));
+      b.textContent = on ? "\u25CF" : "";
+      b.setAttribute("aria-label", `${columns[column].name}, ${position2(row, state).said}`);
+    }));
+    surprise2.hidden = state.others > 0;
+    others.hidden = state.others === 0;
+    others.textContent = `${state.others} more ${state.others === 1 ? "sound" : "sounds"} here came from the studio. They play too.`;
+    light(null);
+  }
+  function light(row) {
+    if (lit === row) return;
+    rows[lit]?.classList.remove("now");
+    rows[row]?.classList.add("now");
+    lit = row;
+  }
+  return {
+    element,
+    show(label) {
+      title.textContent = label;
+      bar = 0;
+      shape = null;
+      element.hidden = false;
+    },
+    /** `next` as stepsOf gives it, and the columns as `{ name }`. */
+    draw(next, across) {
+      state = next;
+      columns = across;
+      const wanted = [next.bars, next.stepsPerBar, next.step, ...across.map((c3) => c3.name)].join();
+      if (shape !== wanted) {
+        shape = wanted;
+        bar = Math.min(bar, next.bars - 1);
+        build();
+      }
+      draw2();
+    },
+    /** Mark the step that sounds, counted from the start of the pattern, or none for null. */
+    now(step) {
+      light(step !== null && state && Math.floor(step / state.stepsPerBar) === bar ? step % state.stepsPerBar : null);
+    },
+    hide() {
+      element.hidden = true;
+    },
+    focus() {
+      title.focus({ preventScroll: true });
+      document2.getElementById("now").scrollIntoView();
+    }
+  };
+}
+
+// web/app/Beat.js
+var HEAR_SECONDS = 0.15;
+var BARS = 2;
+var NEAR4 = 1e-6;
+function createBeat(ctx2, { blocks: blocks3, onBack, random = Math.random }) {
+  const { document: document2, log: log2 } = ctx2;
+  let open = null;
+  let surprises = 0;
+  const grid2 = createStepGrid(document2, { onToggle: toggle, onBack, onSurprise });
+  const clipsOf = (id) => ctx2.dispatcher.project.arrangementClips.filter((c3) => c3.track === id && c3.kind === "midi");
+  const beatsPerBar = () => ctx2.dispatcher.project.transport.beatsPerBar;
+  function clipIn(id, block) {
+    const clips = clipsOf(id);
+    if (!block) return clips.length === 1 ? clips[0] : null;
+    const end = block.startBeat + block.lengthBeats;
+    const here = clips.filter((c3) => c3.startBeat < end - NEAR4 && c3.startBeat + c3.lengthBeats > block.startBeat + NEAR4);
+    if (here.length === 0) return { id: null, kind: "midi", startBeat: block.startBeat, lengthBeats: block.lengthBeats, notes: [] };
+    const [clip] = here;
+    return here.length === 1 && Math.abs(clip.startBeat - block.startBeat) < NEAR4 && Math.abs(clip.startBeat + clip.lengthBeats - end) < NEAR4 ? clip : null;
+  }
+  const clipNow = (id) => clipIn(id, blocks3.current());
+  const read = (clip) => stepsOf(clip, { beatsPerBar: beatsPerBar(), layout: open.layout });
+  function offers(id) {
+    const { project } = ctx2.dispatcher;
+    const track = project.track(id);
+    const profile = track?.midiInput && ctx2.dispatcher.engineNode(track.midiInput)?.profile;
+    if (!profile) return null;
+    const drums = profile.roles.some((role) => role.endsWith("/DrumInstrument"));
+    const { key } = project;
+    if (clipsOf(id).length === 0 || !drums && key === null) return null;
+    const clip = clipNow(id);
+    if (!clip) return { part: null };
+    const telling = clip.notes.length > 0 ? clip : clipsOf(id).find((c3) => c3.notes.length > 0) ?? clip;
+    const part = partOf2(telling, { drums, label: track.label, key, beatsPerBar: beatsPerBar() });
+    return { part: part && stepsOf(clip, { beatsPerBar: beatsPerBar(), layout: part.layout(key) }) ? part : null };
+  }
+  function toggle(column, step) {
+    const clip = clipNow(open.track);
+    const { layout } = open;
+    const { step: beats2 } = read(clip);
+    const notes = toggleStep(clip, { column, step, beats: beats2, layout });
+    const result = ctx2.history.edit(`notes ${open.track} ${blocks3.current()?.id} ${column} ${step}`, `Change the ${open.part.words}`, (d) => d.apply(everywhere(notes)));
+    if (!result.ok) {
+      log2(result.message, "error");
+      return;
+    }
+    const { pitches, together } = layout.columns[column];
+    if (!ctx2.transport.playing() && read(clipNow(open.track)).on.has(`${column}:${step}`)) hear(together ? pitches : pitches.slice(0, 1));
+  }
+  function onSurprise() {
+    const clip = clipNow(open.track);
+    const bar = beatsPerBar();
+    const all = read(clip).bars * bar;
+    const phrase = Math.min(all, BARS * bar);
+    const found = surprise(open.part, ctx2.dispatcher.project.key, phrase, clip.notes.filter((n2) => n2.startBeat < phrase), random);
+    const notes = [];
+    for (let at = 0; at < all; at += phrase) notes.push(...found.filter((n2) => at + n2.startBeat < all).map((n2) => ({ ...n2, startBeat: at + n2.startBeat })));
+    const result = ctx2.history.edit(`surprise ${++surprises}`, "Surprise me", (d) => d.apply(everywhere(notes)));
+    if (!result.ok) {
+      log2(result.message, "error");
+      return;
+    }
+    if (!ctx2.transport.playing()) ctx2.transport.play().catch((error2) => log2(error2.message, "error"));
+  }
+  function everywhere(notes) {
+    const block = blocks3.current();
+    const each = block ? blocks3.read().filter((b) => block.same.includes(b.id)) : [null];
+    return each.map((b) => {
+      const clip = clipIn(open.track, b);
+      return clip.id === null ? { op: "addClip", track: open.track, kind: "midi", startBeat: clip.startBeat, lengthBeats: clip.lengthBeats, notes } : { op: "setClipNotes", id: clip.id, notes };
+    });
+  }
+  function hear(pitches) {
+    const { currentTime, sampleRate } = ctx2.engine.context;
+    const frame = (seconds) => Math.round((currentTime + 0.05 + seconds) * sampleRate);
+    ctx2.dispatcher.sendEvents(ctx2.dispatcher.project.track(open.track).midiInput, [
+      ...pitches.map((pitch) => ({ frame: frame(0), bytes: Uint8Array.from([144, pitch, 100]) })),
+      ...pitches.map((pitch) => ({ frame: frame(HEAR_SECONDS), bytes: Uint8Array.from([128, pitch, 0]) }))
+    ]);
+  }
+  function update() {
+    const steps = read(clipNow(open.track));
+    open.layout = { ...open.layout, step: Math.min(open.layout.step, steps.step) };
+    grid2.draw(steps, open.layout.columns);
+  }
+  function missing() {
+    const { project } = ctx2.dispatcher;
+    if (project.key === null) return [];
+    const here = project.tracks.map((t) => offers(t.id)?.part?.name ?? t.label);
+    return PARTS2.filter((part) => !here.includes(part.name));
+  }
+  async function add(part) {
+    await ctx2.history.finish();
+    const { project } = ctx2.dispatcher;
+    const { key } = project;
+    const bar = beatsPerBar();
+    const ends2 = project.arrangementClips.map((c3) => c3.startBeat + c3.lengthBeats);
+    const pattern = BARS * bar;
+    const all = { startBeat: 0, lengthBeats: Math.ceil(Math.max(pattern, ...ends2) / bar) * bar, loopBeats: pattern };
+    const places = blocks3.read()?.map(({ startBeat, lengthBeats }) => ({ startBeat, lengthBeats, ...lengthBeats > pattern ? { loopBeats: pattern } : {} })) ?? [all];
+    return ctx2.dispatcher.grouped(async (d) => {
+      const loaded = await d.addPlugin(new URL(`plugins/${part.plugin}/`, document2.baseURI).href, {});
+      if (!loaded.ok) throw new Error(loaded.message);
+      const { trackId, nodeId: nodeId2 } = loaded;
+      const result = d.apply([
+        { op: "setTrack", id: trackId, label: part.name },
+        { op: "setTrackChannel", track: trackId, gain: part.gain },
+        ...places.map((place) => ({ op: "addClip", track: trackId, kind: "midi", ...place, notes: phraseOf(part, key, Math.min(pattern, place.lengthBeats)) }))
+      ]);
+      if (!result.ok) throw new Error(result.message);
+      for (const [symbol, value2] of Object.entries(part.sounds[0].settings)) {
+        const set = d.setParameter(nodeId2, symbol, value2);
+        if (!set.ok) throw new Error(set.message);
+      }
+      return trackId;
+    }, { label: `Add ${part.name.toLowerCase()}` });
+  }
+  return {
+    element: grid2.element,
+    offers,
+    missing,
+    add,
+    /** Whether the open track, or another, can be shown: the open one for as long as what it has in the block is still a pattern. */
+    has(id) {
+      if (open?.track !== id) return Boolean(offers(id)?.part);
+      const clip = clipsOf(id).length > 0 ? clipNow(id) : null;
+      return clip !== null && read(clip) !== null;
+    },
+    update,
+    show(id, label) {
+      const { part } = offers(id);
+      open = { track: id, part, layout: part.layout(ctx2.dispatcher.project.key) };
+      grid2.show(label);
+      update();
+    },
+    hide() {
+      open = null;
+      grid2.hide();
+    },
+    focus: grid2.focus,
+    /** Where the music is, in beats, or null when it stops. */
+    playhead(beat) {
+      if (open === null) return;
+      const clip = clipNow(open.track);
+      if (clip) grid2.now(beat === null ? null : stepAt(clip, beat, open.layout.step));
+    }
+  };
+}
+
+// src/model/SongBlocks.js
+var NEAR5 = 1e-6;
+var near2 = (a2, b) => Math.abs(a2 - b) < NEAR5;
+var letters = function* () {
+  for (let n2 = 0; ; n2++) yield (n2 >= 26 ? String.fromCharCode(64 + Math.floor(n2 / 26)) : "") + String.fromCharCode(65 + n2 % 26);
+};
+function nextLetter(taken) {
+  for (const letter of letters()) if (!taken.has(letter)) return letter;
+}
+var clipsInside = (project, { startBeat, lengthBeats }) => project.arrangementClips.filter((c3) => c3.startBeat > startBeat - NEAR5 && c3.startBeat + c3.lengthBeats < startBeat + lengthBeats + NEAR5);
+function played(project, block) {
+  const rounded = (n2) => Math.round(n2 / NEAR5);
+  return JSON.stringify(clipsInside(project, block).filter((c3) => c3.kind === "midi").map((c3) => [
+    c3.track,
+    rounded(c3.startBeat - block.startBeat),
+    rounded(c3.lengthBeats),
+    c3.loopBeats ?? null,
+    c3.muted,
+    c3.notes.map((n2) => [rounded(n2.startBeat), rounded(n2.lengthBeats), n2.pitch, n2.velocity, n2.chance ?? 1]),
+    (c3.controllers ?? []).map((e) => [rounded(e.atBeat), e.controller, e.value])
+  ]).sort());
+}
+function readBlocks(project) {
+  const { beatsPerBar, signaturePoints } = project.transport;
+  const regions = [...project.regions].sort((a2, b) => a2.startBeat - b.startBeat);
+  let end = 0;
+  for (const { startBeat, lengthBeats } of regions) {
+    const bars = lengthBeats / beatsPerBar;
+    if (!near2(startBeat, end) || !near2(bars, Math.round(bars)) || Math.round(bars) < 1 || Math.round(bars) > MOST_BARS) return null;
+    end = startBeat + lengthBeats;
+  }
+  if (regions.length === 0 || (signaturePoints ?? []).length > 0) return null;
+  const groups = /* @__PURE__ */ new Map();
+  for (const region of regions) {
+    const key = JSON.stringify([region.label, played(project, region)]);
+    groups.set(key, [...groups.get(key) ?? [], region]);
+  }
+  const taken = new Set(regions.map((r) => r.label).filter(Boolean));
+  const named2 = /* @__PURE__ */ new Set();
+  const found = /* @__PURE__ */ new Map();
+  for (const same4 of groups.values()) {
+    const { label } = same4[0];
+    const letter = label && !named2.has(label) ? label : nextLetter(taken);
+    named2.add(letter);
+    taken.add(letter);
+    for (const { id, startBeat, lengthBeats } of same4) found.set(id, { id, startBeat, lengthBeats, letter, same: same4.map((r) => r.id) });
+  }
+  return regions.map((r) => found.get(r.id));
+}
+var endOf = (project, blocks3) => Math.max(...blocks3.map((b) => b.startBeat + b.lengthBeats), ...project.arrangementClips.filter((c3) => c3.kind === "midi").map((c3) => c3.startBeat + c3.lengthBeats));
+
+// src/ops/BlockEdits.js
+function apply(d, changes) {
+  if (changes.length === 0) return;
+  const result = d.apply(changes);
+  if (!result.ok) throw new Error(result.message);
+}
+function begin(d, id) {
+  if (d.project.clips.some((c3) => c3.locked)) throw new Error("something in this song is locked in the studio, so its blocks stay as they are");
+  const blocks3 = readBlocks(d.project);
+  const index = blocks3?.findIndex((b) => b.id === id) ?? -1;
+  if (index < 0) throw new Error("that block is no longer there");
+  const names = new Map(d.project.regions.map((r) => [r.id, r.label]));
+  apply(d, blocks3.filter((b) => names.get(b.id) !== b.letter).map((b) => ({ op: "setRegion", id: b.id, label: b.letter })));
+  return { blocks: blocks3, index, block: blocks3[index], end: blocks3[index].startBeat + blocks3[index].lengthBeats };
+}
+function cutAt(d, beat) {
+  const across = d.project.arrangementClips.filter((c3) => c3.startBeat < beat && !near2(c3.startBeat, beat) && c3.startBeat + c3.lengthBeats > beat && !near2(c3.startBeat + c3.lengthBeats, beat));
+  for (const { id } of across) apply(d, splitClip(d.project, id, beat, { transport: d.transport() }));
+}
+function shift(d, from, to, by) {
+  const inside2 = (beat) => (beat > from || near2(beat, from)) && beat < to && !near2(beat, to);
+  const { arrangementClips, regions, markers } = d.project;
+  return [
+    ...arrangementClips.filter((c3) => inside2(c3.startBeat)).map((c3) => ({ op: "setClip", id: c3.id, startBeat: c3.startBeat + by })),
+    ...regions.filter((r) => inside2(r.startBeat)).map((r) => ({ op: "setRegion", id: r.id, startBeat: r.startBeat + by })),
+    ...markers.filter((m) => inside2(m.atBeat)).map((m) => ({ op: "setMarker", id: m.id, atBeat: m.atBeat + by }))
+  ];
+}
+function finish(d) {
+  if (d.project.transport.loopEnabled) apply(d, [{ op: "setTransport", loopStart: 0, loopEnd: endOf(d.project, readBlocks(d.project)) }]);
+}
+function copyBlock(d, id, { fresh = false } = {}) {
+  const { blocks: blocks3, block, end } = begin(d, id);
+  const trackIds = d.project.tracks.map((t) => t.id);
+  const area = { fromBeat: block.startBeat, toBeat: end, trackIds };
+  const holds2 = d.project.arrangementClips.some((c3) => c3.startBeat < end && !near2(c3.startBeat, end) && c3.startBeat + c3.lengthBeats > block.startBeat && !near2(c3.startBeat + c3.lengthBeats, block.startBeat));
+  const copied = holds2 ? copyArea(d.project, area, { transport: d.transport() }) : [];
+  cutAt(d, end);
+  apply(d, shift(d, end, Infinity, block.lengthBeats));
+  const made = d.project.nextId("region");
+  const letter = fresh ? nextLetter(new Set(blocks3.map((b) => b.letter))) : block.letter;
+  apply(d, [
+    ...copied.length ? pasteClips(d.project, copied, { startBeat: end }) : [],
+    { op: "addRegion", id: made, startBeat: end, lengthBeats: block.lengthBeats, label: letter }
+  ]);
+  finish(d);
+  return made;
+}
+function removeBlock(d, id) {
+  const { blocks: blocks3, block, end } = begin(d, id);
+  if (blocks3.length === 1) throw new Error("a song has at least one block");
+  const { project } = d;
+  const trackIds = project.tracks.map((t) => t.id);
+  const clips = project.arrangementClips.some((c3) => c3.startBeat + c3.lengthBeats > block.startBeat && !near2(c3.startBeat + c3.lengthBeats, block.startBeat));
+  if (clips) apply(d, closeArea(project, { fromBeat: block.startBeat, toBeat: end, trackIds }, { transport: d.transport() }));
+  apply(d, [
+    { op: "removeRegion", id },
+    ...shift(d, end, Infinity, -block.lengthBeats).filter((change2) => change2.op !== "setClip" && change2.id !== id)
+  ]);
+  finish(d);
+}
+function moveBlock(d, id, by) {
+  const { blocks: blocks3, index } = begin(d, id);
+  const [first3, second] = by > 0 ? [blocks3[index], blocks3[index + 1]] : [blocks3[index - 1], blocks3[index]];
+  if (!first3 || !second) throw new Error("there is no block on that side");
+  const end = second.startBeat + second.lengthBeats;
+  for (const beat of [first3.startBeat, second.startBeat, end]) cutAt(d, beat);
+  apply(d, [...shift(d, first3.startBeat, second.startBeat, second.lengthBeats), ...shift(d, second.startBeat, end, -first3.lengthBeats)]);
+}
+
+// src/ui/BlockRow.js
+function createBlockRow(document2, { onChoose, onDo }) {
+  const element = document2.createElement("div");
+  element.className = "blocks";
+  const list = document2.createElement("ol");
+  const actions = document2.createElement("div");
+  actions.className = "block-actions";
+  actions.setAttribute("role", "group");
+  const press = (id, words, run) => {
+    const b = document2.createElement("button");
+    b.type = "button";
+    b.id = id;
+    b.textContent = words;
+    b.addEventListener("click", run);
+    return b;
+  };
+  let chosen = null;
+  const buttons = Object.fromEntries([["again", "Same again"], ["copy", "Copy to change"], ["left", "Move left"], ["right", "Move right"], ["remove", "Take out"]].map(([what, words]) => [what, press(`block-${what}`, words, () => onDo(what, chosen))]));
+  actions.append(...Object.values(buttons));
+  element.append(list, actions);
+  let lit = null;
+  const nth = (i2) => list.children[i2]?.firstChild;
+  return {
+    element,
+    /** `blocks` as readBlocks gives them, and the id of the chosen one. */
+    draw(blocks3, id) {
+      chosen = id;
+      while (list.children.length > blocks3.length) list.lastChild.remove();
+      while (list.children.length < blocks3.length) {
+        const li = document2.createElement("li");
+        const b = press("", "", () => onChoose(b.dataset.block));
+        li.append(b);
+        list.append(li);
+      }
+      blocks3.forEach((block, i2) => {
+        const b = nth(i2);
+        b.dataset.block = block.id;
+        b.id = `block-at-${i2 + 1}`;
+        b.textContent = block.letter;
+        b.setAttribute("aria-pressed", String(block.id === id));
+        b.setAttribute("aria-label", `${block.letter}, block ${i2 + 1} of ${blocks3.length}`);
+      });
+      const at = blocks3.findIndex((b) => b.id === id);
+      actions.setAttribute("aria-label", `What to do with block ${at + 1}, ${blocks3[at].letter}`);
+      const focused = Object.values(buttons).find((b) => b === document2.activeElement);
+      buttons.left.hidden = at === 0;
+      buttons.right.hidden = at === blocks3.length - 1;
+      buttons.remove.hidden = blocks3.length === 1;
+      if (focused?.hidden) nth(at).focus();
+    },
+    /** Mark the block that is playing, by its place, or none for null. */
+    now(index) {
+      if (lit === index) return;
+      for (const [i2, on] of [[lit, false], [index, true]]) if (i2 !== null) nth(i2)?.classList.toggle("now", on);
+      lit = index;
+    }
+  };
+}
+
+// web/app/Blocks.js
+var WORK = {
+  again: ["Same again", (d, id) => copyBlock(d, id)],
+  copy: ["Copy a block", (d, id) => copyBlock(d, id, { fresh: true })],
+  left: ["Move a block", (d, id) => moveBlock(d, id, -1)],
+  right: ["Move a block", (d, id) => moveBlock(d, id, 1)],
+  remove: ["Take out a block", (d, id) => removeBlock(d, id)]
+};
+var sameLoop = (a2, b) => a2 !== null && b !== null && a2.enabled === b.enabled && a2.start === b.start && a2.end === b.end;
+function createBlocks(ctx2, { onChoose, busy }) {
+  const { document: document2, $: $2, log: log2 } = ctx2;
+  let chosen = null;
+  let place = 0;
+  let working = false;
+  let heard = "song";
+  let round2 = null;
+  let beatNow = null;
+  const row = createBlockRow(document2, { onChoose: choose, onDo: (what, id) => act(what, id).catch((error2) => log2(error2.message, "error")) });
+  $2("blocks-mount").append(row.element);
+  let last = { project: null, revision: null, blocks: null };
+  function read() {
+    const { project } = ctx2.dispatcher;
+    if (last.project !== project || last.revision !== project.revision) last = { project, revision: project.revision, blocks: readBlocks(project) };
+    return last.blocks;
+  }
+  const current2 = () => read()?.find((b) => b.id === chosen) ?? null;
+  function draw2() {
+    if (working) return;
+    const blocks3 = read();
+    $2("blocks").hidden = blocks3 === null;
+    if (blocks3 === null) {
+      follow();
+      return;
+    }
+    if (!blocks3.some((b) => b.id === chosen)) chosen = blocks3[Math.min(place, blocks3.length - 1)].id;
+    place = blocks3.findIndex((b) => b.id === chosen);
+    row.draw(blocks3, chosen);
+    follow();
+  }
+  function choose(id) {
+    chosen = id;
+    onChoose();
+    if (busy() === null) ctx2.transport.seek(current2().startBeat);
+  }
+  async function act(what, id) {
+    const reason = busy();
+    if (reason) throw new Error(reason);
+    if (working) return;
+    working = true;
+    try {
+      await ctx2.history.finish();
+      const [label, work] = WORK[what];
+      chosen = await ctx2.dispatcher.grouped(async (d) => work(d, id), { label }) ?? id;
+    } finally {
+      working = false;
+    }
+    onChoose();
+  }
+  function wanted() {
+    const block = heard === "song" ? null : current2();
+    if (!block) return null;
+    return { start: block.startBeat, end: block.startBeat + block.lengthBeats, enabled: heard === "chosen" };
+  }
+  function follow() {
+    ctx2.dispatcher.setLoopNow(wanted());
+    const { loop } = ctx2.dispatcher.transport();
+    if (sameLoop(loop, round2)) return;
+    const known = round2 !== null;
+    round2 = loop;
+    if (!known || beatNow === null || !ctx2.transport.playing()) return;
+    const inside2 = !loop.enabled || beatNow >= loop.start && beatNow < loop.end;
+    ctx2.transport.seek(inside2 ? beatNow : loop.start);
+  }
+  function hear(what) {
+    heard = what;
+    follow();
+  }
+  return {
+    draw: draw2,
+    read,
+    current: current2,
+    /** Only the chosen block comes round, while its notes are being written. */
+    hearChosen: () => hear("chosen"),
+    /** Nothing comes round, for a recording: sung over the end, it would be laid over the beginning. Stopped, it begins at the chosen block. */
+    hearOnce() {
+      hear("once");
+      const block = current2();
+      if (block && !ctx2.transport.playing()) ctx2.transport.seek(block.startBeat);
+    },
+    hearSong: () => hear("song"),
+    /** A different song: begin at its first block, with nothing left of what was heard of the last. */
+    reset() {
+      chosen = null;
+      place = 0;
+      heard = "song";
+      round2 = null;
+    },
+    playhead(beat) {
+      if (beat === null) beatNow = null;
+      else if (sameLoop(ctx2.dispatcher.transport().loop, round2)) beatNow = beat;
+      const blocks3 = beat === null || !ctx2.dispatcher ? null : read();
+      const at = blocks3?.findIndex((b) => beat >= b.startBeat && beat < b.startBeat + b.lengthBeats) ?? -1;
+      row.now(at < 0 ? null : at);
+    }
+  };
+}
+
+// web/app/PartSounds.js
+var NEAR6 = 1e-6;
+function createPartSounds(ctx2, { beats: beats2 }) {
+  function instrument(trackId) {
+    const { project } = ctx2.dispatcher;
+    const part = beats2.offers(trackId)?.part;
+    const node = project.node(project.track(trackId)?.midiInput);
+    if (!part || !node || !new URL(node.pluginIri).pathname.endsWith(`/plugins/${part.plugin}/`)) return null;
+    const { ports } = ctx2.dispatcher.engineNode(node.id).profile;
+    return { part, node, usual: (symbol) => ports.find((port) => port.symbol === symbol).defaultValue };
+  }
+  return {
+    /** `[{ name, on }]` for a track, or none. */
+    offers(trackId) {
+      const found = instrument(trackId);
+      if (!found) return [];
+      const { part, node, usual } = found;
+      return part.sounds.map((sound) => ({
+        name: sound.name,
+        on: Object.entries(soundSettings(part, sound, usual)).every(([symbol, value2]) => Math.abs((node.settings.get(symbol) ?? usual(symbol)) - value2) < NEAR6)
+      }));
+    },
+    /** One step to undo, and heard at once. */
+    choose(trackId, name) {
+      const { part, node, usual } = instrument(trackId);
+      const settings = soundSettings(part, part.sounds.find((sound) => sound.name === name), usual);
+      const refused3 = ctx2.history.edit(`sound ${trackId} ${name}`, `${part.name}: ${name}`, (d) => Object.entries(settings).map(([symbol, value2]) => d.setParameter(node.id, symbol, value2)).find((result) => !result.ok));
+      if (refused3) {
+        ctx2.log(refused3.message, "error");
+        return;
+      }
+      if (!ctx2.transport.playing()) ctx2.transport.play().catch((error2) => ctx2.log(error2.message, "error"));
+    }
+  };
+}
+
+// src/model/KeyChange.js
+var playable = (pitch) => pitch > 127 ? playable(pitch - 12) : pitch < 0 ? playable(pitch + 12) : pitch;
+function describeKeyChange(project, to, tuned) {
+  const { key: from } = project;
+  if (from === null) throw new Error("this song does not say what key it is in");
+  const clips = project.clips.filter((c3) => c3.kind === "midi" && c3.notes.length > 0 && tuned(c3.track));
+  if (clips.some((c3) => c3.locked)) throw new Error("something in this song is locked in the studio, so it stays in its key");
+  const by = to.root - from.root;
+  return [
+    { op: "setKey", key: to },
+    ...clips.map((clip) => {
+      const part = partOf2(clip, { drums: false, label: project.track(clip.track).label, key: from, beatsPerBar: project.transport.beatsPerBar });
+      const [was, now] = part ? [part.layout(from).columns, part.layout(to).columns] : [[], []];
+      const pitchOf = (note) => {
+        const column = columnOf(clip.notes, was, note);
+        return column < 0 ? playable(note.pitch + by) : now[column].pitches[was[column].pitches.indexOf(note.pitch)];
+      };
+      return { op: "setClipNotes", id: clip.id, notes: clip.notes.map((note) => ({ ...note, pitch: pitchOf(note) })) };
+    })
+  ];
+}
+
+// web/app/SongKey.js
+function createSongKey(ctx2) {
+  const { document: document2, $: $2, log: log2 } = ctx2;
+  const root = $2("key-root");
+  const moods = { major: $2("key-major"), minor: $2("key-minor") };
+  root.append(...KEY_NAMES.map((name, i2) => {
+    const option = document2.createElement("option");
+    option.value = String(i2);
+    option.textContent = name;
+    return option;
+  }));
+  function tuned(trackId) {
+    const input = ctx2.dispatcher.project.track(trackId).midiInput;
+    const profile = input && ctx2.dispatcher.engineNode(input)?.profile;
+    return Boolean(profile) && !profile.roles.some((role) => role.endsWith("/DrumInstrument"));
+  }
+  function change2(key) {
+    const { project } = ctx2.dispatcher;
+    try {
+      const changes = describeKeyChange(project, key, tuned);
+      const result = ctx2.history.edit(`key ${key.root} ${key.scale}`, "Change the key", (d) => d.apply(changes));
+      if (!result.ok) throw new Error(result.message);
+      if (project.clips.some((c3) => c3.kind === "audio")) log2("The instruments are in another key. Your recording stays as you made it.");
+    } catch (error2) {
+      log2(error2.message, "error");
+      draw2();
+    }
+  }
+  function draw2() {
+    const { key } = ctx2.dispatcher.project;
+    $2("key").hidden = key === null;
+    if (key === null) return;
+    [...root.options].find((option) => option.value === String(key.root)).selected = true;
+    for (const [kind, button] of Object.entries(moods)) button.setAttribute("aria-pressed", String(kindOf3(key) === kind));
+  }
+  root.addEventListener("change", () => change2({ root: Number(root.value), scale: ctx2.dispatcher.project.key.scale }));
+  for (const [kind, button] of Object.entries(moods)) {
+    button.addEventListener("click", () => {
+      const { key } = ctx2.dispatcher.project;
+      if (kindOf3(key) !== kind) change2({ root: key.root, scale: kind });
+    });
+  }
+  return { draw: draw2 };
 }
 
 // src/reel/Clock.js
@@ -39869,9 +41505,9 @@ var ReelClock = class {
     return this.#add({ kind: "at", beat, fn, since });
   }
   /** Fire `fn` at every multiple of `beats`, starting at beat 0. Returns a cancel. Takes `since` as `at` does. */
-  every(beats, fn, { since = null } = {}) {
-    if (!(beats > 0)) throw new Error("every needs a length above zero");
-    return this.#add({ kind: "every", beats, fn, since });
+  every(beats2, fn, { since = null } = {}) {
+    if (!(beats2 > 0)) throw new Error("every needs a length above zero");
+    return this.#add({ kind: "every", beats: beats2, fn, since });
   }
   #add(job) {
     job.live = true;
@@ -40357,8 +41993,8 @@ function nearest(word, candidates, count2 = 3) {
   return [...candidates].sort((x, y) => distance(word, x) - distance(word, y)).slice(0, count2);
 }
 var hint2 = (word, candidates) => {
-  const near2 = nearest(word, candidates);
-  return near2.length ? `; nearest: ${near2.join(", ")}` : "";
+  const near3 = nearest(word, candidates);
+  return near3.length ? `; nearest: ${near3.join(", ")}` : "";
 };
 async function plan(statements, context) {
   const { beatsPerBar, existing = /* @__PURE__ */ new Map(), resolvePlugin } = context;
@@ -40439,7 +42075,7 @@ async function plan(statements, context) {
     }
     return { unit: port.unit ?? null, factor: factor2, minimum, maximum };
   };
-  const beatOf = (pos) => (pos.bar - 1) * beatsPerBar + (pos.beat - 1);
+  const beatOf2 = (pos) => (pos.bar - 1) * beatsPerBar + (pos.beat - 1);
   const lengthBeats = (length) => length.unit === "bars" ? length.n * beatsPerBar : length.n;
   const action2 = (a2, when, line2) => {
     if (a2.type === "launch" || a2.type === "stop") {
@@ -40514,7 +42150,7 @@ async function plan(statements, context) {
         action2(s, { kind: "now" }, s.line);
         break;
       case "at":
-        action2(s.body, { kind: "at", beat: beatOf(s.pos) }, s.line);
+        action2(s.body, { kind: "at", beat: beatOf2(s.pos) }, s.line);
         break;
       case "every":
         action2(s.body, { kind: "every", beats: lengthBeats(s.length) }, s.line);
@@ -40656,13 +42292,13 @@ function createRunner({ tools, scheduler, session, beatsPerBar, currentBeat = ()
         report(l.line, error2.message);
       }
     }
-    for (const load of plan2.loads) {
-      const result = await tools[SCRIPTABLE.load]({ iri: load.iri });
+    for (const load2 of plan2.loads) {
+      const result = await tools[SCRIPTABLE.load]({ iri: load2.iri });
       if (!result.ok) {
-        report(load.line, `cannot load ${load.name}: ${result.error}`);
+        report(load2.line, `cannot load ${load2.name}: ${result.error}`);
         continue;
       }
-      session.names.set(load.name, result.nodeId);
+      session.names.set(load2.name, result.nodeId);
     }
     const idOf2 = (name, line2) => {
       const id = session.names.get(name);
@@ -41603,12 +43239,12 @@ function selectorOf(selector, prefix, problems) {
     problems.push(`${selector}: a pseudo-element is refused`);
     return null;
   }
-  const parts = selector.trim().split(/\s*>\s*|\s+/).filter(Boolean);
-  if (parts.length > 4) {
+  const parts2 = selector.trim().split(/\s*>\s*|\s+/).filter(Boolean);
+  if (parts2.length > 4) {
     problems.push(`${selector}: more than four compound parts`);
     return null;
   }
-  for (const part of parts) {
+  for (const part of parts2) {
     const type = part.match(/^[a-z][a-z0-9]*/)?.[0];
     if (COMPOUND.test(part) && (!type || ELEMENTS2.has(type))) continue;
     problems.push(`${selector}: ${part} is not an allowed selector`);
@@ -41694,7 +43330,7 @@ function where(el) {
   }
   return path.join(" > ") || "body";
 }
-function kindOf3(el) {
+function kindOf4(el) {
   const tag = el.tagName.toLowerCase();
   if (tag === "select") return "select";
   if (tag === "button") return "button";
@@ -41744,7 +43380,7 @@ function checkHtmlSkin(doc, ports, { prefix = "" } = {}) {
         continue;
       }
       if (attribute === "data-param") {
-        const kind = kindOf3(el);
+        const kind = kindOf4(el);
         if (KIND[kind] && KIND[kind] !== port.widget) omitted.push({ element: at, reason: `a ${kind} cannot set ${symbol}, which is a ${port.widget}` });
       }
     }
@@ -41791,7 +43427,7 @@ function buildHtmlSkin(doc, profile, { document: document2, prefix, size = 0 }) 
       if (dropped.has(at)) for (const a2 of BOUND) made.removeAttribute(a2);
       into.append(made);
       const symbol = child.getAttribute("data-param");
-      if (symbol !== null && bySymbol.has(symbol)) controls.push({ element: made, port: bySymbol.get(symbol), kind: kindOf3(child) });
+      if (symbol !== null && bySymbol.has(symbol)) controls.push({ element: made, port: bySymbol.get(symbol), kind: kindOf4(child) });
       if (child.hasAttribute("data-param-text") && !dropped.has(at)) texts.push({ element: made, symbol: child.getAttribute("data-param-text") });
       if (child.hasAttribute("data-param-name") && !dropped.has(at)) names.push({ element: made, symbol: child.getAttribute("data-param-name") });
       if (child.hasAttribute("data-param-help")) help.push(made);
@@ -41849,7 +43485,7 @@ function readSkin(dataset2) {
     controls
   };
 }
-function stepsOf(port) {
+function stepsOf2(port) {
   if (port.toggled) return 2;
   if (port.scalePoints.length > 0) return port.scalePoints.length;
   const span = port.maximum - port.minimum;
@@ -41896,7 +43532,7 @@ function checkSkin(skin, artwork, ports) {
       }
     }
     if (control.kind === "selector") {
-      const steps = stepsOf(port);
+      const steps = stepsOf2(port);
       const children = artwork.ids.get(control.element);
       if (steps === null) {
         refuse(`port "${port.symbol}" has no whole number of steps to choose between`);
@@ -42032,7 +43668,7 @@ function facePoint(fraction, radius) {
   const radians = (START_DEGREES + SWEEP_DEGREES * fraction) * Math.PI / 180;
   return [round(CENTRE + radius * Math.cos(radians)), round(CENTRE + radius * Math.sin(radians))];
 }
-function createDial(document2, port, id, { input: adopted = null, begin = null, end = null } = {}) {
+function createDial(document2, port, id, { input: adopted = null, begin: begin2 = null, end = null } = {}) {
   const element = document2.createElement("div");
   element.className = "dial";
   const input = adopted ?? document2.createElement("input");
@@ -42080,7 +43716,7 @@ function createDial(document2, port, id, { input: adopted = null, begin = null, 
     pointer.setAttribute("x2", String(x));
     pointer.setAttribute("y2", String(y));
   }
-  attachDrag(element, input, log2 ? { minimum: 0, maximum: 1 } : port, { begin, end });
+  attachDrag(element, input, log2 ? { minimum: 0, maximum: 1 } : port, { begin: begin2, end });
   const read = () => log2 ? fromPosition(Number(input.value)) : Number(input.value);
   const write = (value3) => {
     input.value = String(log2 ? toPosition(value3) : value3);
@@ -42094,7 +43730,7 @@ function setSweep(circle, from, to) {
   circle.setAttribute("stroke-dasharray", `${round((high - low) * sweep)} ${round(CIRCUMFERENCE)}`);
   circle.setAttribute("stroke-dashoffset", String(round(-low * sweep)));
 }
-function attachDrag(element, input, port, { begin = null, end: finished2 = null } = {}) {
+function attachDrag(element, input, port, { begin: begin2 = null, end: finished3 = null } = {}) {
   const span = port.maximum - port.minimum;
   const owner = element.ownerDocument;
   const Event = owner.defaultView?.Event;
@@ -42112,7 +43748,7 @@ function attachDrag(element, input, port, { begin = null, end: finished2 = null 
   const end = () => {
     if (!dragging) return;
     dragging = null;
-    finished2?.();
+    finished3?.();
     owner.removeEventListener("pointermove", move);
     owner.removeEventListener("pointerup", end);
     owner.removeEventListener("pointercancel", end);
@@ -42120,7 +43756,7 @@ function attachDrag(element, input, port, { begin = null, end: finished2 = null 
   element.addEventListener("pointerdown", (event) => {
     if (event.button !== void 0 && event.button !== 0) return;
     dragging = { y: event.clientY, from: Number(input.value) };
-    begin?.();
+    begin2?.();
     input.focus?.();
     event.preventDefault?.();
     owner.addEventListener("pointermove", move);
@@ -42163,10 +43799,10 @@ var spokenValue = (port, value2) => {
 var CRAMPED_OVERLAP = 0.25;
 var MIN_TARGET = 44;
 function overlapFraction(a2, b) {
-  const w = Math.min(a2.right, b.right) - Math.max(a2.left, b.left);
+  const w2 = Math.min(a2.right, b.right) - Math.max(a2.left, b.left);
   const h2 = Math.min(a2.bottom, b.bottom) - Math.max(a2.top, b.top);
-  if (w <= 0 || h2 <= 0) return 0;
-  return w * h2 / Math.min(a2.width * a2.height, b.width * b.height);
+  if (w2 <= 0 || h2 <= 0) return 0;
+  return w2 * h2 / Math.min(a2.width * a2.height, b.width * b.height);
 }
 function contentWidth(element) {
   const view = element?.ownerDocument?.defaultView;
@@ -42304,11 +43940,11 @@ function createSkinPanel(document2, skin, onChange, { scope, measure: measure2 =
       });
       const [off, on] = [...element.children];
       render(port.symbol, (v) => {
-        const isOn = v >= 0.5;
-        input.checked = isOn;
-        input.setAttribute("aria-checked", String(isOn));
-        off.setAttribute("display", isOn ? "none" : "inline");
-        on.setAttribute("display", isOn ? "inline" : "none");
+        const isOn2 = v >= 0.5;
+        input.checked = isOn2;
+        input.setAttribute("aria-checked", String(isOn2));
+        off.setAttribute("display", isOn2 ? "none" : "inline");
+        on.setAttribute("display", isOn2 ? "inline" : "none");
       });
     } else if (control.kind === "selector") {
       const steps = port.scalePoints.length > 0 ? port.scalePoints.map((p) => p.value) : null;
@@ -42332,7 +43968,7 @@ function createSkinPanel(document2, skin, onChange, { scope, measure: measure2 =
       render(port.symbol, (v) => {
         const index = Math.max(0, steps ? steps.indexOf(v) : Math.round(v - port.minimum));
         input.value = String(index);
-        groups.forEach((g, i2) => g.setAttribute("display", i2 === index ? "inline" : "none"));
+        groups.forEach((g2, i2) => g2.setAttribute("display", i2 === index ? "inline" : "none"));
         input.setAttribute("aria-valuetext", port.scalePoints?.[index]?.label ?? String(valueOf(index)));
       });
     }
@@ -42361,11 +43997,11 @@ function createSkinPanel(document2, skin, onChange, { scope, measure: measure2 =
       if (!(width > 0) || known.length === 0) return;
       const scale = width / vw;
       const padded = known.map((h2) => {
-        const w = Math.max(MIN_TARGET, h2.width * scale);
+        const w2 = Math.max(MIN_TARGET, h2.width * scale);
         const t = Math.max(MIN_TARGET, h2.height * scale);
         const x = h2.x * scale;
         const y = h2.y * scale;
-        return { left: x - w / 2, right: x + w / 2, top: y - t / 2, bottom: y + t / 2, width: w, height: t };
+        return { left: x - w2 / 2, right: x + w2 / 2, top: y - t / 2, bottom: y + t / 2, width: w2, height: t };
       });
       cramped = padded.some((a2, i2) => padded.slice(i2 + 1).some((c3) => overlapFraction(a2, c3) > CRAMPED_OVERLAP));
       for (const fn of listeners) fn(cramped);
@@ -42760,10 +44396,10 @@ function textControl(document2, key, asset, id, onLoadAsset, registry) {
   hint3.id = `${id}-hint`;
   hint3.className = "control-hint";
   area.setAttribute("aria-describedby", hint3.id);
-  const apply = document2.createElement("button");
-  apply.type = "button";
-  apply.textContent = "Apply";
-  apply.style.cssText = "min-height:44px;min-width:44px";
+  const apply2 = document2.createElement("button");
+  apply2.type = "button";
+  apply2.textContent = "Apply";
+  apply2.style.cssText = "min-height:44px;min-width:44px";
   const status = document2.createElement("span");
   status.setAttribute("role", "status");
   status.className = "control-status";
@@ -42789,7 +44425,7 @@ function textControl(document2, key, asset, id, onLoadAsset, registry) {
     loaded = text;
     status.textContent = "Applied.";
   };
-  apply.addEventListener("click", () => {
+  apply2.addEventListener("click", () => {
     send();
   });
   area.addEventListener("keydown", (event) => {
@@ -42810,7 +44446,7 @@ function textControl(document2, key, asset, id, onLoadAsset, registry) {
     }
   });
   count2();
-  row.append(label, area, hint3, apply, status);
+  row.append(label, area, hint3, apply2, status);
   return row;
 }
 
@@ -43018,7 +44654,7 @@ function createPanel(document2, profile, onChange, onLoadAsset, { scope = profil
     const groups = [];
     for (const port of ports) {
       if (port.group == null) continue;
-      const group = groups.find((g) => g.label === port.group);
+      const group = groups.find((g2) => g2.label === port.group);
       if (group) group.ports.push(port);
       else groups.push({ label: port.group, ports: [port] });
     }
@@ -43102,9 +44738,102 @@ function decibels(gain) {
   return `${db2 > 0 ? "+" : ""}${db2.toFixed(1)}`;
 }
 
+// src/ui/Icons.js
+var SVG_NS3 = "http://www.w3.org/2000/svg";
+var ICONS = Object.freeze({
+  play: "M8 5v14l11-7z",
+  stop: "M6 6h12v12H6z",
+  rewind: "M11 18V6l-8.5 6 8.5 6zm.5-6l8.5 6V6l-8.5 6z",
+  record: "M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12z",
+  loop: "M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z",
+  undo: "M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z",
+  redo: "M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.05-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z",
+  save: "M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z",
+  open: "M20 6h-8l-2-2H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm0 12H4V8h16v10z",
+  zoomIn: "M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm2.5-4h-2v2H9v-2H7V9h2V7h1v2h2v1z",
+  zoomOut: "M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM7 9h5v1H7z",
+  // A dashed box over two lanes.
+  razor: "M4 4h4v2H6v3H4zM10 4h4v2h-4zM16 4h4v5h-2V6h-2zM4 15h2v3h2v2H4zM18 15h2v5h-4v-2h2zM10 18h4v2h-4zM2 11h20v2H2z",
+  split: "M11 3h2v18h-2zM3 8l5 4-5 4zM21 8l-5 4 5 4z",
+  trimStart: "M4 4h2v16H4zM8 9h12v6H8z",
+  trimEnd: "M18 4h2v16h-2zM4 9h12v6H4z",
+  duplicate: "M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-1 9h-4v4h-2v-4H9V9h4V5h2v4h4v2z",
+  mute: "M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.796 8.796 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z",
+  unmute: "M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z",
+  lock: "M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z",
+  unlock: "M12 17c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6-9h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6h1.9c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm0 12H6V10h12v10z",
+  copy: "M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z",
+  cut: "M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64zM6 8c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm0 12c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm6-7.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5.5.22.5.5-.22.5-.5.5zM19 3l-6 6 2 2 7-7V3z",
+  paste: "M19 2h-4.18C14.4.84 13.3 0 12 0c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm7 18H5V4h2v3h10V4h2v16z",
+  bypass: "M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z",
+  earlier: "M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z",
+  replace: "M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z",
+  later: "M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z",
+  audioFiles: "M3 10h2v4H3zM7 6h2v12H7zM11 3h2v18h-2zM15 7h2v10h-2zM19 10h2v4h-2z",
+  several: "M5 4h4v6h3l-5 5-5-5h3V4zm10 0h4v6h3l-5 5-5-5h3V4zM2 18h20v2H2v-2z",
+  stems: "M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z",
+  visuals: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm0-13a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z",
+  download: "M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z",
+  browser: "M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z",
+  find: "M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z",
+  keys: "M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z",
+  panic: "M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z",
+  tap: "M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z",
+  click: "M9.5 2h5l4.5 20H5L9.5 2zm2.4 2L8.2 20h7.6L12.1 4zM11 8h2v8h-2z",
+  midiIn: "M4 5h16v14H4V5zm2 2v10h2.2v-4H9V7H6zm4.2 0v6H11v4h2v-4h.8V7h-3.6zm5 0v6h.8v4h2V7h-2.8z",
+  // The parts of a song on the simple page: a drum with its sticks, a low wave, three notes together and one note.
+  partDrums: "M3.4 2.2l1.2-1.4 6 5.2H9zM20.6 2.2l-1.2-1.4-6 5.2H15zM12 7c-5 0-9 1.3-9 3v8c0 1.7 4 3 9 3s9-1.3 9-3v-8c0-1.7-4-3-9-3zm0 4.2c-3.7 0-6.2-.8-6.9-1.2.7-.4 3.2-1.2 6.9-1.2s6.2.8 6.9 1.2c-.7.4-3.2 1.2-6.9 1.2z",
+  partBass: "M2 13c0-4 2-7 5-7s4.500 3 5 6 1.500 4 3 4 3-1.700 3-5h4c0 5-3 9-7 9s-5.700-3-6.500-7C8 11 7.700 10 7 10s-1 1-1 3z",
+  partChords: "M4 4h16v4H4zM4 10h16v4H4zM4 16h16v4H4z",
+  partTune: "M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z",
+  mic: "M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z",
+  midiExport: "M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z",
+  midiImport: "M14 10H2v2h12v-2zm0-4H2v2h12V6zm4 8v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 16h8v-2H2v2z",
+  recordMidi: "M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0-5C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8z",
+  fit: "M3 5h2v14H3zm16 0h2v14h-2zM7 12l3-3v2h4V9l3 3-3 3v-2h-4v2z",
+  addTrack: "M2 7h12v10H2zm16 1h2v3h3v2h-3v3h-2v-3h-3v-2h3z",
+  loops: "M20 2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 5h-3v5.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1 2.5-2.5c.57 0 1.08.19 1.5.51V5h4v2zM4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6z",
+  marker: "M14.4 6L14 4H5v17h2v-7h5.6l.4 2h7V6z",
+  region: "M2 5h20v5H2zm0 0h2v14H2zm18 0h2v14h-2z",
+  follow: "M11 3h2v18h-2zm4 5l5 4-5 4zM3 11h6v2H3z",
+  routing: "M17 16l-4-4V8.82C14.16 8.4 15 7.3 15 6c0-1.66-1.34-3-3-3S9 4.34 9 6c0 1.3.84 2.4 2 2.82V12l-4 4H3v5h5v-3.05l4-4.2 4 4.2V21h5v-5h-4z",
+  addLane: "M3 17l5-6 4 4 5-7 1.6 1.2-6.4 8.8-4-4-3.7 4.4zM19 2h2v3h3v2h-3v3h-2V7h-3V5h3z",
+  semitoneUp: "M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z",
+  semitoneDown: "M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z",
+  octaveUp: "M7.41 18.41L12 13.83l4.59 4.58L18 17l-6-6-6 6zm0-6L12 7.83l4.59 4.58L18 11l-6-6-6 6z",
+  octaveDown: "M7.41 5.59L12 10.17l4.59-4.58L18 7l-6 6-6-6zm0 6L12 16.17l4.59-4.58L18 13l-6 6-6-6z",
+  send: "M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z",
+  endReply: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zM9 9h6v6H9z",
+  delete: "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+});
+function iconElement(document2, name) {
+  const d = ICONS[name];
+  if (!d) throw new Error(`no such icon: ${name}`);
+  const svg = document2.createElementNS(SVG_NS3, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", "22");
+  svg.setAttribute("height", "22");
+  svg.setAttribute("fill", "currentColor");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  svg.setAttribute("class", "icon");
+  const path = document2.createElementNS(SVG_NS3, "path");
+  path.setAttribute("d", d);
+  svg.append(path);
+  return svg;
+}
+
 // src/ui/TrackCards.js
-function createTrackCards(document2, { onSwitch, onLevel, onOpen }) {
-  for (const [name, fn] of Object.entries({ onSwitch, onLevel, onOpen })) {
+var PICTURES = { drums: "partDrums", bass: "partBass", chords: "partChords", tune: "partTune", voice: "mic" };
+function partPicture(document2, part) {
+  const picture = document2.createElement("span");
+  picture.className = "part";
+  picture.dataset.part = part;
+  picture.append(iconElement(document2, PICTURES[part]));
+  return picture;
+}
+function createTrackCards(document2, { onSwitch, onLevel, onOpen, onBeat }) {
+  for (const [name, fn] of Object.entries({ onSwitch, onLevel, onOpen, onBeat })) {
     if (typeof fn !== "function") throw new Error(`createTrackCards needs ${name}`);
   }
   const element = document2.createElement("ul");
@@ -43122,7 +44851,8 @@ function createTrackCards(document2, { onSwitch, onLevel, onOpen }) {
     power.className = "switch";
     power.id = `switch-${card.id}`;
     power.addEventListener("click", () => onSwitch(card.id, power.getAttribute("aria-pressed") !== "true"));
-    head.append(title, power);
+    const picture = document2.createElement("span");
+    head.append(picture, title, power);
     const loud = document2.createElement("label");
     loud.className = "loud";
     const loudText = document2.createElement("span");
@@ -43140,8 +44870,16 @@ function createTrackCards(document2, { onSwitch, onLevel, onOpen }) {
     open.className = "card-open";
     open.id = `open-${card.id}`;
     open.addEventListener("click", () => onOpen(card.id));
-    li.append(head, loud, open);
-    const entry = { li, title, power, slider, loudText, loudValue, open };
+    const beat = document2.createElement("button");
+    beat.type = "button";
+    beat.className = "card-beat";
+    beat.id = `beat-${card.id}`;
+    beat.addEventListener("click", () => onBeat(card.id));
+    const note = document2.createElement("p");
+    note.className = "note";
+    note.textContent = "These notes were made in the studio. They play as they are.";
+    li.append(head, loud, beat, note, open);
+    const entry = { li, picture, part: null, title, power, slider, loudText, loudValue, open, beat, note };
     slider.addEventListener("input", () => {
       showLevel(entry, Number(slider.value));
       onLevel(card.id, Number(slider.value));
@@ -43154,7 +44892,10 @@ function createTrackCards(document2, { onSwitch, onLevel, onOpen }) {
   };
   return {
     element,
-    /** `cards`: `{ id, label, on, level }` in the order to show. */
+    /**
+     * `cards`: `{ id, label, on, level, part, beat }` in the order to show; `part` is which picture it has, or null for none; `beat` is what its notes are called where the page can draw them, 'studio' where it
+     * cannot, or null where there are none (web/app/Beat.js).
+     */
     draw(cards2) {
       for (const id of [...kept.keys()]) {
         if (!cards2.some((c3) => c3.id === id)) {
@@ -43169,6 +44910,13 @@ function createTrackCards(document2, { onSwitch, onLevel, onOpen }) {
           kept.set(card.id, entry);
         }
         entry.title.textContent = card.label;
+        entry.picture.hidden = card.part === null;
+        if (card.part !== entry.part && card.part !== null) {
+          const picture = partPicture(document2, card.part);
+          entry.picture.replaceWith(picture);
+          entry.picture = picture;
+        }
+        entry.part = card.part;
         entry.power.textContent = card.on ? "On" : "Off";
         entry.power.setAttribute("aria-pressed", String(card.on));
         entry.power.setAttribute("aria-label", `${card.label}: ${card.on ? "on. Press to turn it off" : "off. Press to turn it on"}`);
@@ -43177,6 +44925,10 @@ function createTrackCards(document2, { onSwitch, onLevel, onOpen }) {
         if (document2.activeElement !== entry.slider) entry.slider.value = String(card.level);
         showLevel(entry, card.level);
         entry.li.classList.toggle("off", !card.on);
+        entry.beat.hidden = !card.beat || card.beat === "studio";
+        entry.note.hidden = card.beat !== "studio";
+        entry.beat.textContent = `Change the ${card.beat}`;
+        entry.beat.setAttribute("aria-label", `${card.label}: Change the ${card.beat}`);
         entry.open.textContent = "Change the sound";
         entry.open.setAttribute("aria-label", `Change the sound of ${card.label}`);
       }
@@ -43188,8 +44940,8 @@ function createTrackCards(document2, { onSwitch, onLevel, onOpen }) {
 }
 
 // src/ui/SoundRack.js
-function createSoundRack(document2, { onBack, panelFor: panelFor2 }) {
-  for (const [name, fn] of Object.entries({ onBack, panelFor: panelFor2 })) {
+function createSoundRack(document2, { onBack, onSound, panelFor: panelFor2 }) {
+  for (const [name, fn] of Object.entries({ onBack, onSound, panelFor: panelFor2 })) {
     if (typeof fn !== "function") throw new Error(`createSoundRack needs ${name}`);
   }
   const element = document2.createElement("section");
@@ -43206,13 +44958,38 @@ function createSoundRack(document2, { onBack, panelFor: panelFor2 }) {
   title.tabIndex = -1;
   const plugins = document2.createElement("div");
   plugins.className = "plugins";
-  element.append(back, title, plugins);
+  const sounds2 = document2.createElement("div");
+  sounds2.id = "rack-sounds";
+  sounds2.setAttribute("role", "group");
+  sounds2.setAttribute("aria-label", "Sounds");
+  const controls = document2.createElement("details");
+  controls.id = "rack-controls";
+  const summary = document2.createElement("summary");
+  summary.textContent = "Make your own sound";
+  controls.append(summary, plugins);
+  element.append(back, title, sounds2, controls);
   let built = null;
   return {
     element,
+    /** The sounds to choose from, `[{ name, on }]`, or none. A button is kept for as long as it has the same name, and so is the focus. */
+    drawSounds(list) {
+      sounds2.hidden = summary.hidden = list.length === 0;
+      if (list.length === 0) controls.open = true;
+      if ([...sounds2.children].map((b) => b.textContent).join("|") !== list.map((s) => s.name).join("|")) {
+        sounds2.replaceChildren(...list.map(({ name }) => {
+          const button = document2.createElement("button");
+          button.type = "button";
+          button.textContent = name;
+          button.addEventListener("click", () => onSound(name));
+          return button;
+        }));
+      }
+      list.forEach(({ on }, i2) => sounds2.children[i2].setAttribute("aria-pressed", String(on)));
+    },
     /** Show the rack for a track. `plugins`: `[{ id, label, about }]` in signal order. */
     show({ label, plugins: list }) {
       title.textContent = `${label}: change the sound`;
+      controls.open = sounds2.hidden;
       this.update(list);
       element.hidden = false;
     },
@@ -43257,77 +45034,6 @@ function createSoundRack(document2, { onBack, panelFor: panelFor2 }) {
   };
 }
 
-// src/ui/Tabs.js
-function createTabs(document2, tabs, { onSelect = () => {
-}, allowed = () => true, onRefused = () => {
-} } = {}) {
-  if (tabs.length === 0) throw new Error("a tab list needs at least one tab");
-  const tablist = document2.createElement("div");
-  tablist.setAttribute("role", "tablist");
-  tablist.className = "tabs";
-  const buttons = tabs.map((tab, index) => {
-    const button = document2.createElement("button");
-    button.type = "button";
-    button.id = `tab-${tab.id}`;
-    button.className = "tab";
-    button.setAttribute("role", "tab");
-    button.setAttribute("aria-controls", tab.panel.id);
-    button.textContent = tab.label;
-    tablist.append(button);
-    tab.panel.setAttribute("role", "tabpanel");
-    tab.panel.setAttribute("aria-labelledby", button.id);
-    tab.panel.tabIndex = 0;
-    return button;
-  });
-  let current2 = 0;
-  const select = (index) => {
-    current2 = index;
-    buttons.forEach((button, i2) => {
-      const active = i2 === index;
-      button.setAttribute("aria-selected", String(active));
-      button.tabIndex = active ? 0 : -1;
-      tabs[i2].panel.hidden = !active;
-    });
-    onSelect(tabs[index].id);
-  };
-  const MOVES = {
-    ArrowRight: (i2) => (i2 + 1) % buttons.length,
-    ArrowLeft: (i2) => (i2 - 1 + buttons.length) % buttons.length,
-    Home: () => 0,
-    End: () => buttons.length - 1
-  };
-  buttons.forEach((button, index) => {
-    button.addEventListener("click", () => select(index));
-    button.addEventListener("keydown", (event) => {
-      const move = MOVES[event.key];
-      if (!move) return;
-      event.preventDefault();
-      const next = move(index);
-      select(next);
-      buttons[next].focus();
-    });
-  });
-  select(0);
-  return {
-    element: tablist,
-    /** Select a tab by id, from outside a keypress or a click. */
-    select(id) {
-      const index = tabs.findIndex((tab) => tab.id === id);
-      if (index === -1) throw new Error(`no such tab: ${id}`);
-      if (!allowed(id)) {
-        onRefused(id);
-        return false;
-      }
-      select(index);
-      return true;
-    },
-    /** The id of whichever tab is currently shown. */
-    selected() {
-      return tabs[current2].id;
-    }
-  };
-}
-
 // src/ui/TunePicker.js
 function createTunePicker(document2, { onPick }) {
   if (typeof onPick !== "function") throw new Error("createTunePicker needs onPick");
@@ -43360,6 +45066,7 @@ var log = (message, kind = "info") => {
   status.classList.toggle("error", kind === "error");
   console.log(`[jiggy simple] ${message}`);
 };
+var PRESS_SQUARES = "Press the squares to change it.";
 var redraw = () => {
 };
 var ctx = {
@@ -43378,7 +45085,9 @@ var ctx = {
   rack: { draw: () => redraw(), reset() {
   }, releaseKeys() {
   }, trackLabel: (track, index) => track.label ?? `Track ${index + 1}` },
-  arrangement: { playhead() {
+  arrangement: { playhead: (beat) => {
+    beats.playhead(beat);
+    blocks2.playhead(beat);
   }, reset() {
   }, razorArea: () => null, copiedSources: () => [] },
   editors: { parameter() {
@@ -43386,8 +45095,6 @@ var ctx = {
   }, keepOnly() {
   }, beginOpening() {
   }, endOpening() {
-  } },
-  history: { updateButtons() {
   } },
   // No alignment setting on this page: the starting value in web/host.json applies.
   align: {
@@ -43416,15 +45123,18 @@ ctx.transport = createTransport(ctx);
 ctx.sessions = createSessions(ctx);
 ctx.pwa = createPwa(ctx);
 ctx.bounce = createBounce(ctx);
+ctx.history = createStrokes(ctx);
+var voice = null;
+ctx.songs = createSongShelf(ctx, { download: defaultDownload, onOpened: showSong, paused: () => voice?.recording() ?? false });
 ctx.visuals = createVisuals(ctx, { download: defaultDownload });
 ctx.visuals.mount();
 ctx.script = createScript(ctx);
-ctx.carry = createCarry(ctx, { self: "simple", offerText: "You have a piece open in the studio. Open it here?" });
-ctx.tabs = createTabs(document, [
-  { id: "music", label: "Music", panel: $("music-panel") },
-  { id: "script", label: "Script", panel: $("script-panel") }
-]);
-$("tabs-mount").append(ctx.tabs.element);
+ctx.carry = createCarry(ctx, {
+  self: "simple",
+  offerText: "You have a piece open in the studio. Open it here?",
+  open: (bytes) => ctx.songs.openFile(bytes, "From the studio"),
+  before: () => ctx.songs.keep()
+});
 var panels = /* @__PURE__ */ new Map();
 function panelFor(nodeId2) {
   const d = ctx.dispatcher;
@@ -43444,7 +45154,7 @@ function panelFor(nodeId2) {
   if (!panel) {
     const skin = skinReady ? ctx.skins.prepare(profile, `panel-${nodeId2}`) : null;
     panel = createPanel(document, profile, (symbol, value2) => {
-      const applied = d.setParameter(nodeId2, symbol, value2);
+      const applied = ctx.history.edit(`${nodeId2} ${symbol}`, "Change the sound", (step) => step.setParameter(nodeId2, symbol, value2));
       if (applied.ok) panel.update(symbol, applied.value);
     }, async (key, file) => {
       const result = d.loadAsset(nodeId2, key, await file.arrayBuffer());
@@ -43472,19 +45182,39 @@ function syncPanels() {
 var cards = createTrackCards(document, {
   // The master is a card of its own when something is on it, and its level and switch are the master's.
   onSwitch: (trackId, on) => {
-    const result = trackId === MASTER_TRACK ? ctx.dispatcher.apply([{ op: "setMaster", muted: !on }]) : ctx.dispatcher.setTrackChannel(trackId, { muted: !on });
+    const result = ctx.history.edit(`switch ${trackId} ${on}`, on ? "Turn on" : "Turn off", (d) => trackId === MASTER_TRACK ? d.apply([{ op: "setMaster", muted: !on }]) : d.setTrackChannel(trackId, { muted: !on }));
     if (!result.ok) log(result.message, "error");
   },
   onLevel: (trackId, gain) => {
-    const result = trackId === MASTER_TRACK ? ctx.dispatcher.apply([{ op: "setMaster", gain }]) : ctx.dispatcher.setTrackChannel(trackId, { gain });
+    const result = ctx.history.edit(`loudness ${trackId}`, "Change the loudness", (d) => trackId === MASTER_TRACK ? d.apply([{ op: "setMaster", gain }]) : d.setTrackChannel(trackId, { gain }));
     if (!result.ok) log(result.message, "error");
   },
-  onOpen: (trackId) => openRack(trackId)
+  onOpen: (trackId) => openScreen("rack", trackId),
+  onBeat: (trackId) => openScreen("beat", trackId)
 });
 $("cards-mount").append(cards.element);
-var rack = createSoundRack(document, { onBack: () => closeRack({ fromBack: true }), panelFor });
+var rack = createSoundRack(document, { onBack: () => closeScreen({ fromBack: true }), onSound: (name) => partSounds.choose(screen.track, name), panelFor });
 $("rack-mount").append(rack.element);
-var rackTrack = null;
+var blocks2 = createBlocks(ctx, {
+  onChoose: () => redraw(),
+  busy: () => voice?.recording() ? "you are recording. Press Stop recording first" : null
+});
+var beats = createBeat(ctx, { blocks: blocks2, onBack: () => closeScreen({ fromBack: true }) });
+$("beat-mount").append(beats.element);
+var partSounds = createPartSounds(ctx, { beats });
+var songKey = createSongKey(ctx);
+var SCREENS = {
+  // `opener` begins the id of the button on a card that opens it.
+  rack: { view: rack, hash: "#sound", opener: "open", has: hasRack, show: (track) => {
+    rack.drawSounds(partSounds.offers(track));
+    rack.show({ label: nameOf2(track), plugins: pluginsOf2(track) });
+  }, update: (track) => {
+    rack.drawSounds(partSounds.offers(track));
+    rack.update(pluginsOf2(track));
+  } },
+  beat: { view: beats, hash: "#beat", opener: "beat", has: (track) => beats.has(track), show: (track) => beats.show(track, `${nameOf2(track)}${inBlock()}`), update: () => beats.update() }
+};
+var screen = null;
 function pluginsOf2(trackId) {
   const d = ctx.dispatcher;
   const { project } = d;
@@ -43498,31 +45228,103 @@ function hasRack(trackId) {
   const { project } = ctx.dispatcher;
   return trackId === MASTER_TRACK ? project.nodes.some((n2) => n2.track === MASTER_TRACK) : Boolean(project.track(trackId));
 }
-function openRack(trackId, { push = true } = {}) {
-  const d = ctx.dispatcher;
-  if (!d || !hasRack(trackId)) return;
-  const track = d.project.track(trackId);
-  rackTrack = trackId;
-  rack.show({
-    label: track ? track.label ?? `Track ${d.project.tracks.indexOf(track) + 1}` : MASTER_LABEL,
-    plugins: pluginsOf2(trackId)
-  });
+function nameOf2(trackId) {
+  const { project } = ctx.dispatcher;
+  const track = project.track(trackId);
+  return track ? track.label ?? `Track ${project.tracks.indexOf(track) + 1}` : MASTER_LABEL;
+}
+var inBlock = () => {
+  const block = blocks2.current();
+  return block ? ` in ${block.letter}` : "";
+};
+function beatOf(trackId) {
+  const offered = beats.offers(trackId);
+  return offered && (offered.part ? offered.part.words + inBlock() : "studio");
+}
+function pictureOf(trackId) {
+  const part = beats.offers(trackId)?.part;
+  if (part) return part.name.toLowerCase();
+  return ctx.dispatcher.project.clips.some((c3) => c3.track === trackId && c3.kind === "audio") ? "voice" : null;
+}
+function drawParts() {
+  const missing = beats.missing();
+  $("parts").hidden = missing.length === 0;
+  const names = missing.map((p) => p.name).join();
+  if ($("parts-mount").dataset.names === names) return;
+  $("parts-mount").dataset.names = names;
+  $("parts-mount").replaceChildren(...missing.map((part) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.append(partPicture(document, part.name.toLowerCase()), part.name);
+    button.setAttribute("aria-label", `Add ${part.name.toLowerCase()}`);
+    button.addEventListener("click", () => addPart(part).catch((error2) => log(error2.message, "error")));
+    return button;
+  }));
+}
+var adding = false;
+async function addPart(part) {
+  if (adding) return;
+  adding = true;
+  try {
+    log(`Adding ${part.name.toLowerCase()}...`);
+    openScreen("beat", await beats.add(part));
+    if (!ctx.transport.playing()) await ctx.transport.play();
+    log(PRESS_SQUARES);
+  } finally {
+    adding = false;
+  }
+}
+function openScreen(kind, track) {
+  const { view, hash, has, show } = SCREENS[kind];
+  if (!ctx.dispatcher || !has(track)) return;
+  if (kind === "beat" && voice?.recording()) {
+    log("you are recording. Press Stop recording first", "error");
+    return;
+  }
+  screen = { kind, track };
+  show(track);
   $("instruments").hidden = true;
-  if (push) history.pushState({ rack: trackId }, "", "#sound");
+  $("main").dataset.screen = kind;
+  history.pushState({ screen: kind }, "", hash);
   syncPanels();
-  rack.focus();
+  view.focus();
+  if (kind === "beat") blocks2.hearChosen();
 }
-function closeRack({ fromBack = false } = {}) {
-  if (rackTrack === null) return;
-  const id = rackTrack;
-  rackTrack = null;
-  rack.hide();
+function leaveScreen() {
+  if (screen.kind === "beat") blocks2.hearSong();
+  if ($("status").textContent === PRESS_SQUARES) $("status").textContent = "";
+  SCREENS[screen.kind].view.hide();
+  screen = null;
+  delete $("main").dataset.screen;
   $("instruments").hidden = false;
-  if (fromBack && history.state?.rack) history.back();
-  $(`open-${id}`)?.focus();
 }
+function closeScreen({ fromBack = false } = {}) {
+  if (screen === null) return;
+  const { kind } = screen;
+  const opener = `${SCREENS[kind].opener}-${screen.track}`;
+  leaveScreen();
+  if (fromBack && history.state?.screen === kind) history.back();
+  $(opener)?.focus();
+}
+function showView(song) {
+  $("home").hidden = song;
+  $("now").hidden = !song;
+  $("script-panel").hidden = !song;
+}
+async function goHome() {
+  if (screen !== null) leaveScreen();
+  showView(false);
+  $("new-song").focus();
+  if (voice?.recording()) await voice.stop();
+  if (ctx.transport.playing()) ctx.transport.stop();
+}
+var leaveSong = () => goHome().catch((error2) => log(error2.message, "error"));
+$("home-back").addEventListener("click", () => history.state?.screen === "song" ? history.back() : leaveSong());
 window.addEventListener("popstate", () => {
-  if (rackTrack !== null && !history.state?.rack) closeRack();
+  const at = history.state?.screen ?? null;
+  if (screen !== null && at !== screen.kind) closeScreen();
+  if (at === null && $("home").hidden) leaveSong();
+  else if (at !== null && $("now").hidden && ctx.dispatcher) showView(true);
 });
 var about = (profile) => {
   const text = (profile?.comment ?? "").trim().split(/(?<=[.!?])\s/)[0] ?? "";
@@ -43533,23 +45335,29 @@ redraw = () => {
   if (!d) return;
   const { project } = d;
   const made = project.tracks;
+  blocks2.draw();
   cards.draw([
     ...project.orderedTracks.map((track) => ({
       id: track.id,
       label: track.label ?? `Track ${made.indexOf(track) + 1}`,
       on: !track.channel.muted,
-      level: track.channel.gain
+      level: track.channel.gain,
+      part: pictureOf(track.id),
+      beat: beatOf(track.id)
     })),
     // Last, because the tracks are what it is the sum of. Left out when nothing is on it, as then it has no
     // sound of its own to change and the tracks' own loudness is all there is.
-    ...hasRack(MASTER_TRACK) ? [{ id: MASTER_TRACK, label: MASTER_LABEL, on: !project.master.muted, level: project.master.gain }] : []
+    ...hasRack(MASTER_TRACK) ? [{ id: MASTER_TRACK, label: MASTER_LABEL, on: !project.master.muted, level: project.master.gain, part: null, beat: null }] : []
   ]);
-  if (rackTrack !== null) {
-    if (hasRack(rackTrack)) rack.update(pluginsOf2(rackTrack));
-    else closeRack();
+  drawParts();
+  songKey.draw();
+  if (screen !== null) {
+    if (SCREENS[screen.kind].has(screen.track)) SCREENS[screen.kind].update(screen.track);
+    else closeScreen();
   }
   syncPanels();
   showSpeed();
+  ctx.songs.changed();
 };
 function showSpeed() {
   const bpm = Number($("tempo").value);
@@ -43558,32 +45366,51 @@ function showSpeed() {
 }
 $("tempo").addEventListener("input", async () => {
   showSpeed();
-  const d = await ctx.runtime.ensureRunning();
-  const result = d.apply([{ op: "setTransport", tempoPoints: [{ atBeat: 0, bpm: Number($("tempo").value) }] }]);
+  await ctx.runtime.ensureRunning();
+  const result = ctx.history.edit("tempo", "Change the speed", (d) => d.apply([{ op: "setTransport", tempoPoints: [{ atBeat: 0, bpm: Number($("tempo").value) }] }]));
   if (!result.ok) log(result.message, "error");
 });
 var tunes = [];
 var current = null;
 var picker = createTunePicker(document, { onPick: (tune) => openTune(tune).catch((error2) => log(error2.message, "error")) });
 $("tunes-mount").append(picker.element);
+async function newSong() {
+  const url = new URL("new-song.ttl", document.baseURI).href;
+  const text = await fetchPreset({ fetch: (address) => fetch(address), url });
+  if (ctx.transport.playing()) ctx.transport.stop();
+  await ctx.songs.open(() => ctx.sessions.openSession(text, url), { called: "My song" });
+  const drums = ctx.dispatcher.project.tracks.find((track) => beats.has(track.id));
+  if (!drums) return;
+  openScreen("beat", drums.id);
+  await ctx.transport.play();
+  log(PRESS_SQUARES);
+}
+$("new-song").addEventListener("click", () => newSong().catch((error2) => log(error2.message, "error")));
 async function openTune(tune) {
-  if (rackTrack !== null) {
-    rackTrack = null;
-    rack.hide();
-    $("instruments").hidden = false;
-    if (history.state?.rack) history.replaceState(null, "", location.pathname + location.search);
-  }
   log(`Opening ${tune.label}...`);
   const text = await fetchPreset({ fetch: (url) => fetch(url), url: tune.url });
-  const opened = await ctx.sessions.openSession(text, tune.url);
+  await ctx.songs.open(() => ctx.sessions.openSession(text, tune.url), { called: tune.label });
   current = tune.url;
   picker.draw(tunes, { current });
-  $("now").hidden = false;
-  $("playing").textContent = `Now playing: ${tune.label}`;
+}
+function showSong(opened) {
+  const { title } = ctx.dispatcher.project.info;
+  $("playing").textContent = title;
+  if (opened === null) return;
+  if (screen !== null) leaveScreen();
+  if (history.state?.screen) history.replaceState({ screen: "song" }, "", "#song");
+  else history.pushState({ screen: "song" }, "", "#song");
+  current = null;
+  picker.draw(tunes, { current });
+  const from = document.activeElement;
+  showView(true);
+  if (from === document.body || !from.getClientRects().length) $("play").focus();
+  window.scrollTo(0, 0);
+  blocks2.reset();
   panels.clear();
   redraw();
-  if (opened && opened.errors.length > 0) log(`${tune.label} opened with ${opened.loaded.size} of ${opened.total} instruments. ${opened.errors.join(" ")}`, "error");
-  else log(`${tune.label} is ready. Press Play.`);
+  if (opened.errors.length > 0) log(`${title} opened with ${opened.loaded.size} of ${opened.total} instruments. ${opened.errors.join(" ")}`, "error");
+  else log(`${title} is ready. Press Play.`);
 }
 listPresets({ fetch: (url) => fetch(url), index: new URL("presets/index.json", document.baseURI).href }).then((found) => {
   tunes = [...found].sort((a2, b) => (b.label === "Chiptune") - (a2.label === "Chiptune"));
@@ -43591,11 +45418,10 @@ listPresets({ fetch: (url) => fetch(url), index: new URL("presets/index.json", d
 }).catch((error2) => log(`the tunes could not be listed: ${error2.message}`, "error"));
 $("play").addEventListener("click", () => ctx.transport.play().catch((error2) => log(error2.message, "error")));
 $("stop").addEventListener("click", () => ctx.transport.stop());
-$("save").addEventListener("click", () => ctx.sessions.saveSession().catch((error2) => log(error2.message, "error")));
 $("export").addEventListener("click", () => ctx.bounce.chooseWavExport().catch((error2) => log(error2.message, "error")));
 var getUserMedia = (constraints) => (window.__jigdawMicrophone ?? ((c3) => navigator.mediaDevices.getUserMedia(c3)))(constraints);
 if (window.__jigdawMicrophone || microphoneAvailable(navigator.mediaDevices)) {
-  const voice = createVoice(ctx, {
+  voice = createVoice(ctx, {
     getUserMedia,
     onState: (on) => {
       $("voice").setAttribute("aria-pressed", String(on));
@@ -43603,9 +45429,16 @@ if (window.__jigdawMicrophone || microphoneAvailable(navigator.mediaDevices)) {
     }
   });
   $("voice").hidden = false;
-  $("voice").addEventListener("click", () => voice.toggle().catch((error2) => log(error2.message, "error")));
+  $("voice").addEventListener("click", () => {
+    if (!voice.recording()) blocks2.hearOnce();
+    voice.toggle().catch((error2) => log(error2.message, "error")).finally(() => {
+      if (!voice.recording()) blocks2.hearSong();
+    });
+  });
 }
 for (const link of document.querySelectorAll('a[href="./?studio"]')) ctx.carry.carryOnClick(link);
+ctx.history.mount();
+ctx.songs.mount();
 ctx.carry.offer();
 ctx.pwa.mount();
 showSpeed();

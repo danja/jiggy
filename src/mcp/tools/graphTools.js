@@ -35,7 +35,7 @@ export function graphTools ({ dispatcher }) {
         }
         const result = dispatcher.apply([change])
         return result.ok
-          ? ok({ revision: result.revision, connection: result.results[0] })
+          ? ok({ revision: result.revision, connection: result.results[0], ...(result.warnings ? { warnings: result.warnings } : {}) })
           : failed(result.message, { kind: result.kind })
       }
     },

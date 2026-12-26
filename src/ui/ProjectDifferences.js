@@ -9,6 +9,7 @@ import { decibels, panPosition } from './Strip.js'
 import { barBeat } from './ClipText.js'
 import { noteName } from './NoteRange.js'
 import { barsOf } from '../model/Bars.js'
+import { KEY_NAMES } from '../model/Scale.js'
 
 // More clips than this of one kind on a track are counted instead of listed.
 const MOST_LISTED = 4
@@ -222,6 +223,8 @@ export function projectDifferences (was, now, { pluginName, parameter }) {
   })
   const signature = t => `${t.beatsPerBar}/${t.beatUnit}`
   if (signature(clock) !== signature(clockBefore)) project.push(`Time signature ${signature(clock)}, was ${signature(clockBefore)}`)
+  const keyName = key => (key ? `${KEY_NAMES[key.root]} ${key.scale}` : 'not stated')
+  if (!same(was.key, now.key)) project.push(`Key ${keyName(now.key)}, was ${keyName(was.key)}`)
   const loop = t => t.loopEnd > t.loopStart ? `${at(t.loopStart)} to ${at(t.loopEnd)}${t.loopEnabled ? '' : ', off'}` : 'none'
   if (loop(clock) !== loop(clockBefore)) project.push(`Loop ${loop(clock)}, was ${loop(clockBefore)}`)
   for (const [what, start, before, after] of [['marker', 'atBeat', was.markers, now.markers], ['region', 'startBeat', was.regions, now.regions]]) {

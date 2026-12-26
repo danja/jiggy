@@ -28,8 +28,8 @@ Rests on: [host-plugin-contract.md](host-plugin-contract.md), `src/host/PluginLo
 
 ### A simple page beside the studio
 
-**Built, first version.** `simple.html` is a second front end over the same engine and panels: six
-tunes as big buttons, Play, a Speed slider, and a card per track with On and Off and its plugins'
+**Built, first version.** `simple.html` is a second front end over the same engine and panels: New song
+with a beat to change on a grid, bundled tunes to start from, Play, a Speed slider, and a card per track with On and Off and its plugins'
 generated controls, usable while it plays. Not yet tried on a phone.
 
 ### Installs, and works with the server gone
@@ -96,8 +96,8 @@ Rests on: [webmcp.md](webmcp.md), `src/mcp/tools.js`, `src/mcp/SharedSession.js`
 
 **Built.** The portable module format lets a Jig load in a native VST3, CLAP or LV2 host through
 the adapter in `native/jigdaw-adapter`, and in the transmission host. A REAPER JSFX effect is
-imported to a Jig by a compiler in `src/jsfx`. A Web Audio Module can be wrapped, and a foreign
-one hosted under stricter rules than the WAM API asks for. Not yet checked against a real
+imported to a Jig by a compiler in `src/jsfx`. A Jig can be packaged as a Web Audio Module, and a Web Audio
+Module can be played in Jiggy, under stricter rules than the WAM API asks for (`npm run check:wam`). Not yet checked against a real
 REAPER session for the render script (testbed.md).
 
 ### Generative plugins ship in the box
@@ -127,7 +127,6 @@ plan in TODO.md, and none is a difference in Jiggy's favour.
 - Folders and groups of tracks (Phase T2), and takes and comping (Phase A).
 - A metronome and count-in, and signature changes drawn on the ruler.
 - A clip launcher, a sample browser, DAWproject import and export, live collaboration.
-- Export to MP3 and OGG: the page exports WAV, FLAC and AIFF.
 
 ## Keeping this true
 

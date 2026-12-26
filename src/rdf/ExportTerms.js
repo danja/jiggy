@@ -11,6 +11,7 @@ export const EXPORT_TERMS = Object.freeze([
   { option: 'fileType', term: jig.exportFileType, kind: 'string' },
   { option: 'bitDepth', term: jig.exportBitDepth, kind: 'integer' },
   { option: 'dither', term: jig.exportDither, kind: 'boolean' },
+  { option: 'bitrate', term: jig.exportBitrate, kind: 'integer' },
   { option: 'sampleRate', term: jig.exportSampleRate, kind: 'integer' },
   { option: 'channels', term: jig.exportChannels, kind: 'integer' },
   { option: 'normalize', term: jig.exportLevel, kind: 'string' },

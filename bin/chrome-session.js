@@ -89,10 +89,15 @@ export async function withChrome (check, { flags = [], desktop = false, serverEn
       ])
     }
 
-    async function replaceServer (installation) {
+    /** For what a page does with nobody to answer it. */
+    async function stopServer () {
       const exited = once(server, 'exit')
       server.kill()
       await exited
+    }
+
+    async function replaceServer (installation) {
+      await stopServer()
       await startServer(installation)
     }
 
@@ -117,7 +122,7 @@ export async function withChrome (check, { flags = [], desktop = false, serverEn
       }
       return { session: sessionId, evaluate }
     }
-    try { return await check({ base, send: client.send, onEvent: client.onEvent, openTab, replaceServer, ...await openTab() }) } finally { client.close() }
+    try { return await check({ base, send: client.send, onEvent: client.onEvent, openTab, stopServer, replaceServer, ...await openTab() }) } finally { client.close() }
   } catch (error) {
     return { code: 1, lines: [`the check could not run: ${error.message}`] }
   } finally {

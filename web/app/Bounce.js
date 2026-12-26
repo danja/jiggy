@@ -13,6 +13,7 @@ import { Transport } from '../../src/engine/Transport.js'
 import { barsOf } from '../../src/model/Bars.js'
 import { barBeat } from '../../src/ui/ClipText.js'
 import { captureRenderSnapshot, captureTrack, checkTrackReplacement, consolidateChanges, hasRoutedAudio, restoreTrack } from './TrackRender.js'
+import { encodersFor } from './Encoders.js'
 import { MEDIA_TYPES, between, channelsOf, fileOf, sha256hex, wavOf } from './RenderedAudio.js'
 import { chooseRenderRange, openRenderProgress } from './RenderProgress.js'
 import { createStems } from './Stems.js'
@@ -172,12 +173,13 @@ export function createBounce (ctx, { download = defaultDownload, bounceFn = boun
       progress = showProgress(ctx.document, label, `Render ${format.fileType.toUpperCase()}`, {
         cancel: () => controller.abort(), by
       })
+      const encoders = await encodersFor(ctx.document, [format])
       const { buffer: rendered, errors } = await render({
         range, exactRange: Boolean(range), includeLoop: false, tailSeconds: format.tailSeconds, announce: false, onWaveform: progress.update, signal
       })
       if (ctx.dispatcher.project !== project || project.revision !== revision) throw new Error('The project changed during mix export')
       if (errors.length) throw new Error(errors.join('. '))
-      const { buffer, bytes, levels, gainDb, shortByDb } = await fileOf(rendered, format, { signal })
+      const { buffer, bytes, levels, gainDb, shortByDb } = await fileOf(rendered, format, { signal, encoders })
       download(bytes, name, MEDIA_TYPES[format.fileType])
       const { integratedLufs, truePeakDbTP } = levels.loudness
       const message = [
@@ -190,7 +192,7 @@ export function createBounce (ctx, { download = defaultDownload, bounceFn = boun
         (format.bitDepth !== 32 && levels.peakDbFS > 0 ? '. It is over full scale, so the loudest peaks are cut off' : '')
       progress.finish(message, buffer)
       log(message, 'ok')
-      return { bytes, name, revision, frames: buffer.length, sampleRate: buffer.sampleRate, fileType: format.fileType, bitDepth: format.bitDepth, channels: buffer.numberOfChannels, gainDb, shortByDb, levels }
+      return { bytes, name, revision, frames: buffer.length, sampleRate: buffer.sampleRate, fileType: format.fileType, bitDepth: format.bitDepth, bitrate: format.bitrate, channels: buffer.numberOfChannels, gainDb, shortByDb, levels }
     } catch (error) {
       if (signal.aborted) {
         progress.finish('Render cancelled.')

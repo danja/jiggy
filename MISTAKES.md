@@ -5,6 +5,20 @@ instance is promoted to [CLAUDE.md](CLAUDE.md) ("Lessons kept from the mistakes 
 entry is removed from here; a fix held by a test alone is dropped. Cleared on 2026-10-12 from a
 346 line file, and everything it held is in CLAUDE.md.
 
+## 2026-12-26: Every export of a piece played by a generator was missing the generator's notes
+
+Renders were moved into a hidden frame on 2026-12-25, to give back WebAssembly memory. A processor there posts its notes as a `Float64Array` of the frame's own document, and
+`decodeOutgoing` asked `rows instanceof Float64Array`, which is false for one from another document, so every note a plugin played was counted as malformed and dropped. MelGen into Pulse
+played live and exported as silence, with no error. The checks for that change rendered pieces with written notes only. It was found while a foreign plugin's notes were being followed through a render.
+Prevention: the question is asked of the value (`Object.prototype.toString`), a test reads rows made in another realm, and `npm run check:renders` renders a generator. When code moves to another
+document, every `instanceof` on what comes back from it is wrong until looked at; the others were looked at, and none is reached from a render.
+
+## 2026-12-26: The adapter for Web Audio Modules had 18 checks and had never been used
+
+It was tested against a stand-in whose `port` and `parameters` could be replaced, which a real `AudioWorkletNode`'s cannot, and against a transport message with a signature of a shape the engine does not
+send, so the first real one threw. The probe page that ran a real module sent no transport, reopened nothing and exported nothing. Prevention: the stand-in refuses what the real one refuses, the
+transport message in the test is made by `Transport`, and `npm run check:wam` uses real modules in the real page.
+
 ## 2026-12-26: A feedback loop that played could not be exported or opened again, and was silent in Firefox
 
 A loop was accepted when its plugins said they held at least 128 frames. Three things were wrong with that. Latency inside a plugin is not a `DelayNode`, and Firefox is silent for

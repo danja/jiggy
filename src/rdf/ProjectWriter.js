@@ -129,6 +129,8 @@ export function writeProject (project, { iri, created = null, states = new Map()
   if (notes) lines.push(`    rdfs:comment ${string(notes)} ;`)
   // Only when the session says: one that does not leaves a person's own preference to decide, and is saved unchanged.
   if (project.settings.alignTracks !== null) lines.push(`    ${term(jig.alignTracks)} ${project.settings.alignTracks ? 'true' : 'false'} ;`)
+  const { key } = project
+  if (key !== null) lines.push(`    ${term(jig.keyRoot)} ${integer(key.root)} ; ${term(jig.keyScale)} ${string(key.scale)} ;`)
   if (created) lines.push(`    dcterms:created ${string(created)}^^xsd:dateTime ;`)
   lines.push(`    ${term(jig.revision)} ${integer(project.revision)} ;`)
   if (tracks.length > 0) {
