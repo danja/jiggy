@@ -105,6 +105,7 @@ export const NOT_SCRIPTABLE = Object.freeze({
   audio_list: 'a query; a script cannot branch on a result',
   version_compare: 'a query; a script cannot branch on a result',
   audio_measure: 'a query; a script cannot branch on a result',
+  song_check: 'a query; a script cannot branch on a result',
   audio_compare: 'a query; a script cannot branch on a result',
   audio_preview: 'plays a comparison, which a script does not make',
   track_render: 'takes as long as the track is to render, and replaces what a script is playing',

@@ -90,3 +90,44 @@ export async function captureRanges (context, taps, range, moduleUrl, WorkletNod
     }
   }
 }
+
+/** Two seconds or so: small beside a song, and long enough that handing it over costs nothing. */
+const PIECE = 1 << 17
+
+/**
+ * The same signals handed over as they render and not kept, for a passage of any length: `listen(channels)` is called with each piece in order, two channels for each of
+ * `taps`. Resolves with a function that waits for the last piece once the render is done, and throws what `listen` threw.
+ */
+export async function streamRanges (context, taps, range, moduleUrl, WorkletNode, listen) {
+  await context.audioWorklet.addModule(moduleUrl)
+  const capture = new WorkletNode(context, 'jigdaw-range-stream', {
+    numberOfInputs: taps.length,
+    numberOfOutputs: 1,
+    outputChannelCount: [1],
+    channelCount: 2,
+    channelCountMode: 'explicit',
+    processorOptions: { ...range, piece: PIECE }
+  })
+  taps.forEach((tap, input) => tap.connect(capture, 0, input))
+  capture.connect(context.destination)
+  let failure = null
+  const finished = new Promise(resolve => {
+    capture.port.onmessage = ({ data: { channels, done } }) => {
+      try { if (!failure) listen(channels) } catch (error) { failure = error }
+      if (done) resolve(true)
+    }
+    capture.onprocessorerror = () => resolve(false)
+  })
+  return async () => {
+    let timer
+    try {
+      const whole = await Promise.race([finished, new Promise(resolve => { timer = setTimeout(resolve, 3000, false) })])
+      if (failure) throw failure
+      if (!whole) throw new Error('The render did not deliver the requested audio')
+      return null
+    } finally {
+      clearTimeout(timer)
+      capture.port.close()
+    }
+  }
+}

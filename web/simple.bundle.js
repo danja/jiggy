@@ -987,24 +987,24 @@ var require_buffer = __commonJS({
           return false;
       }
     };
-    Buffer3.concat = function concat(list, length) {
-      if (!Array.isArray(list)) {
+    Buffer3.concat = function concat(list2, length) {
+      if (!Array.isArray(list2)) {
         throw new TypeError('"list" argument must be an Array of Buffers');
       }
-      if (list.length === 0) {
+      if (list2.length === 0) {
         return Buffer3.alloc(0);
       }
       let i2;
       if (length === void 0) {
         length = 0;
-        for (i2 = 0; i2 < list.length; ++i2) {
-          length += list[i2].length;
+        for (i2 = 0; i2 < list2.length; ++i2) {
+          length += list2[i2].length;
         }
       }
       const buffer = Buffer3.allocUnsafe(length);
       let pos = 0;
-      for (i2 = 0; i2 < list.length; ++i2) {
-        let buf = list[i2];
+      for (i2 = 0; i2 < list2.length; ++i2) {
+        let buf = list2[i2];
         if (isInstance(buf, Uint8Array)) {
           if (pos + buf.length > buffer.length) {
             if (!Buffer3.isBuffer(buf)) buf = Buffer3.from(buf);
@@ -1546,7 +1546,7 @@ var require_buffer = __commonJS({
       }
       return res;
     }
-    Buffer3.prototype.slice = function slice(start, end) {
+    Buffer3.prototype.slice = function slice2(start, end) {
       const len = this.length;
       start = ~~start;
       end = end === void 0 ? len : ~~end;
@@ -3010,27 +3010,27 @@ var require_events = __commonJS({
       return this;
     };
     EventEmitter.prototype.removeListener = function removeListener(type, listener) {
-      var list, events, position2, i2, originalListener;
+      var list2, events, position2, i2, originalListener;
       checkListener(listener);
       events = this._events;
       if (events === void 0)
         return this;
-      list = events[type];
-      if (list === void 0)
+      list2 = events[type];
+      if (list2 === void 0)
         return this;
-      if (list === listener || list.listener === listener) {
+      if (list2 === listener || list2.listener === listener) {
         if (--this._eventsCount === 0)
           this._events = /* @__PURE__ */ Object.create(null);
         else {
           delete events[type];
           if (events.removeListener)
-            this.emit("removeListener", type, list.listener || listener);
+            this.emit("removeListener", type, list2.listener || listener);
         }
-      } else if (typeof list !== "function") {
+      } else if (typeof list2 !== "function") {
         position2 = -1;
-        for (i2 = list.length - 1; i2 >= 0; i2--) {
-          if (list[i2] === listener || list[i2].listener === listener) {
-            originalListener = list[i2].listener;
+        for (i2 = list2.length - 1; i2 >= 0; i2--) {
+          if (list2[i2] === listener || list2[i2].listener === listener) {
+            originalListener = list2[i2].listener;
             position2 = i2;
             break;
           }
@@ -3038,12 +3038,12 @@ var require_events = __commonJS({
         if (position2 < 0)
           return this;
         if (position2 === 0)
-          list.shift();
+          list2.shift();
         else {
-          spliceOne(list, position2);
+          spliceOne(list2, position2);
         }
-        if (list.length === 1)
-          events[type] = list[0];
+        if (list2.length === 1)
+          events[type] = list2[0];
         if (events.removeListener !== void 0)
           this.emit("removeListener", type, originalListener || listener);
       }
@@ -3136,10 +3136,10 @@ var require_events = __commonJS({
         copy[i2] = arr[i2];
       return copy;
     }
-    function spliceOne(list, index) {
-      for (; index + 1 < list.length; index++)
-        list[index] = list[index + 1];
-      list.pop();
+    function spliceOne(list2, index) {
+      for (; index + 1 < list2.length; index++)
+        list2[index] = list2[index + 1];
+      list2.pop();
     }
     function unwrapListeners(arr) {
       var ret = new Array(arr.length);
@@ -4680,9 +4680,9 @@ var require_buffer_list = __commonJS({
       consume(n2, hasStrings) {
         const data = this.head.data;
         if (n2 < data.length) {
-          const slice = data.slice(0, n2);
+          const slice2 = data.slice(0, n2);
           this.head.data = data.slice(n2);
-          return slice;
+          return slice2;
         }
         if (n2 === data.length) {
           return this.shift();
@@ -8930,12 +8930,12 @@ var require_Permuter = __commonJS({
        *
        * @param list the array of elements to iterate over.
        */
-      constructor(list) {
-        this.current = list.sort();
+      constructor(list2) {
+        this.current = list2.sort();
         this.done = false;
         this.dir = /* @__PURE__ */ new Map();
-        for (let i2 = 0; i2 < list.length; ++i2) {
-          this.dir.set(list[i2], true);
+        for (let i2 = 0; i2 < list2.length; ++i2) {
+          this.dir.set(list2[i2], true);
         }
       }
       /**
@@ -15369,14 +15369,14 @@ var init_N3Parser = __esm({
       }
       // ### `_readListItem` reads items from a list
       _readListItem(token) {
-        let item = null, list = null, next = this._readListItem;
+        let item = null, list2 = null, next = this._readListItem;
         const previousList = this._subject, stack = this._contextStack, parent = stack[stack.length - 1];
         switch (token.type) {
           case "[":
             this._saveContext(
               "blank",
               this._graph,
-              list = this._factory.blankNode(),
+              list2 = this._factory.blankNode(),
               this.RDF_FIRST,
               this._subject = item = this._factory.blankNode()
             );
@@ -15386,7 +15386,7 @@ var init_N3Parser = __esm({
             this._saveContext(
               "list",
               this._graph,
-              list = this._factory.blankNode(),
+              list2 = this._factory.blankNode(),
               this.RDF_FIRST,
               this.RDF_NIL
             );
@@ -15419,7 +15419,7 @@ var init_N3Parser = __esm({
               if (this._object === this.RDF_NIL)
                 return next;
             }
-            list = this.RDF_NIL;
+            list2 = this.RDF_NIL;
             break;
           case "literal":
             if (token.prefix.length === 0) {
@@ -15433,21 +15433,21 @@ var init_N3Parser = __esm({
           case "{":
             if (!this._n3Mode)
               return this._error("Unexpected graph", token);
-            list = this._factory.blankNode();
+            list2 = this._factory.blankNode();
             item = this._factory.blankNode();
             if (previousList === null) {
               if (parent.predicate === null)
-                parent.subject = list;
+                parent.subject = list2;
               else
-                parent.object = list;
+                parent.object = list2;
             } else {
-              this._emit(previousList, this.RDF_REST, list, this._graph);
+              this._emit(previousList, this.RDF_REST, list2, this._graph);
             }
-            this._emit(list, this.RDF_FIRST, item, this._graph);
+            this._emit(list2, this.RDF_FIRST, item, this._graph);
             this._saveContext(
               "formula",
               this._graph,
-              list,
+              list2,
               this.RDF_FIRST,
               this._graph = item
             );
@@ -15467,27 +15467,27 @@ var init_N3Parser = __esm({
             if ((item = this._readEntity(token)) === void 0)
               return;
         }
-        if (list === null)
-          this._subject = list = this._factory.blankNode();
+        if (list2 === null)
+          this._subject = list2 = this._factory.blankNode();
         if (token.type === "<<" || token.type === "<<(")
           stack[stack.length - 1].subject = this._subject;
         if (previousList === null) {
           if (parent.predicate === null)
-            parent.subject = list;
+            parent.subject = list2;
           else if (parent.object === null)
-            parent.predicate = list;
+            parent.predicate = list2;
           else
-            parent.object = list;
+            parent.object = list2;
         } else {
-          this._emit(previousList, this.RDF_REST, list, this._graph);
+          this._emit(previousList, this.RDF_REST, list2, this._graph);
         }
         if (item !== null) {
           if (this._n3Mode && (token.type === "IRI" || token.type === "prefixed" || token.type === "var" || token.type === "blank" || token.type === "literal")) {
-            this._saveContext("item", this._graph, list, this.RDF_FIRST, item);
+            this._saveContext("item", this._graph, list2, this.RDF_FIRST, item);
             this._subject = item, this._predicate = null;
             return this._getPathReader(this._readListItem);
           }
-          this._emit(list, this.RDF_FIRST, item, this._graph);
+          this._emit(list2, this.RDF_FIRST, item, this._graph);
         }
         return next;
       }
@@ -18161,11 +18161,11 @@ async function loadForeignPlugin(profile, context, {
   };
 }
 function hostGroupFor(context, origin, place) {
-  context[GROUP] ??= startGroup(context, origin, place).catch((error2) => {
-    delete context[GROUP];
+  context[GROUP2] ??= startGroup(context, origin, place).catch((error2) => {
+    delete context[GROUP2];
     throw error2;
   });
-  return context[GROUP];
+  return context[GROUP2];
 }
 async function startGroup(context, origin, place) {
   const { default: initializeWamHost } = await place.importModule(`${origin.scope}wam-host.js`);
@@ -18173,7 +18173,7 @@ async function startGroup(context, origin, place) {
   await context.audioWorklet.addModule(`${origin.scope}wam-events.js`);
   return groupId;
 }
-var ADAPTER_MODULES, GROUP;
+var ADAPTER_MODULES, GROUP2;
 var init_ForeignPlugin = __esm({
   "src/host/ForeignPlugin.js"() {
     init_ForeignLoader();
@@ -18183,7 +18183,7 @@ var init_ForeignPlugin = __esm({
     ADAPTER_MODULES = Object.freeze({
       wam: () => Promise.resolve().then(() => (init_WamAdapter(), WamAdapter_exports))
     });
-    GROUP = /* @__PURE__ */ Symbol.for("jigdaw.wamHostGroup");
+    GROUP2 = /* @__PURE__ */ Symbol.for("jigdaw.wamHostGroup");
   }
 });
 
@@ -24045,9 +24045,9 @@ var ScriptState = class _ScriptState {
     this.#changed();
   }
   /** Replace everything with what `readScripts` returned. A bad entry throws and changes nothing. */
-  load(list) {
+  load(list2) {
     const next = new _ScriptState();
-    for (const s of list) next.set(s.id, s);
+    for (const s of list2) next.set(s.id, s);
     this.#scripts = next.#scripts;
     this.#changed();
   }
@@ -24646,9 +24646,9 @@ var OPERATIONS = {
     const bySignalKind = (links) => {
       const grouped = /* @__PURE__ */ new Map();
       for (const link of links) {
-        const list = grouped.get(link.signalKind) ?? [];
-        list.push(link);
-        grouped.set(link.signalKind, list);
+        const list2 = grouped.get(link.signalKind) ?? [];
+        list2.push(link);
+        grouped.set(link.signalKind, list2);
       }
       return grouped;
     };
@@ -24690,14 +24690,14 @@ var OPERATIONS = {
       const outgoing = /* @__PURE__ */ new Map();
       for (const connection of state.connections.values()) {
         if (connection.to.node === change2.id) {
-          const list = incoming.get(connection.signalKind) ?? [];
-          list.push(connection);
-          incoming.set(connection.signalKind, list);
+          const list2 = incoming.get(connection.signalKind) ?? [];
+          list2.push(connection);
+          incoming.set(connection.signalKind, list2);
         }
         if (connection.from.node === change2.id) {
-          const list = outgoing.get(connection.signalKind) ?? [];
-          list.push(connection);
-          outgoing.set(connection.signalKind, list);
+          const list2 = outgoing.get(connection.signalKind) ?? [];
+          list2.push(connection);
+          outgoing.set(connection.signalKind, list2);
         }
       }
       const track = state.nodes.get(change2.id).track;
@@ -25485,14 +25485,14 @@ var MIDI2 = "midi";
 var kindOf2 = (connection) => isMidi(connection.signalKind) ? MIDI2 : AUDIO2;
 var intoMain = (connection) => connection.to.portSymbol === void 0 && (connection.to.portIndex ?? 0) === 0;
 function effectiveConnections(connections, { bypassed, passes }) {
-  let list = connections.map((c3) => c3);
+  let list2 = connections.map((c3) => c3);
   for (let guard = 0; guard <= connections.length + 1; guard++) {
-    const target2 = list.flatMap((c3) => [c3.from.node, c3.to.node]).find((id) => bypassed(id) && [AUDIO2, MIDI2].some((kind) => passes(id, kind) && list.some((c3) => c3.to.node === id && kindOf2(c3) === kind && intoMain(c3)) && list.some((c3) => c3.from.node === id && kindOf2(c3) === kind)));
+    const target2 = list2.flatMap((c3) => [c3.from.node, c3.to.node]).find((id) => bypassed(id) && [AUDIO2, MIDI2].some((kind) => passes(id, kind) && list2.some((c3) => c3.to.node === id && kindOf2(c3) === kind && intoMain(c3)) && list2.some((c3) => c3.from.node === id && kindOf2(c3) === kind)));
     if (target2 === void 0) break;
     for (const kind of [AUDIO2, MIDI2]) {
       if (!passes(target2, kind)) continue;
-      const into = list.filter((c3) => c3.to.node === target2 && kindOf2(c3) === kind && intoMain(c3));
-      const out = list.filter((c3) => c3.from.node === target2 && kindOf2(c3) === kind);
+      const into = list2.filter((c3) => c3.to.node === target2 && kindOf2(c3) === kind && intoMain(c3));
+      const out = list2.filter((c3) => c3.from.node === target2 && kindOf2(c3) === kind);
       if (into.length === 0 || out.length === 0) continue;
       const joined2 = [];
       for (const a2 of into) {
@@ -25502,10 +25502,10 @@ function effectiveConnections(connections, { bypassed, passes }) {
         }
       }
       const gone = /* @__PURE__ */ new Set([...into, ...out]);
-      list = [...list.filter((c3) => !gone.has(c3)), ...joined2];
+      list2 = [...list2.filter((c3) => !gone.has(c3)), ...joined2];
     }
   }
-  return list.filter((c3) => !bypassed(c3.from.node) && !(bypassed(c3.to.node) && passes(c3.to.node, kindOf2(c3)) && intoMain(c3)));
+  return list2.filter((c3) => !bypassed(c3.from.node) && !(bypassed(c3.to.node) && passes(c3.to.node, kindOf2(c3)) && intoMain(c3)));
 }
 
 // src/ops/EngineWiring.js
@@ -25730,15 +25730,15 @@ function expandComposites({ nodes, connections, treeOf = () => null, bypassed = 
     bypassed: bypassed(n2.id) === true,
     tree: treeOf(n2.id)?.kind === "composite" ? treeOf(n2.id) : null
   }));
-  let list = connections.map((c3) => c3);
+  let list2 = connections.map((c3) => c3);
   for (let guard = pending.length + 1e3; guard > 0; guard--) {
     const parent = pending.find((n2) => n2.tree !== null);
     if (!parent) break;
     const { composite, members } = parent.tree;
     const { inputs, outputs, params, inner } = boundaryOf(parent, composite);
-    const intoParent = (key) => list.filter((c3) => c3.to.node === parent.id && c3.to.portSymbol === void 0 && keyOf(c3.signalKind, c3.to.portIndex) === key).map((c3) => c3.from);
+    const intoParent = (key) => list2.filter((c3) => c3.to.node === parent.id && c3.to.portSymbol === void 0 && keyOf(c3.signalKind, c3.to.portIndex) === key).map((c3) => c3.from);
     const rewritten = [];
-    for (const c3 of list) {
+    for (const c3 of list2) {
       if (c3.from.node !== parent.id && c3.to.node !== parent.id) {
         rewritten.push(c3);
         continue;
@@ -25762,10 +25762,10 @@ function expandComposites({ nodes, connections, treeOf = () => null, bypassed = 
         };
       })
     ];
-    list = [...rewritten, ...inner];
+    list2 = [...rewritten, ...inner];
   }
   if (pending.some((n2) => n2.tree !== null)) throw new Error("a composite did not finish expanding");
-  return { nodes: pending.map(({ id, path, plugin, bypassed: out }) => ({ id, path, plugin, bypassed: out })), connections: list };
+  return { nodes: pending.map(({ id, path, plugin, bypassed: out }) => ({ id, path, plugin, bypassed: out })), connections: list2 };
 }
 
 // src/ops/ParameterOps.js
@@ -27461,7 +27461,7 @@ var SINGLES = Object.freeze(["transport", "master", "key"]);
 var same = (a2, b) => a2 === b || JSON.stringify(a2) === JSON.stringify(b);
 var isObject = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 var plain = ({ position: position2, ...entity }) => entity;
-var byId = (list) => new Map(list.map((entity) => [entity.id, plain(entity)]));
+var byId = (list2) => new Map(list2.map((entity) => [entity.id, plain(entity)]));
 function merge(from, to, now, path, conflicts) {
   if (same(from, to)) return now;
   if (same(now, from) || same(now, to)) return to;
@@ -27499,7 +27499,7 @@ function mergeStep(from, to, now) {
   }
   const left = dangling(target2);
   for (const [key, id] of left) target2[key] = target2[key].filter((entity) => entity.id !== id);
-  const [tracks, nodes] = [target2.tracks, target2.nodes].map((list) => new Set(list.map((e) => e.id)));
+  const [tracks, nodes] = [target2.tracks, target2.nodes].map((list2) => new Set(list2.map((e) => e.id)));
   const current2 = new Map(now.tracks.map((t) => [t.id, t]));
   const rerouted = (entity, was, key, ends2) => {
     if (entity[key] == null || ends2.has(entity[key])) return entity;
@@ -29080,8 +29080,19 @@ function readHostConfig(json) {
 }
 
 // src/engine/Fft.js
+var turns = /* @__PURE__ */ new Map();
+function turnsOf(n2) {
+  if (!turns.has(n2)) {
+    turns.set(n2, {
+      cos: Float64Array.from({ length: n2 / 2 }, (_, k) => Math.cos(-2 * Math.PI * k / n2)),
+      sin: Float64Array.from({ length: n2 / 2 }, (_, k) => Math.sin(-2 * Math.PI * k / n2))
+    });
+  }
+  return turns.get(n2);
+}
 function fft(re, im) {
   const n2 = re.length;
+  const { cos, sin } = turnsOf(n2);
   for (let i2 = 1, j = 0; i2 < n2; i2++) {
     let bit = n2 >> 1;
     for (; j & bit; bit >>= 1) j ^= bit;
@@ -29092,10 +29103,10 @@ function fft(re, im) {
     }
   }
   for (let size = 2; size <= n2; size <<= 1) {
-    const step = -2 * Math.PI / size;
+    const every2 = n2 / size;
     for (let k = 0; k < size / 2; k++) {
-      const c3 = Math.cos(step * k);
-      const s = Math.sin(step * k);
+      const c3 = cos[k * every2];
+      const s = sin[k * every2];
       for (let i2 = k; i2 < n2; i2 += size) {
         const j = i2 + size / 2;
         const x = re[j] * c3 - im[j] * s;
@@ -29196,13 +29207,14 @@ var TruePeak = class {
   }
 };
 var Loudness = class {
-  constructor(sampleRate) {
+  /** `truePeak` false leaves it out, at zero, which halves the work. */
+  constructor(sampleRate, { truePeak = true } = {}) {
     if (!(sampleRate > 0)) throw new Error(`Loudness needs a sample rate: ${sampleRate}`);
     this.blockFrames = Math.round(sampleRate / 10);
     this.left = new Weighting(sampleRate);
     this.right = new Weighting(sampleRate);
-    this.peakLeft = new TruePeak();
-    this.peakRight = new TruePeak();
+    this.peakLeft = truePeak ? new TruePeak() : null;
+    this.peakRight = truePeak ? new TruePeak() : null;
     this.ring = new Float64Array(SHORT_BLOCKS);
     this.counts = new Uint32Array(STEPS2);
     this.energies = new Float64Array(STEPS2);
@@ -29212,8 +29224,8 @@ var Loudness = class {
   reset() {
     this.left.reset();
     this.right.reset();
-    this.peakLeft.reset();
-    this.peakRight.reset();
+    this.peakLeft?.reset();
+    this.peakRight?.reset();
     this.counts.fill(0);
     this.energies.fill(0);
     this.frames = 0;
@@ -29230,10 +29242,12 @@ var Loudness = class {
   process(left, right) {
     const l = Number.isFinite(left) ? left : 0;
     const r = Number.isFinite(right) ? right : 0;
-    const peakLeft = this.peakLeft.process(l);
-    const peakRight = this.peakRight.process(r);
-    if (peakLeft > this.truePeak) this.truePeak = peakLeft;
-    if (peakRight > this.truePeak) this.truePeak = peakRight;
+    if (this.peakLeft !== null) {
+      const peakLeft = this.peakLeft.process(l);
+      const peakRight = this.peakRight.process(r);
+      if (peakLeft > this.truePeak) this.truePeak = peakLeft;
+      if (peakRight > this.truePeak) this.truePeak = peakRight;
+    }
     const wl = this.left.process(l);
     const wr = this.right.process(r);
     this.sum += wl * wl + wr * wr;
@@ -29270,11 +29284,11 @@ var Loudness = class {
   integrated() {
     return this.gated(this.gated(-Infinity) - 10);
   }
-  gated(above) {
+  gated(above2) {
     let count2 = 0;
     let energy = 0;
     for (let step = 0; step < STEPS2; step++) {
-      if (FLOOR + (step + 0.5) * STEP <= above) continue;
+      if (FLOOR + (step + 0.5) * STEP <= above2) continue;
       count2 += this.counts[step];
       energy += this.energies[step];
     }
@@ -29360,7 +29374,7 @@ function measureBands(buffer, firstChannel) {
   const names = Object.keys(BANDS);
   const edges2 = Object.values(BANDS).map((hz) => hz * WINDOW / buffer.sampleRate);
   const bandOf = Uint8Array.from({ length: WINDOW / 2 + 1 }, (_, bin) => edges2.findLastIndex((edge) => bin >= edge));
-  const hann = Float64Array.from({ length: WINDOW }, (_, i2) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i2 / WINDOW));
+  const hann2 = Float64Array.from({ length: WINDOW }, (_, i2) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i2 / WINDOW));
   const re = new Float64Array(WINDOW);
   const im = new Float64Array(WINDOW);
   const powers = new Float64Array(names.length);
@@ -29372,8 +29386,8 @@ function measureBands(buffer, firstChannel) {
       for (let i2 = 0; i2 < WINDOW; i2++) {
         const at = start + i2;
         const inside2 = at >= 0 && at < buffer.length;
-        re[i2] = inside2 ? left[at] * hann[i2] : 0;
-        im[i2] = inside2 ? right[at] * hann[i2] : 0;
+        re[i2] = inside2 ? left[at] * hann2[i2] : 0;
+        im[i2] = inside2 ? right[at] * hann2[i2] : 0;
         loud ||= re[i2] !== 0 || im[i2] !== 0;
       }
       if (!loud) continue;
@@ -29640,8 +29654,8 @@ function audioFrom(clip, cut, transport) {
   const end = clip.startBeat + clip.lengthBeats;
   const at = clip.startBeat + cut;
   const loop = clip.loopBeats && clip.loopBeats < clip.lengthBeats ? clip.loopBeats : null;
-  const round2 = loop === null ? 0 : Math.floor(cut / loop + 1e-9);
-  const repeat = clip.startBeat + round2 * (loop ?? 0);
+  const round3 = loop === null ? 0 : Math.floor(cut / loop + 1e-9);
+  const repeat = clip.startBeat + round3 * (loop ?? 0);
   const into = at - repeat > 1e-9 ? transport.secondsAtBeat(at) - transport.secondsAtBeat(repeat) : 0;
   const next = loop === null ? end : Math.min(end, repeat + loop);
   const looped = (startBeat, lengthBeats) => ({ startBeat, lengthBeats, offsetSeconds: clip.offsetSeconds, ...lengthBeats > loop ? { loopBeats: loop } : {} });
@@ -30122,6 +30136,1146 @@ function createAudioComparison(ctx2, dispatcher) {
     return { gainDb };
   }
   return { compare: (options) => run(options, false), measure: (options) => run(options, true), audition };
+}
+
+// src/quality/Hearing.js
+var BARK_EDGES = Object.freeze([0, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2e3, 2320, 2700, 3150, 3700, 4400, 5300, 6400, 7700, 9500, 12e3, 15500]);
+var BARK_BANDS = BARK_EDGES.length - 1;
+var UPWARD_DB = 10;
+var DOWNWARD_DB = 27;
+var COVERED_DB = 6;
+var LOUDNESS_POWER = 0.23;
+var SPREAD = Float64Array.from({ length: BARK_BANDS * BARK_BANDS }, (_, i2) => {
+  const from = Math.floor(i2 / BARK_BANDS);
+  const to = i2 % BARK_BANDS;
+  return 10 ** (-(to >= from ? (to - from) * UPWARD_DB : (from - to) * DOWNWARD_DB) / 10);
+});
+function spread(from, offset, into) {
+  into.fill(0);
+  for (let a2 = 0; a2 < BARK_BANDS; a2++) {
+    const power = from[offset + a2];
+    if (power === 0) continue;
+    for (let b = 0; b < BARK_BANDS; b++) into[b] += power * SPREAD[a2 * BARK_BANDS + b];
+  }
+}
+function bandsOfBins(size, sampleRate) {
+  return Int8Array.from({ length: size / 2 + 1 }, (_, bin) => {
+    const hz = bin * sampleRate / size;
+    return hz >= BARK_EDGES[BARK_BANDS] ? -1 : BARK_EDGES.findLastIndex((edge) => hz >= edge);
+  });
+}
+
+// src/quality/PartListener.js
+var WINDOW_SECONDS = 0.085;
+var ATTACK_WINDOW_SECONDS = 0.021;
+var windowFor = (seconds, sampleRate) => 2 ** Math.round(Math.log2(seconds * sampleRate));
+var hann = (size) => Float64Array.from({ length: size }, (_, i2) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i2 / size));
+var Frames = class {
+  constructor(size, onFrame) {
+    this.size = size;
+    this.onFrame = onFrame;
+    this.window = hann(size);
+    this.left = new Float64Array(size);
+    this.right = new Float64Array(size);
+    this.re = new Float64Array(size);
+    this.im = new Float64Array(size);
+    this.filled = size / 2;
+  }
+  push(l, r) {
+    this.left[this.filled] = l;
+    this.right[this.filled] = r;
+    if (++this.filled < this.size) return;
+    let loud = false;
+    for (let i2 = 0; i2 < this.size; i2++) {
+      this.re[i2] = this.left[i2] * this.window[i2];
+      this.im[i2] = this.right[i2] * this.window[i2];
+      loud ||= this.re[i2] !== 0 || this.im[i2] !== 0;
+    }
+    if (loud) fft(this.re, this.im);
+    this.onFrame(this.re, this.im);
+    this.left.copyWithin(0, this.size / 2);
+    this.right.copyWithin(0, this.size / 2);
+    this.filled = this.size / 2;
+  }
+};
+var powerAt = (re, im, bin) => {
+  const mirror = (re.length - bin) % re.length;
+  return re[bin] * re[bin] + im[bin] * im[bin] + (mirror === bin ? 0 : re[mirror] * re[mirror] + im[mirror] * im[mirror]);
+};
+var PartListener = class {
+  /** `attacks`: find where sounds begin, for a part whose notes are not known. `truePeak`: measure it, for a mix. */
+  constructor(sampleRate, { attacks = false, truePeak = false } = {}) {
+    this.sampleRate = sampleRate;
+    this.frames = 0;
+    this.nonFinite = 0;
+    this.loudness = new Loudness(sampleRate, { truePeak });
+    this.energies = [];
+    this.bands = [];
+    const size = windowFor(WINDOW_SECONDS, sampleRate);
+    const bandOf = bandsOfBins(size, sampleRate);
+    const scale = 1 / (size * hann(size).reduce((sum, w2) => sum + w2 * w2, 0));
+    this.slow = new Frames(size, (re, im) => {
+      const powers = new Float64Array(BARK_BANDS);
+      for (let bin = 0; bin < bandOf.length; bin++) if (bandOf[bin] >= 0) powers[bandOf[bin]] += powerAt(re, im, bin) * scale;
+      for (const power of powers) this.bands.push(power);
+    });
+    this.quick = attacks ? [] : null;
+    if (attacks) {
+      const quickSize = windowFor(ATTACK_WINDOW_SECONDS, sampleRate);
+      const quickBandOf = bandsOfBins(quickSize, sampleRate);
+      const powers = new Float64Array(BARK_BANDS);
+      this.fast = new Frames(quickSize, (re, im) => {
+        powers.fill(0);
+        for (let bin = 1; bin < quickBandOf.length; bin++) if (quickBandOf[bin] >= 0) powers[quickBandOf[bin]] += powerAt(re, im, bin);
+        for (const power of powers) this.quick.push(power ** LOUDNESS_POWER);
+      });
+    }
+  }
+  /** The next samples of each side, of one length. */
+  push(left, right) {
+    const { loudness } = this;
+    for (let i2 = 0; i2 < left.length; i2++) {
+      let l = left[i2];
+      let r = right[i2];
+      if (!Number.isFinite(l) || !Number.isFinite(r)) {
+        this.nonFinite++;
+        l = 0;
+        r = 0;
+      }
+      loudness.process(l, r);
+      if (loudness.inBlock === 0) this.energies.push(loudness.meanOfLast(1));
+      this.slow.push(l, r);
+      this.fast?.push(l, r);
+    }
+    this.frames += left.length;
+  }
+  /** What was heard. Nothing may be pushed after it. */
+  finish() {
+    for (let i2 = 0; i2 < this.slow.size / 2; i2++) this.slow.push(0, 0);
+    for (let i2 = 0; this.fast && i2 < this.fast.size / 2; i2++) this.fast.push(0, 0);
+    return {
+      sampleRate: this.sampleRate,
+      seconds: this.frames / this.sampleRate,
+      nonFinite: this.nonFinite,
+      /** Zero where it was not measured. */
+      truePeak: this.loudness.truePeak,
+      /** Mean K-weighted energy of each tenth of a second, both sides added. */
+      energies: Float64Array.from(this.energies),
+      energySeconds: this.loudness.blockFrames / this.sampleRate,
+      /** Power in each band of each frame, in a row. Frame n is centred on n * frameSeconds. */
+      bands: Float32Array.from(this.bands),
+      frameSeconds: this.slow.size / 2 / this.sampleRate,
+      /** Where notes are not known: how loud each band seems, some hundred times a second, and where sounds begin. */
+      quick: this.quick && Float32Array.from(this.quick),
+      quickSeconds: this.quick && this.fast.size / 2 / this.sampleRate,
+      attackSeconds: this.quick && attacksIn(this.quick, this.fast.size / 2 / this.sampleRate)
+    };
+  }
+};
+var LEAST_RISE = 0.2;
+var STANDS_OUT = 1.5;
+var APART = 0.06;
+function attacksIn(loud, step) {
+  const frames = loud.length / BARK_BANDS;
+  const totals = Array.from({ length: frames }, (_, f) => {
+    let sum = 0;
+    for (let b = 0; b < BARK_BANDS; b++) sum += loud[f * BARK_BANDS + b];
+    return sum;
+  });
+  const sounding2 = totals.filter((t) => t > 0).sort((a2, b) => a2 - b);
+  if (sounding2.length === 0) return [];
+  const usual = sounding2[Math.floor(0.9 * (sounding2.length - 1))];
+  const rises = totals.map((_, f) => {
+    let rise = 0;
+    for (let b = 0; b < BARK_BANDS; b++) rise += Math.max(0, loud[f * BARK_BANDS + b] - (f >= 2 ? loud[(f - 2) * BARK_BANDS + b] : 0));
+    return rise / usual;
+  });
+  const near3 = Math.round(0.1 / step);
+  const found = [];
+  for (let i2 = 0; i2 < frames; i2++) {
+    if (rises[i2] < LEAST_RISE) continue;
+    let sum = 0;
+    let count2 = 0;
+    let highest = true;
+    for (let j = Math.max(0, i2 - near3); j <= Math.min(frames - 1, i2 + near3); j++) {
+      sum += rises[j];
+      count2++;
+      if (Math.abs(j - i2) <= 3 && (rises[j] > rises[i2] || rises[j] === rises[i2] && j < i2)) highest = false;
+    }
+    if (!highest || rises[i2] < STANDS_OUT * sum / count2) continue;
+    if (found.length > 0 && i2 * step - found.at(-1) < APART) continue;
+    found.push(i2 * step);
+  }
+  return found;
+}
+
+// src/quality/Layout.js
+var SLOTS_PER_BEAT = 12;
+function createLayout({ bars, endSeconds }) {
+  if (!Array.isArray(bars) || bars.length === 0) throw new Error("a song has at least one bar");
+  const starts = [...bars.map((b) => b.seconds), endSeconds];
+  if (starts.some((s, i2) => !Number.isFinite(s) || i2 > 0 && s <= starts[i2 - 1])) throw new Error("each bar starts after the one before it, in seconds, and the song ends after the last");
+  const beats2 = [];
+  let beat = 0;
+  for (const { beats: length } of bars) {
+    if (!(length > 0)) throw new Error(`a bar has beats: ${length}`);
+    beats2.push(beat);
+    beat += length;
+  }
+  beats2.push(beat);
+  const last = (list2, value2) => {
+    if (value2 < list2[0] || value2 >= list2[list2.length - 1]) return -1;
+    let low = 0;
+    let high = list2.length - 1;
+    while (high - low > 1) {
+      const middle2 = low + high >> 1;
+      if (list2[middle2] <= value2) low = middle2;
+      else high = middle2;
+    }
+    return low;
+  };
+  return Object.freeze({
+    count: bars.length,
+    beatsIn: (bar) => bars[bar].beats,
+    startOf: (bar) => starts[bar],
+    barAtSeconds: (seconds) => last(starts, seconds),
+    /** `{ bar, slot }` for a beat, or null outside the song. A note a little ahead of a bar line belongs to the bar it leads into. */
+    placeOfBeat(value2) {
+      const at = Math.round(value2 * SLOTS_PER_BEAT) / SLOTS_PER_BEAT;
+      const bar = last(beats2, at + 1e-9);
+      return bar < 0 ? null : { bar, slot: Math.round((at - beats2[bar]) * SLOTS_PER_BEAT) };
+    },
+    beatAtSeconds(seconds) {
+      const bar = last(starts, seconds);
+      return bar < 0 ? null : beats2[bar] + (seconds - starts[bar]) / (starts[bar + 1] - starts[bar]) * bars[bar].beats;
+    }
+  });
+}
+function checkSections(sections, layout) {
+  return sections.map(({ name, fromBar, bars }) => {
+    if (typeof name !== "string" || name === "") throw new Error("a section has a name");
+    const from = fromBar - 1;
+    if (!Number.isInteger(from) || !Number.isInteger(bars) || from < 0 || bars < 1 || from + bars > layout.count) {
+      throw new Error(`section ${name} is outside the song: ${bars} bars from bar ${fromBar} of ${layout.count}`);
+    }
+    return { name, from, to: from + bars };
+  });
+}
+
+// src/quality/Masking.js
+var PRESENT_DB = 30;
+var NAMES = Object.keys(BANDS);
+var GROUP = Uint8Array.from({ length: BARK_BANDS }, (_, band) => Object.values(BANDS).findLastIndex((hz) => (BARK_EDGES[band] + BARK_EDGES[band + 1]) / 2 >= hz));
+function usualPower({ bands }) {
+  const peaks = [];
+  for (let at = 0; at < bands.length; at += BARK_BANDS) {
+    let peak = 0;
+    for (let b = 0; b < BARK_BANDS; b++) if (bands[at + b] > peak) peak = bands[at + b];
+    if (peak > 0) peaks.push(peak);
+  }
+  if (peaks.length === 0) return 0;
+  peaks.sort((a2, b) => a2 - b);
+  const loudest = peaks[peaks.length - 1];
+  const playing = peaks.filter((p) => p > loudest * 1e-4);
+  return playing[Math.floor(0.9 * (playing.length - 1))];
+}
+function measureMasking(sounds2, layout) {
+  const count2 = sounds2.length;
+  const frames = Math.max(...sounds2.map((s) => s.bands.length / BARK_BANDS));
+  const least = sounds2.map((s) => usualPower(s) * 10 ** (-PRESENT_DB / 10));
+  const covering = 10 ** (-COVERED_DB / 10);
+  const groups = NAMES.length;
+  const width = groups * (count2 + 1);
+  const sums = sounds2.map(() => new Float64Array(layout.count * width));
+  const spreads = sounds2.map(() => new Float64Array(BARK_BANDS));
+  const total = new Float64Array(BARK_BANDS);
+  const { frameSeconds } = sounds2[0];
+  for (let frame = 0; frame < frames; frame++) {
+    const bar = layout.barAtSeconds(frame * frameSeconds);
+    if (bar < 0) continue;
+    const at = frame * BARK_BANDS;
+    total.fill(0);
+    for (let p = 0; p < count2; p++) {
+      if (at >= sounds2[p].bands.length) {
+        spreads[p].fill(0);
+        continue;
+      }
+      spread(sounds2[p].bands, at, spreads[p]);
+      for (let b = 0; b < BARK_BANDS; b++) total[b] += spreads[p][b];
+    }
+    for (let p = 0; p < count2; p++) {
+      const { bands } = sounds2[p];
+      if (at >= bands.length || least[p] === 0) continue;
+      for (let b = 0; b < BARK_BANDS; b++) {
+        const power = bands[at + b];
+        if (power < least[p]) continue;
+        const place = bar * width + GROUP[b] * (count2 + 1);
+        const loudness = power ** LOUDNESS_POWER;
+        sums[p][place] += loudness;
+        if (power >= (total[b] - spreads[p][b]) * covering) continue;
+        let most = -1;
+        for (let q2 = 0; q2 < count2; q2++) if (q2 !== p && (most < 0 || spreads[q2][b] > spreads[most][b])) most = q2;
+        sums[p][place + 1 + most] += loudness;
+      }
+    }
+  }
+  return {
+    share(part, from, to) {
+      let all = 0;
+      const by = new Float64Array(count2);
+      const own = new Float64Array(groups);
+      const hidden = new Float64Array(groups);
+      for (let bar = from; bar < to; bar++) {
+        for (let g2 = 0; g2 < groups; g2++) {
+          const place = bar * width + g2 * (count2 + 1);
+          own[g2] += sums[part][place];
+          for (let q2 = 0; q2 < count2; q2++) {
+            by[q2] += sums[part][place + 1 + q2];
+            hidden[g2] += sums[part][place + 1 + q2];
+          }
+        }
+      }
+      for (const value2 of own) all += value2;
+      if (all === 0) return null;
+      return {
+        covered: by.reduce((a2, b) => a2 + b, 0) / all,
+        by: [...by].map((value2, index) => ({ part: index, share: value2 / all })).filter((b) => b.share > 0).sort((a2, b) => b.share - a2.share),
+        // Only bands that carry some of the part: all of nothing much is not worth saying.
+        bands: Object.fromEntries(NAMES.map((name, g2) => [name, own[g2] / all]).filter(([, share]) => share >= 0.05).map(([name]) => [name, hidden[NAMES.indexOf(name)] / own[NAMES.indexOf(name)]]))
+      };
+    }
+  };
+}
+
+// src/quality/Repetition.js
+var SAME_NOTES = 0.9;
+var SAME_TONE_DB = 6;
+var SAME_SOUND = 0.25;
+var STEPS3 = 8;
+var SILENT_DB = 25;
+var decibels = (power) => 10 * Math.log10(power);
+function barTones({ bands, frameSeconds }, layout) {
+  const found = Array.from({ length: layout.count }, () => new Float64Array(BARK_BANDS));
+  const frames = new Uint32Array(layout.count);
+  for (let at = 0, frame = 0; at < bands.length; at += BARK_BANDS, frame++) {
+    const seconds = frame * frameSeconds;
+    const bar = layout.barAtSeconds(seconds);
+    if (bar < 0) continue;
+    if (seconds - layout.startOf(bar) < frameSeconds || layout.startOf(bar + 1) - seconds < frameSeconds) continue;
+    frames[bar]++;
+    for (let b = 0; b < BARK_BANDS; b++) found[bar][b] += bands[at + b];
+  }
+  return found.map((tone2, bar) => tone2.map((power) => power / Math.max(1, frames[bar])));
+}
+function barPictures({ quick, quickSeconds }, layout) {
+  const found = Array.from({ length: layout.count }, () => new Float64Array(STEPS3 * BARK_BANDS));
+  for (let frame = 0; frame * BARK_BANDS < quick.length; frame++) {
+    const seconds = frame * quickSeconds;
+    const bar = layout.barAtSeconds(seconds);
+    if (bar < 0) continue;
+    const start = layout.startOf(bar);
+    const place = (seconds - start) / (layout.startOf(bar + 1) - start) * STEPS3 - 0.5;
+    const step = Math.floor(place);
+    for (const [at, share] of [[step, step + 1 - place], [step + 1, place - step]]) {
+      if (at < 0 || at >= STEPS3) continue;
+      for (let b = 0; b < BARK_BANDS; b++) found[bar][at * BARK_BANDS + b] += share * quick[frame * BARK_BANDS + b];
+    }
+  }
+  return found;
+}
+function pictureDifference(a2, b) {
+  let apart2 = 0;
+  let all = 0;
+  for (let i2 = 0; i2 < a2.length; i2++) {
+    apart2 += (a2[i2] - b[i2]) ** 2;
+    all += a2[i2] ** 2 + b[i2] ** 2;
+  }
+  return all === 0 ? 0 : Math.sqrt(2 * apart2 / all);
+}
+function differenceDb(a2, b) {
+  const least = Math.max(...a2, ...b) * 1e-3;
+  let sum = 0;
+  let count2 = 0;
+  for (let i2 = 0; i2 < a2.length; i2++) {
+    if (a2[i2] < least && b[i2] < least) continue;
+    sum += (decibels(Math.max(a2[i2], least)) - decibels(Math.max(b[i2], least))) ** 2;
+    count2++;
+  }
+  return count2 === 0 ? 0 : Math.sqrt(sum / count2);
+}
+function agreement(a2, b) {
+  if (a2.size === 0 && b.size === 0) return 1;
+  let both = 0;
+  for (const note of a2) if (b.has(note)) both++;
+  return both / (a2.size + b.size - both);
+}
+function numberBars(sound, notes, layout) {
+  const tones = barTones(sound, layout);
+  const pictures = notes === null ? barPictures(sound, layout) : null;
+  const least = usualPower(sound) * 10 ** (-SILENT_DB / 10);
+  const same4 = (i2, j) => notes === null ? pictureDifference(pictures[i2], pictures[j]) <= SAME_SOUND : agreement(notes[i2], notes[j]) >= SAME_NOTES && differenceDb(tones[i2], tones[j]) <= SAME_TONE_DB;
+  const kinds = [];
+  return tones.map((tone2, i2) => {
+    if (Math.max(...tone2) <= least && !(notes?.[i2].size > 0)) return 0;
+    const like = kinds.findIndex((k) => same4(k, i2));
+    return like >= 0 ? like + 1 : kinds.push(i2);
+  });
+}
+function longestLoop(rows) {
+  const count2 = rows[0].length;
+  const same4 = (i2, j) => rows.every((row) => row[i2] === row[j]);
+  const heard = (i2) => rows.some((row) => row[i2] !== 0);
+  let best = null;
+  for (let period = 1; period <= Math.min(16, Math.floor(count2 / 2)); period++) {
+    let from = 0;
+    for (let i2 = period; i2 <= count2; i2++) {
+      if (i2 < count2 && same4(i2, i2 - period)) continue;
+      const bars = i2 - from;
+      if (bars >= 2 * period && bars > (best?.bars ?? 0) && Array.from({ length: period }, (_, k) => from + k).some(heard)) {
+        best = { fromBar: from + 1, bars, periodBars: period, times: Math.floor(bars / period) };
+      }
+      from = i2 - period + 1;
+    }
+  }
+  return best;
+}
+function likeness(rows, earlier, later) {
+  let same4 = 0;
+  let all = 0;
+  for (let bar = 0; bar < Math.max(earlier.to - earlier.from, later.to - later.from); bar++) {
+    for (const row of rows) {
+      const [a2, b] = [earlier, later].map((s) => s.from + bar < s.to ? row[s.from + bar] : 0);
+      if (a2 === 0 && b === 0) continue;
+      all++;
+      if (a2 === b) same4++;
+    }
+  }
+  return all === 0 ? 0 : same4 / all;
+}
+
+// src/quality/SongCheck.js
+var LIMITS = Object.freeze({
+  /** A join between sections is flat where every one of these is under its limit and no part comes in or goes out. */
+  flatLoudnessLu: 1,
+  flatDensityRatio: 1.15,
+  flatToneDb: 1.5,
+  /** The busiest section against the calmest, over the whole song. */
+  evenDensityRatio: 1.25,
+  /** How much of a part may be covered in a section. */
+  covered: 0.5,
+  /** The whole arrangement, unchanged, this many times round and for this many bars. */
+  loopTimes: 4,
+  loopBars: 16,
+  /** How like an earlier section one has to be for something to have come back, in a song of at least this many sections. */
+  returns: 0.25,
+  returnSections: 4,
+  truePeakDbTP: -1
+});
+var round = (value2, places = 1) => value2 === null || !Number.isFinite(value2) ? null : Math.round(value2 * 10 ** places) / 10 ** places;
+var percent = (share) => Math.round(share * 100);
+var lufs2 = (energy) => -0.691 + 10 * Math.log10(energy);
+var mean = (list2) => list2.reduce((a2, b) => a2 + b, 0) / list2.length;
+function windows(energies, length) {
+  const found = [];
+  let sum = 0;
+  for (let i2 = 0; i2 < energies.length; i2++) {
+    sum += energies[i2];
+    if (i2 >= length) sum -= energies[i2 - length];
+    if (i2 >= length - 1) found.push(Math.max(0, sum / length));
+  }
+  return found;
+}
+var above = (list2, level) => list2.filter((e) => e > 0 && lufs2(e) >= level);
+function integratedLoudness(energies) {
+  const audible = above(windows(energies, 4), -70);
+  if (audible.length === 0) return null;
+  return lufs2(mean(above(audible, lufs2(mean(audible)) - 10)));
+}
+function loudnessRange(energies) {
+  const audible = above(windows(energies, 30), -70);
+  if (audible.length === 0) return null;
+  const levels = above(audible, lufs2(mean(audible)) - 20).map(lufs2).sort((a2, b) => a2 - b);
+  const at = (share) => levels[Math.round(share * (levels.length - 1))];
+  return at(0.95) - at(0.1);
+}
+function placeNotes({ notes, sound }, layout) {
+  const known = Array.isArray(notes);
+  if (!known && sound.attackSeconds === null) throw new Error("a part without notes is listened to for where its sounds begin");
+  const perBar = known ? Array.from({ length: layout.count }, () => /* @__PURE__ */ new Set()) : null;
+  const attacks = Array.from({ length: layout.count }, () => /* @__PURE__ */ new Set());
+  const beats2 = known ? notes.map((n2) => n2.startBeat) : sound.attackSeconds.map(layout.beatAtSeconds).filter((beat) => beat !== null);
+  beats2.forEach((beat, i2) => {
+    const place = layout.placeOfBeat(beat);
+    if (!place) return;
+    attacks[place.bar].add(place.slot);
+    if (known) perBar[place.bar].add(`${place.slot}:${notes[i2].pitch}`);
+  });
+  return { perBar, attacks, from: known ? "notes" : "sound" };
+}
+function density(lists, layout, from, to) {
+  let beats2 = 0;
+  let attacks = 0;
+  let off = 0;
+  for (let bar = from; bar < to; bar++) {
+    beats2 += layout.beatsIn(bar);
+    for (const slot of new Set(lists.flatMap((list2) => [...list2[bar]]))) {
+      attacks++;
+      if (slot % SLOTS_PER_BEAT !== 0) off++;
+    }
+  }
+  return { attacksPerBeat: attacks / beats2, offBeat: attacks === 0 ? null : off / attacks };
+}
+var slice = (sound, layout, from, to) => sound.energies.slice(Math.round(layout.startOf(from) / sound.energySeconds), Math.round(layout.startOf(to) / sound.energySeconds));
+function tone(sound, layout, from, to) {
+  const powers = new Float64Array(BARK_BANDS);
+  const first3 = Math.ceil(layout.startOf(from) / sound.frameSeconds);
+  const end = Math.min(sound.bands.length / BARK_BANDS, Math.ceil(layout.startOf(to) / sound.frameSeconds));
+  for (let frame = first3; frame < end; frame++) for (let b = 0; b < BARK_BANDS; b++) powers[b] += sound.bands[frame * BARK_BANDS + b];
+  const all = powers.reduce((a2, b) => a2 + b, 0);
+  return all === 0 ? null : powers.map((p) => p / all);
+}
+var list = (names) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+function checkSong({ bars, endSeconds, sections: given, parts: parts2, mix }) {
+  if (!parts2?.length) throw new Error("a song has at least one part");
+  const layout = createLayout({ bars, endSeconds });
+  const sections = checkSections(given, layout);
+  const sounds2 = [...parts2.map((p) => p.sound), mix.sound];
+  if (sounds2.some((s) => s.sampleRate !== mix.sound.sampleRate)) throw new Error(`every part has the sample rate of the mix, ${mix.sound.sampleRate} Hz`);
+  const names = parts2.map((p) => p.name);
+  if (new Set(names).size !== names.length) throw new Error("each part has a name of its own");
+  const own = parts2.map((p, i2) => i2).filter((i2) => !parts2[i2].derived);
+  const placed = new Map(own.map((i2) => [i2, placeNotes(parts2[i2], layout)]));
+  const rows = new Map(own.map((i2) => [i2, numberBars(parts2[i2].sound, placed.get(i2).perBar, layout)]));
+  const masking = measureMasking(parts2.map((p) => p.sound), layout);
+  const attacks = own.map((i2) => placed.get(i2).attacks);
+  const hints = [];
+  const hint3 = (check2, message, where2 = {}) => hints.push({ check: check2, ...where2, message });
+  const plays = (i2, { from, to }) => rows.get(i2).slice(from, to).some((n2) => n2 !== 0);
+  const covered = (i2, from, to) => {
+    const found = masking.share(i2, from, to);
+    return found && { coveredPercent: percent(found.covered), by: found.by.filter((b) => b.share >= 0.05).map((b) => ({ part: names[b.part], percent: percent(b.share) })), bandsPercent: Object.fromEntries(Object.entries(found.bands).map(([band, share]) => [band, percent(share)])) };
+  };
+  const loudness = {
+    integratedLufs: round(integratedLoudness(mix.sound.energies)),
+    rangeLu: round(loudnessRange(mix.sound.energies)),
+    truePeakDbTP: mix.finished && mix.sound.truePeak > 0 ? round(20 * Math.log10(mix.sound.truePeak)) : null,
+    finished: mix.finished
+  };
+  if (loudness.truePeakDbTP !== null && loudness.truePeakDbTP > LIMITS.truePeakDbTP) hint3("loudness", `The true peak is ${loudness.truePeakDbTP} dBTP, over ${LIMITS.truePeakDbTP}, so a lossy file or a converter may clip.`);
+  for (const [i2, { sound: { nonFinite } }] of parts2.entries()) if (nonFinite) hint3("loudness", `${names[i2]} has ${nonFinite} samples that are not numbers. They were measured as silence.`, { part: names[i2] });
+  const told = sections.map((section, at) => {
+    const { from, to } = section;
+    const busy = density(attacks, layout, from, to);
+    const playing = own.filter((i2) => plays(i2, section));
+    const earlier = sections.slice(0, at).map((s) => ({ section: s.name, share: likeness([...rows.values()], s, section) })).sort((a2, b) => b.share - a2.share)[0];
+    return {
+      section,
+      playing,
+      tone: tone(mix.sound, layout, from, to),
+      out: {
+        name: section.name,
+        fromBar: from + 1,
+        bars: to - from,
+        loudnessLufs: round(integratedLoudness(slice(mix.sound, layout, from, to))),
+        attacksPerBeat: round(busy.attacksPerBeat, 2),
+        offBeatPercent: busy.offBeat === null ? null : percent(busy.offBeat),
+        parts: playing.map((i2) => names[i2]),
+        likeEarlier: earlier && earlier.share > 0 ? { section: earlier.section, percent: percent(earlier.share) } : null
+      }
+    };
+  });
+  told.forEach((now, at) => {
+    if (at === 0) return;
+    const was = told[at - 1];
+    const comeIn = now.playing.filter((i2) => !was.playing.includes(i2)).map((i2) => names[i2]);
+    const goOut = was.playing.filter((i2) => !now.playing.includes(i2)).map((i2) => names[i2]);
+    const levels = [was.out.loudnessLufs, now.out.loudnessLufs];
+    const lu = levels.includes(null) ? null : round(levels[1] - levels[0]);
+    const rates2 = [was.out.attacksPerBeat, now.out.attacksPerBeat];
+    const ratio = Math.max(...rates2) === 0 ? 1 : Math.max(...rates2) / Math.min(...rates2);
+    const toneDb = was.tone && now.tone ? round(differenceDb(was.tone, now.tone)) : null;
+    now.out.change = { from: was.out.name, loudnessLu: lu, attacksPerBeat: round(rates2[1] - rates2[0], 2), toneDb, comeIn, goOut };
+    if (comeIn.length === 0 && goOut.length === 0 && lu !== null && toneDb !== null && Math.abs(lu) < LIMITS.flatLoudnessLu && ratio < LIMITS.flatDensityRatio && toneDb < LIMITS.flatToneDb) {
+      hint3("contrast", `${now.out.name} is hardly different from ${was.out.name}: ${Math.abs(lu)} LU in loudness, ${toneDb} dB in tone, much the same rhythm, and no part comes in or goes out.`, { section: now.out.name });
+    }
+  });
+  if (sections.length < 2) hint3("contrast", "There are not two sections to compare, so contrast was not measured.");
+  const rates = told.map((t) => t.out.attacksPerBeat).filter((rate) => rate > 0);
+  if (rates.length >= 3 && Math.max(...rates) / Math.min(...rates) < LIMITS.evenDensityRatio) {
+    hint3("density", `Every section is about as busy as the rest, from ${Math.min(...rates)} to ${Math.max(...rates)} attacks in a beat.`);
+  }
+  const everyBar = { from: 0, to: layout.count };
+  const spans = sections.length > 0 ? sections : [{ name: null, ...everyBar }];
+  const partsOut = parts2.map((part, i2) => {
+    const level = { name: part.name, loudnessLufs: round(integratedLoudness(part.sound.energies)) };
+    if (part.derived) return { ...level, derived: true };
+    const row = rows.get(i2);
+    const heard = row.filter((n2) => n2 !== 0).length;
+    if (heard === 0) {
+      hint3("loudness", `${part.name} is silent all through.`, { part: part.name });
+      return { ...level, barsPlayed: 0 };
+    }
+    const playedBars = row.flatMap((n2, bar) => n2 === 0 ? [] : [bar]);
+    const busy = playedBars.map((bar) => density([placed.get(i2).attacks], layout, bar, bar + 1).attacksPerBeat);
+    const all2 = density([placed.get(i2).attacks], layout, 0, layout.count);
+    const worst = spans.filter((s) => row.slice(s.from, s.to).filter((n2) => n2 !== 0).length >= Math.max(2, (s.to - s.from) / 4)).map((s) => ({ section: s.name, ...covered(i2, s.from, s.to) })).filter((s) => s.coveredPercent >= LIMITS.covered * 100 && s.by.length > 0);
+    if (worst.length > 0) {
+      const most = worst.reduce((a2, b) => b.coveredPercent > a2.coveredPercent ? b : a2);
+      const where2 = most.section === null ? "" : ` in ${list(worst.map((w2) => w2.section))}`;
+      const bands = Object.entries(most.bandsPercent).filter(([, p]) => p >= LIMITS.covered * 100).map(([band]) => band);
+      hint3("masking", `${part.name} is largely covered${where2}, by up to ${most.coveredPercent}%, mostly by ${list(most.by.slice(0, 2).map((b) => b.part))}${bands.length ? ` (${list(bands)})` : ""}.`, { part: part.name, sections: worst.map((w2) => w2.section).filter((name) => name !== null) });
+    }
+    return {
+      ...level,
+      barsPlayed: heard,
+      differentBars: new Set(row.filter((n2) => n2 !== 0)).size,
+      longestLoop: longestLoop([row]),
+      attacksPerBeat: round(mean(busy), 2),
+      offBeatPercent: all2.offBeat === null ? null : percent(all2.offBeat),
+      attacksFrom: placed.get(i2).from,
+      masking: covered(i2, 0, layout.count)
+    };
+  });
+  const all = [...rows.values()];
+  const loop = all.length ? longestLoop(all) : null;
+  if (loop && loop.times >= LIMITS.loopTimes && loop.bars >= LIMITS.loopBars) {
+    hint3("repetition", `Nothing at all changes from bar ${loop.fromBar} for ${loop.bars} bars: ${loop.periodBars === 1 ? "one bar" : `the same ${loop.periodBars} bars`} ${loop.times} times.`);
+  }
+  const played2 = all.flat().filter((n2) => n2 !== 0).length;
+  const fresh = all.reduce((sum, row) => sum + new Set(row.filter((n2) => n2 !== 0)).size, 0);
+  const back = told.slice(1).map((t) => t.out.likeEarlier?.percent ?? 0);
+  if (sections.length >= LIMITS.returnSections && Math.max(...back) < LIMITS.returns * 100) {
+    hint3("repetition", `No section brings back an earlier one: the nearest is ${Math.max(...back)}% the same.`);
+  }
+  return {
+    bars: layout.count,
+    seconds: round(endSeconds),
+    loudness,
+    repetition: { longestLoop: loop, heardBeforePercent: played2 === 0 ? null : percent(1 - fresh / played2) },
+    sections: told.map((t) => t.out),
+    parts: partsOut,
+    hints
+  };
+}
+
+// src/engine/Automation.js
+var SAMPLES_PER_SECOND = 100;
+var MAX_SAMPLES = 512;
+var smooth = (u2) => u2 * u2 * (3 - 2 * u2);
+function valueAtSeconds(points, t) {
+  if (points.length === 0) return null;
+  if (t <= points[0].t) return points[0].value;
+  const last = points[points.length - 1];
+  if (t >= last.t) return last.value;
+  let i2 = 0;
+  while (points[i2 + 1].t <= t) i2++;
+  const a2 = points[i2];
+  const b = points[i2 + 1];
+  const u2 = (t - a2.t) / (b.t - a2.t);
+  if (a2.curve === "linear") return a2.value + (b.value - a2.value) * u2;
+  if (a2.curve === "smooth") return a2.value + (b.value - a2.value) * smooth(u2);
+  return a2.value;
+}
+function segment(a2, b, t0, t1, at) {
+  if (a2.curve === "step" || !(t1 > t0)) return null;
+  const v0 = valueAtSeconds([a2, b], t0);
+  const v1 = valueAtSeconds([a2, b], t1);
+  if (a2.curve === "linear") return { kind: "ramp", at, value: v0, end: at + (t1 - t0), endValue: v1 };
+  const count2 = Math.min(MAX_SAMPLES, Math.max(2, Math.round((t1 - t0) * SAMPLES_PER_SECOND)));
+  const values2 = new Float32Array(count2);
+  for (let k = 0; k < count2; k++) values2[k] = valueAtSeconds([a2, b], t0 + (t1 - t0) * (k / (count2 - 1)));
+  return { kind: "curve", at, duration: t1 - t0, values: values2 };
+}
+function automationBetween(transport, points, segments2, start, end) {
+  if (points.length === 0) return [];
+  const timed = points.map((p) => ({ t: transport.secondsAtBeat(p.atBeat), value: p.value, curve: p.curve ?? "linear" }));
+  const out = [];
+  for (const seg of segments2) {
+    const inWindow = (t) => t >= start && t < end;
+    if (inWindow(seg.from)) {
+      out.push({ kind: "set", at: seg.from, value: valueAtSeconds(timed, seg.lo) });
+      const i2 = timed.findIndex((p, k) => p.t <= seg.lo && (k === timed.length - 1 || timed[k + 1].t > seg.lo));
+      if (i2 >= 0 && i2 < timed.length - 1) {
+        const partial = segment(timed[i2], timed[i2 + 1], seg.lo, Math.min(timed[i2 + 1].t, seg.hi), seg.from);
+        if (partial) out.push(partial);
+      }
+    }
+    for (let i2 = 0; i2 < timed.length; i2++) {
+      const p = timed[i2];
+      if (p.t < seg.lo || p.t >= seg.hi) continue;
+      const at = p.t + seg.shift;
+      if (!inWindow(at) || at === seg.from && inWindow(seg.from)) continue;
+      out.push({ kind: "set", at, value: p.value });
+      if (i2 < timed.length - 1) {
+        const leg = segment(p, timed[i2 + 1], p.t, Math.min(timed[i2 + 1].t, seg.hi), at);
+        if (leg) out.push(leg);
+      }
+    }
+  }
+  return out.sort((x, y) => x.at - y.at);
+}
+
+// src/engine/Chance.js
+function drawFor(key) {
+  let h2 = 2166136261;
+  for (let i2 = 0; i2 < key.length; i2++) {
+    h2 ^= key.charCodeAt(i2);
+    h2 = Math.imul(h2, 16777619);
+  }
+  h2 ^= h2 >>> 16;
+  h2 = Math.imul(h2, 2246822507);
+  h2 ^= h2 >>> 13;
+  h2 = Math.imul(h2, 3266489909);
+  h2 ^= h2 >>> 16;
+  return (h2 >>> 0) / 4294967296;
+}
+function sounds(chance2, key) {
+  if (chance2 === void 0 || chance2 >= 1) return true;
+  return drawFor(key) < chance2;
+}
+
+// src/engine/Scheduler.js
+var NOTE_ON = 144;
+var NOTE_OFF = 128;
+var CONTROL_CHANGE = 176;
+var PITCH_BEND2 = 224;
+var BEND_CENTRE = Uint8Array.from([PITCH_BEND2, 0, 64]);
+function clipNotes(project) {
+  const byNode = /* @__PURE__ */ new Map();
+  for (const track of project.tracks) {
+    if (!track.midiInput) continue;
+    for (const clip of project.arrangementClips) {
+      if (clip.track !== track.id || clip.kind !== "midi" || clip.muted) continue;
+      const end = clip.startBeat + clip.lengthBeats;
+      for (const note of playedContent(clip).notes) {
+        const on = clip.startBeat + note.startBeat;
+        if (on >= end) continue;
+        const off = Math.min(on + note.lengthBeats, end);
+        if (!byNode.has(track.midiInput)) byNode.set(track.midiInput, []);
+        byNode.get(track.midiInput).push({ on, off, pitch: note.pitch, velocity: note.velocity, ...note.chance === void 0 ? {} : { chance: note.chance } });
+      }
+    }
+  }
+  return byNode;
+}
+function clipControllers(project) {
+  const byNode = /* @__PURE__ */ new Map();
+  for (const track of project.tracks) {
+    if (!track.midiInput) continue;
+    for (const clip of project.arrangementClips) {
+      if (clip.track !== track.id || clip.kind !== "midi" || clip.muted) continue;
+      const end = clip.startBeat + clip.lengthBeats;
+      for (const event of playedContent(clip).controllers) {
+        const on = clip.startBeat + event.atBeat;
+        if (on >= end) continue;
+        const bend = event.controller === "pitchBend";
+        const bytes = bend ? Uint8Array.from([PITCH_BEND2, event.value + 8192 & 127, event.value + 8192 >> 7]) : Uint8Array.from([CONTROL_CHANGE, event.controller, event.value]);
+        if (!byNode.has(track.midiInput)) byNode.set(track.midiInput, []);
+        byNode.get(track.midiInput).push({ on, off: on, bytes, bend, key: bend ? "bend" : event.controller });
+      }
+    }
+  }
+  return byNode;
+}
+function clipAudio(project) {
+  return project.arrangementClips.filter((c3) => c3.kind === "audio" && !c3.muted).map((c3) => ({ id: c3.id, track: c3.track, source: c3.source, offsetSeconds: c3.offsetSeconds, fadeInBeats: c3.fadeInBeats, fadeOutBeats: c3.fadeOutBeats, on: c3.startBeat, off: c3.startBeat + c3.lengthBeats, ...c3.loopBeats && c3.loopBeats < c3.lengthBeats ? { loopBeats: c3.loopBeats } : {} }));
+}
+function* segments(transport, start, end, { playedFrom = 0 } = {}) {
+  const loop = transport.loop;
+  if (!transport.loopsFrom(playedFrom)) {
+    yield { from: 0, to: Infinity, lo: 0, hi: Infinity, shift: 0 };
+    return;
+  }
+  const loStart = transport.secondsAtBeat(loop.start);
+  const loEnd = transport.secondsAtBeat(loop.end);
+  const length = loEnd - loStart;
+  if (start < loEnd) yield { from: 0, to: loEnd, lo: 0, hi: loEnd, shift: 0 };
+  let k = start < loEnd ? 1 : 1 + Math.floor((start - loEnd) / length);
+  for (; ; k++) {
+    const from = loEnd + (k - 1) * length;
+    if (from >= end) return;
+    yield { from, to: from + length, lo: loStart, hi: loEnd, shift: from - loStart };
+  }
+}
+function audioBetween(transport, clips, passes, start, end) {
+  const found = [];
+  for (const clip of clips) {
+    const onS = transport.secondsAtBeat(clip.on);
+    const offS = transport.secondsAtBeat(clip.off);
+    const fadeIn = clip.fadeInBeats > 0 ? transport.secondsAtBeat(clip.on + clip.fadeInBeats) - onS : 0;
+    const fadeOut = clip.fadeOutBeats > 0 ? offS - transport.secondsAtBeat(clip.off - clip.fadeOutBeats) : 0;
+    const every2 = clip.loopBeats ?? clip.off - clip.on;
+    for (const pass of passes) {
+      const nearest2 = Math.max(onS, pass.lo, start - pass.shift);
+      for (let k = Math.max(0, Math.floor((transport.beatAtSeconds(nearest2) - clip.on) / every2) - 1); clip.on + k * every2 < clip.off; k++) {
+        const repeatS = transport.secondsAtBeat(clip.on + k * every2);
+        if (repeatS >= pass.hi || repeatS + pass.shift >= end) break;
+        const lo = Math.max(repeatS, pass.lo);
+        const hi = Math.min(offS, pass.hi, transport.secondsAtBeat(clip.on + (k + 1) * every2));
+        if (hi <= lo) continue;
+        const heard = lo + pass.shift;
+        if (heard < start || heard >= end) continue;
+        found.push({ clip, when: onS + pass.shift, offset: clip.offsetSeconds - (repeatS - onS), duration: offS - onS, fadeIn, fadeOut, part: { from: lo - onS, to: hi - onS } });
+      }
+    }
+  }
+  return found;
+}
+function notesBetween(transport, notes, start, end, { playedFrom = 0 } = {}) {
+  const found = [];
+  const timed = notes.map((n2) => ({ ...n2, onS: transport.secondsAtBeat(n2.on), offS: transport.secondsAtBeat(n2.off) }));
+  for (const seg of segments(transport, start, end, { playedFrom })) {
+    for (const note of timed) {
+      if (note.onS < seg.lo || note.onS >= seg.hi) continue;
+      const on = note.onS + seg.shift;
+      if (on < start || on >= end) continue;
+      const { onS, offS, ...rest } = note;
+      found.push({ ...rest, on, off: Math.min(offS, seg.hi) + seg.shift });
+    }
+  }
+  return found;
+}
+function launcherBetween(transport, plays, start, end) {
+  const notes = /* @__PURE__ */ new Map();
+  const controllers = /* @__PURE__ */ new Map();
+  if (plays.length === 0) return { notes, controllers };
+  const from = transport.beatAtSeconds(start);
+  const until = transport.beatAtSeconds(end);
+  const push = (map, nodeId2, item) => {
+    if (!map.has(nodeId2)) map.set(nodeId2, []);
+    map.get(nodeId2).push(item);
+  };
+  for (const play of plays) {
+    const stop = play.to ?? Infinity;
+    const first3 = Math.max(0, Math.floor((from - play.from) / play.length));
+    const last = Math.floor((Math.min(until, stop) - play.from) / play.length);
+    for (let pass = first3; pass <= last; pass++) {
+      const origin = play.from + pass * play.length;
+      const passEnd = Math.min(origin + play.length, stop);
+      for (const note of play.notes) {
+        const on = origin + note.startBeat;
+        if (on < from || on >= until || on >= passEnd) continue;
+        const off = Math.min(on + note.lengthBeats, passEnd);
+        push(notes, play.nodeId, { on: transport.secondsAtBeat(on), off: transport.secondsAtBeat(off), pitch: note.pitch, velocity: note.velocity, ...note.chance === void 0 ? {} : { chance: note.chance } });
+      }
+      for (const event of play.controllers) {
+        const on = origin + event.atBeat;
+        if (on < from || on >= until || on >= passEnd) continue;
+        const bend = event.controller === "pitchBend";
+        const bytes = bend ? Uint8Array.from([PITCH_BEND2, event.value + 8192 & 127, event.value + 8192 >> 7]) : Uint8Array.from([CONTROL_CHANGE, event.controller, event.value]);
+        const at = transport.secondsAtBeat(on);
+        push(controllers, play.nodeId, { on: at, off: at, bytes, bend });
+      }
+    }
+  }
+  return { notes, controllers };
+}
+var onClock = (instruction, origin) => ({
+  ...instruction,
+  at: origin + instruction.at,
+  ...instruction.end !== void 0 ? { end: origin + instruction.end } : {}
+});
+var Scheduler = class {
+  #now;
+  #sampleRate;
+  #lookahead;
+  #notes;
+  #controllers;
+  // The nodes that were sent a pitch bend, so stopping can bring the wheel back to rest.
+  #bent = /* @__PURE__ */ new Set();
+  #transport;
+  #send;
+  #audio;
+  #playAudio;
+  #stopAudio;
+  #automation;
+  #launcher;
+  #origin = null;
+  // Where in the song, in seconds, this play began. Kept for the whole play, unlike the seed, which the first tick uses up.
+  #playedFrom = 0;
+  #until = 0;
+  // Started and not yet ended: { nodeId, pitch, off (elapsed), onFrame }.
+  #sounding = [];
+  // Where the song was entered, until the first tick has seeded the envelopes there; null otherwise.
+  #seed = null;
+  /**
+   * - `now()`: the audio clock in seconds, AudioContext.currentTime.
+   * - `lookahead`: seconds ahead of the clock each tick schedules to. From
+   *   configuration, never defaulted here.
+   * - `notes()`: clipNotes of the project as it is now, read every tick so an
+   *   edit is heard at the next one.
+   * - `transport()`: the Transport as it is now.
+   * - `send(nodeId, events)`: deliver events, `{ frame, bytes }`.
+   * - `audio()`, `playAudio(clip, { when, offset, duration, fadeIn, fadeOut, part })` (audioBetween, `when` on the audio clock) and
+   *   `stopAudio()`: the audio clips, from clipAudio, and how to start and
+   *   stop them. All three or none; a host that plays no audio clips gives none.
+   * - `automation`: `{ envelopes(), apply(envelope, instruction), advance(until), stop() }`, or nothing for a host that
+   *   moves no parameters. `envelopes()` is `[{ id, target, points }]` as the project holds them; `apply`
+   *   gets each instruction of Automation.js with its times on the audio clock.
+   * - `launcher()`: the plays of the clip launcher as they are now (LauncherPlays.js), or nothing for a host without one. While a
+   *   play covers a node, that node's arrangement notes and events inside the same beats are not played.
+   */
+  constructor({ now, sampleRate, lookahead, notes, controllers, transport, send, audio, playAudio, stopAudio, automation, launcher }) {
+    if (typeof now !== "function" || typeof notes !== "function" || typeof transport !== "function" || typeof send !== "function") {
+      throw new Error("Scheduler needs now, notes, transport and send");
+    }
+    if (!(sampleRate > 0)) throw new Error("Scheduler needs a sample rate");
+    if (!(lookahead > 0)) throw new Error("Scheduler needs a lookahead in seconds, from configuration");
+    this.#now = now;
+    this.#sampleRate = sampleRate;
+    this.#lookahead = lookahead;
+    this.#notes = notes;
+    if (controllers !== void 0 && typeof controllers !== "function") throw new Error("Scheduler needs controllers as a function, or none");
+    this.#controllers = controllers ?? null;
+    this.#transport = transport;
+    this.#send = send;
+    const given = [audio, playAudio, stopAudio].filter((f) => f !== void 0);
+    if (given.length !== 0 && (given.length !== 3 || given.some((f) => typeof f !== "function"))) {
+      throw new Error("Scheduler needs all of audio, playAudio and stopAudio, or none of them");
+    }
+    this.#audio = audio ?? null;
+    this.#playAudio = playAudio ?? null;
+    this.#stopAudio = stopAudio ?? null;
+    if (automation !== void 0 && ["envelopes", "apply", "advance", "stop"].some((k) => typeof automation[k] !== "function")) {
+      throw new Error("Scheduler needs automation as { envelopes, apply, advance, stop }, or none");
+    }
+    this.#automation = automation ?? null;
+    if (launcher !== void 0 && typeof launcher !== "function") throw new Error("Scheduler needs launcher as a function, or none");
+    this.#launcher = launcher ?? null;
+  }
+  get running() {
+    return this.#origin !== null;
+  }
+  /** An absolute stream position, from elapsed seconds since the start. */
+  #frame(elapsed) {
+    return Math.round((this.#origin + elapsed) * this.#sampleRate);
+  }
+  /**
+   * Start at the clock time the transport's beat zero is heard.
+   *
+   * `from` is where in the song, in elapsed seconds, playing begins. Beat zero is then heard in the past, by that much, and
+   * nothing before `from` is scheduled: a note that began earlier is not struck late. The first tick sets every envelope to
+   * the value it has at `from`, and carries on from the middle of the segment it is in, as a loop's pass start does.
+   */
+  start(atTime, { from = 0 } = {}) {
+    if (!(from >= 0)) throw new Error(`a start position is zero or more seconds: ${from}`);
+    this.#origin = atTime;
+    this.#until = from;
+    this.#seed = from > 0 ? from : null;
+    this.#playedFrom = from;
+    this.#sounding = [];
+  }
+  /** Schedule everything up to the lookahead. Call often; a tick with nothing new sends nothing. */
+  tick() {
+    if (!this.running) return;
+    const end = this.#now() - this.#origin + this.#lookahead;
+    const start = this.#until;
+    if (end <= start) return;
+    const transport = this.#transport();
+    const outgoing = /* @__PURE__ */ new Map();
+    const add = (nodeId2, frame, bytes, order) => {
+      if (!outgoing.has(nodeId2)) outgoing.set(nodeId2, []);
+      outgoing.get(nodeId2).push({ frame, bytes, order });
+    };
+    const playedFrom = this.#playedFrom;
+    const normal = [...segments(transport, start, end, { playedFrom })];
+    const passes = this.#seed === null ? normal : [{ from: this.#seed, to: normal[0]?.to ?? Infinity, lo: this.#seed, hi: normal[0]?.hi ?? Infinity, shift: 0 }, ...normal.filter((p) => p.from > 0)];
+    const plays = this.#launcher ? this.#launcher() : [];
+    const launched = launcherBetween(transport, plays, start, end);
+    const covered = (nodeId2, beat) => plays.some((p) => p.nodeId === nodeId2 && beat >= p.from && beat < (p.to ?? Infinity));
+    const playing = (nodeId2, notes) => plays.some((p) => p.nodeId === nodeId2) ? notes.filter((n2) => !covered(nodeId2, n2.on)) : notes;
+    for (const [nodeId2, listed] of this.#notes()) {
+      const notes = playing(nodeId2, listed);
+      for (const note of notesBetween(transport, notes, start, end, { playedFrom })) {
+        if (!sounds(note.chance, `${nodeId2}|${note.pitch}|${note.on.toFixed(6)}`)) continue;
+        const onFrame = this.#frame(note.on);
+        add(nodeId2, onFrame, Uint8Array.from([NOTE_ON, note.pitch, note.velocity]), 1);
+        this.#sounding.push({ nodeId: nodeId2, pitch: note.pitch, off: note.off, onFrame });
+      }
+    }
+    for (const [nodeId2, list2] of launched.notes) {
+      for (const note of list2) {
+        if (!sounds(note.chance, `${nodeId2}|${note.pitch}|${note.on.toFixed(6)}`)) continue;
+        const onFrame = this.#frame(note.on);
+        add(nodeId2, onFrame, Uint8Array.from([NOTE_ON, note.pitch, note.velocity]), 1);
+        this.#sounding.push({ nodeId: nodeId2, pitch: note.pitch, off: note.off, onFrame });
+      }
+    }
+    for (const [nodeId2, list2] of launched.controllers) {
+      for (const event of list2) {
+        add(nodeId2, this.#frame(event.on), event.bytes, 0.5);
+        if (event.bend) this.#bent.add(nodeId2);
+      }
+    }
+    if (this.#controllers) {
+      for (const [nodeId2, listed] of this.#controllers()) {
+        const events = playing(nodeId2, listed);
+        for (const event of notesBetween(transport, events, start, end, { playedFrom })) {
+          add(nodeId2, this.#frame(event.on), event.bytes, 0.5);
+          if (event.bend) this.#bent.add(nodeId2);
+        }
+        for (const pass of passes) {
+          if (!(pass.from >= start && pass.from < end) || !(pass.lo > 0)) continue;
+          const held2 = /* @__PURE__ */ new Map();
+          for (const e of [...events].sort((a2, b) => a2.on - b.on)) if (transport.secondsAtBeat(e.on) < pass.lo) held2.set(e.key, e);
+          for (const e of events) if (e.bend && !held2.has("bend")) held2.set("bend", { ...e, bytes: BEND_CENTRE });
+          for (const e of held2.values()) {
+            add(nodeId2, this.#frame(pass.from), e.bytes, 0.25);
+            if (e.bend) this.#bent.add(nodeId2);
+          }
+        }
+      }
+    }
+    if (this.#audio) {
+      for (const { clip, when, ...rest } of audioBetween(transport, this.#audio(), passes, start, end)) {
+        this.#playAudio(clip, { when: this.#origin + when, ...rest });
+      }
+    }
+    if (this.#automation) {
+      for (const envelope of this.#automation.envelopes()) {
+        for (const instruction of automationBetween(transport, envelope.points, passes, start, end)) {
+          this.#automation.apply(envelope, onClock(instruction, this.#origin));
+        }
+      }
+      this.#automation.advance(this.#origin + end);
+    }
+    this.#seed = null;
+    this.#sounding = this.#sounding.filter((s) => {
+      if (s.off >= end) return true;
+      add(s.nodeId, Math.max(this.#frame(s.off), s.onFrame), Uint8Array.from([NOTE_OFF, s.pitch, 0]), 0);
+      return false;
+    });
+    this.#until = end;
+    this.#deliver(outgoing);
+  }
+  /** End everything still sounding, and stop. */
+  stop() {
+    if (!this.running) return;
+    const nowFrame = this.#frame(this.#now() - this.#origin);
+    const outgoing = /* @__PURE__ */ new Map();
+    for (const s of this.#sounding) {
+      if (!outgoing.has(s.nodeId)) outgoing.set(s.nodeId, []);
+      outgoing.get(s.nodeId).push({ frame: Math.max(nowFrame, s.onFrame), bytes: Uint8Array.from([NOTE_OFF, s.pitch, 0]), order: 0 });
+    }
+    for (const nodeId2 of this.#bent) {
+      if (!outgoing.has(nodeId2)) outgoing.set(nodeId2, []);
+      outgoing.get(nodeId2).push({ frame: nowFrame, bytes: BEND_CENTRE, order: 2 });
+    }
+    this.#bent.clear();
+    this.#sounding = [];
+    this.#origin = null;
+    this.#stopAudio?.();
+    this.#automation?.stop();
+    this.#deliver(outgoing);
+  }
+  /** In time order, and at one frame an off before an on, so a repeated note is retriggered rather than cut. */
+  #deliver(outgoing) {
+    for (const [nodeId2, events] of outgoing) {
+      events.sort((a2, b) => a2.frame - b.frame || a2.order - b.order);
+      this.#send(nodeId2, events.map(({ frame, bytes }) => ({ frame, bytes })));
+    }
+  }
+};
+
+// web/app/SongCheck.js
+var MOST_SECONDS = 600;
+var isReturn = (project, track) => track.midiInput == null && !project.clips.some((c3) => c3.track === track.id) && !project.tracks.some((t) => t.output === track.id) && project.sends.some((s) => s.to === track.id && s.kind !== "midi");
+function notesOf(project, track, notes) {
+  const other2 = project.tracks.some((t) => t.output === track.id) || project.sends.some((s) => s.to === track.id) || project.arrangementClips.some((c3) => c3.track === track.id && c3.kind === "audio" && !c3.muted) || project.connections.some((c3) => [c3.from.node, c3.to.node].includes(track.midiInput) && isMidiSignal(c3.signalKind));
+  return other2 ? null : notes.get(track.midiInput)?.map((n2) => ({ startBeat: n2.on, pitch: n2.pitch })) ?? null;
+}
+function songLayout(project, secondsAtBeat, sectionBars) {
+  const map = barsOf(project.transport);
+  const ends2 = [...project.arrangementClips.filter((c3) => !c3.muted), ...project.regions].map((c3) => c3.startBeat + c3.lengthBeats);
+  if (ends2.length === 0) throw new Error("There is nothing on the timeline to check");
+  const endBeat = map.barLine(Math.max(...ends2));
+  const bars = map.until(endBeat);
+  const barAt = (beat) => Math.min(bars.length, map.at(beat).bar + (map.at(beat).beatInBar >= map.at(beat).beatsPerBar / 2 ? 1 : 0));
+  const sections = sectionBars === void 0 ? [...project.regions].sort((a2, b) => a2.startBeat - b.startBeat).map((region, i2) => {
+    const from = Math.min(bars.length - 1, barAt(region.startBeat));
+    return { name: region.label || `Region ${i2 + 1}`, fromBar: from + 1, bars: Math.max(1, barAt(region.startBeat + region.lengthBeats) - from) };
+  }) : Array.from({ length: Math.ceil(bars.length / sectionBars) }, (_, i2) => {
+    const from = i2 * sectionBars;
+    const length = Math.min(sectionBars, bars.length - from);
+    return { name: `Bars ${from + 1} to ${from + length}`, fromBar: from + 1, bars: length };
+  });
+  return { endBeat, endSeconds: secondsAtBeat(endBeat), sections, bars: bars.map((b) => ({ seconds: secondsAtBeat(b.start), beats: b.beatsPerBar })) };
+}
+function createSongCheck(ctx2, dispatcher) {
+  const patienceMs = ctx2.hostConfig.bridgeCallTimeoutMs * 0.8;
+  let job = null;
+  return async function ask({ sectionBars, expectedRevision } = {}) {
+    const { project } = dispatcher;
+    const { revision } = project;
+    if (expectedRevision !== void 0 && expectedRevision !== revision) throw new Error("Stale project revision");
+    if (job?.project !== project || job.revision !== revision || job.sectionBars !== sectionBars) {
+      if (job?.running) throw new Error(`Revision ${job.revision} is still being checked, ${job.percent()}% done. Ask again when it is finished`);
+      const next = { project, revision, sectionBars, running: true, percent: () => 0 };
+      next.result = check2(next).finally(() => {
+        next.running = false;
+      });
+      next.result.catch(() => {
+        if (job === next) job = null;
+      });
+      job = next;
+    }
+    const asked = job;
+    let timer;
+    const late = new Promise((resolve) => {
+      timer = setTimeout(resolve, patienceMs, null);
+    });
+    const report = await Promise.race([asked.result, late]).finally(() => clearTimeout(timer));
+    return report ?? { pending: true, percent: asked.percent(), revision, message: "The song is still being rendered. Call song_check again with the same arguments for the result." };
+  };
+  async function check2(job2) {
+    const { project, revision, sectionBars } = job2;
+    if (ctx2.bounce.busy) throw new Error("A render is already running");
+    if (sectionBars !== void 0 && !(Number.isInteger(sectionBars) && sectionBars > 0)) throw new Error(`sectionBars is a whole number of bars: ${sectionBars}`);
+    const { sampleRate } = ctx2.engine.context;
+    const timing = Transport.fromProject(project, sampleRate);
+    const { endBeat, ...layout } = songLayout(project, (beat) => timing.secondsAtBeat(beat), sectionBars);
+    if (layout.endSeconds > MOST_SECONDS) throw new Error(`A song of up to ${MOST_SECONDS} seconds can be checked, and this one lasts ${Math.round(layout.endSeconds)}`);
+    const silent = new Set(dispatcher.audibility().filter((a2) => a2.silent).map((a2) => a2.trackId));
+    const tracks = project.tracks.filter((t) => t.output == null && !silent.has(t.id));
+    if (tracks.length === 0) throw new Error("No track plays to the master");
+    const notes = clipNotes(project);
+    const labels = tracks.map((t) => t.label || t.id);
+    const carries = new Map(tracks.map(({ id }) => [id, project.tracks.filter((t) => t.output === id).map((t) => t.label || t.id)]));
+    const parts2 = tracks.map((track) => ({ track, notes: notesOf(project, track, notes), derived: isReturn(project, track) }));
+    const mix = new PartListener(sampleRate, { truePeak: true });
+    const listeners = parts2.map((p) => new PartListener(sampleRate, { attacks: !p.derived && p.notes === null }));
+    job2.percent = () => Math.min(99, Math.round(mix.frames / sampleRate / layout.endSeconds * 100));
+    const snapshot = await captureRenderSnapshot(dispatcher);
+    const { errors } = await ctx2.bounce.render({
+      snapshot,
+      range: { fromBeat: 0, toBeat: endBeat },
+      exactRange: true,
+      announce: false,
+      comparison: {
+        trackIds: tracks.map((t) => t.id),
+        listen(channels) {
+          [mix, ...listeners].forEach((listener, i2) => listener.push(channels[2 * i2], channels[2 * i2 + 1]));
+        }
+      }
+    });
+    if (errors.length > 0) throw new Error(errors.join("; "));
+    const heard = parts2.map(({ notes: notes2, derived }, i2) => ({ notes: notes2, derived, sound: listeners[i2].finish() }));
+    const kept = heard.map((_, i2) => i2).filter((i2) => heard[i2].sound.energies.some((e) => e > 0) || heard[i2].notes?.length > 0);
+    if (kept.length === 0) throw new Error("No track made a sound");
+    const report = checkSong({
+      ...layout,
+      mix: { sound: mix.finish(), finished: true },
+      parts: kept.map((i2) => ({ ...heard[i2], name: labels.indexOf(labels[i2]) === labels.lastIndexOf(labels[i2]) ? labels[i2] : `${labels[i2]} (${tracks[i2].id})` }))
+    });
+    return {
+      revision,
+      ...report,
+      parts: report.parts.map((part, at) => {
+        const { id } = tracks[kept[at]];
+        return { trackId: id, ...part, ...carries.get(id).length > 0 ? { carries: carries.get(id) } : {} };
+      })
+    };
+  }
 }
 
 // src/catalogue/facets.js
@@ -30881,63 +32035,6 @@ function splitArea(project, area, { transport }) {
   });
 }
 
-// src/engine/Automation.js
-var SAMPLES_PER_SECOND = 100;
-var MAX_SAMPLES = 512;
-var smooth = (u2) => u2 * u2 * (3 - 2 * u2);
-function valueAtSeconds(points, t) {
-  if (points.length === 0) return null;
-  if (t <= points[0].t) return points[0].value;
-  const last = points[points.length - 1];
-  if (t >= last.t) return last.value;
-  let i2 = 0;
-  while (points[i2 + 1].t <= t) i2++;
-  const a2 = points[i2];
-  const b = points[i2 + 1];
-  const u2 = (t - a2.t) / (b.t - a2.t);
-  if (a2.curve === "linear") return a2.value + (b.value - a2.value) * u2;
-  if (a2.curve === "smooth") return a2.value + (b.value - a2.value) * smooth(u2);
-  return a2.value;
-}
-function segment(a2, b, t0, t1, at) {
-  if (a2.curve === "step" || !(t1 > t0)) return null;
-  const v0 = valueAtSeconds([a2, b], t0);
-  const v1 = valueAtSeconds([a2, b], t1);
-  if (a2.curve === "linear") return { kind: "ramp", at, value: v0, end: at + (t1 - t0), endValue: v1 };
-  const count2 = Math.min(MAX_SAMPLES, Math.max(2, Math.round((t1 - t0) * SAMPLES_PER_SECOND)));
-  const values2 = new Float32Array(count2);
-  for (let k = 0; k < count2; k++) values2[k] = valueAtSeconds([a2, b], t0 + (t1 - t0) * (k / (count2 - 1)));
-  return { kind: "curve", at, duration: t1 - t0, values: values2 };
-}
-function automationBetween(transport, points, segments2, start, end) {
-  if (points.length === 0) return [];
-  const timed = points.map((p) => ({ t: transport.secondsAtBeat(p.atBeat), value: p.value, curve: p.curve ?? "linear" }));
-  const out = [];
-  for (const seg of segments2) {
-    const inWindow = (t) => t >= start && t < end;
-    if (inWindow(seg.from)) {
-      out.push({ kind: "set", at: seg.from, value: valueAtSeconds(timed, seg.lo) });
-      const i2 = timed.findIndex((p, k) => p.t <= seg.lo && (k === timed.length - 1 || timed[k + 1].t > seg.lo));
-      if (i2 >= 0 && i2 < timed.length - 1) {
-        const partial = segment(timed[i2], timed[i2 + 1], seg.lo, Math.min(timed[i2 + 1].t, seg.hi), seg.from);
-        if (partial) out.push(partial);
-      }
-    }
-    for (let i2 = 0; i2 < timed.length; i2++) {
-      const p = timed[i2];
-      if (p.t < seg.lo || p.t >= seg.hi) continue;
-      const at = p.t + seg.shift;
-      if (!inWindow(at) || at === seg.from && inWindow(seg.from)) continue;
-      out.push({ kind: "set", at, value: p.value });
-      if (i2 < timed.length - 1) {
-        const leg = segment(p, timed[i2 + 1], p.t, Math.min(timed[i2 + 1].t, seg.hi), at);
-        if (leg) out.push(leg);
-      }
-    }
-  }
-  return out.sort((x, y) => x.at - y.at);
-}
-
 // src/ops/AreaAutomation.js
 var EDGE = 1 / 1024;
 var PIECES = 16;
@@ -31103,8 +32200,8 @@ function legato(notes) {
     return next === void 0 ? { ...note } : { ...note, lengthBeats: next - note.startBeat };
   });
 }
-function strum(notes, { spread, direction = "up" } = {}) {
-  if (!(Number.isFinite(spread) && spread > 0)) throw new Error(`spread must be beats above zero: ${spread}`);
+function strum(notes, { spread: spread2, direction = "up" } = {}) {
+  if (!(Number.isFinite(spread2) && spread2 > 0)) throw new Error(`spread must be beats above zero: ${spread2}`);
   if (direction !== "up" && direction !== "down") throw new Error(`direction must be up or down: ${direction}`);
   const order = /* @__PURE__ */ new Map();
   const chords2 = /* @__PURE__ */ new Map();
@@ -31117,7 +32214,7 @@ function strum(notes, { spread, direction = "up" } = {}) {
     if (direction === "down") sorted.reverse();
     sorted.forEach((index, place) => order.set(index, place));
   }
-  return notes.map((note, i2) => ({ ...note, startBeat: note.startBeat + order.get(i2) * spread }));
+  return notes.map((note, i2) => ({ ...note, startBeat: note.startBeat + order.get(i2) * spread2 }));
 }
 function setChance(notes, chance2) {
   if (!(Number.isFinite(chance2) && chance2 > 0 && chance2 <= 1)) throw new Error(`chance must be above 0 and at most 1: ${chance2}`);
@@ -32058,7 +33155,7 @@ var FORMAT_PROPERTIES = {
 };
 var { tailSeconds, ...FILE_FORMAT2 } = FORMAT_PROPERTIES;
 var { normalize, targetLufs, ceilingDbTP, ...STEM_FORMAT } = FORMAT_PROPERTIES;
-function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems, stemsToClips, exportMix, exportBatch, renderTrack, by }) {
+function audioTools({ dispatcher, comparison, checkSong: checkSong2, readLevels, listAudio, exportStems, stemsToClips, exportMix, exportBatch, renderTrack, by }) {
   return [
     {
       name: "levels_read",
@@ -32112,6 +33209,25 @@ function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems
         if (!comparison) return failed("Audio measurement requires the Jiggy studio");
         try {
           return ok(await comparison.measure(options));
+        } catch (error2) {
+          return failed(error2.message);
+        }
+      }
+    },
+    {
+      name: "song_check",
+      description: "Check the whole song as music, in one offline render: loudness and its range, how much each section differs from the one before (loudness, tone, how busy it is, which parts come in and go out), attacks in a beat, how much of each part the others cover and which ones do it, and how much comes round again: loops that never change and sections that bring back an earlier one. The sections are the regions of the project, so name them with region_add first, or give sectionBars to cut the song into equal lengths. hints says in words what passed a limit. A hint is a reason to listen and not a fault, since some music does it on purpose. Use it after a draft and again after each round of changes. A long song takes longer than one call may: pending true means call again with the same arguments.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          sectionBars: { type: "integer", minimum: 1, description: "Take every so many bars as a section, and not the regions" },
+          expectedRevision: { type: "integer" }
+        }
+      },
+      async handler(options = {}) {
+        if (!checkSong2) return failed("Checking a song requires the Jiggy studio");
+        try {
+          return ok(await checkSong2(options));
         } catch (error2) {
           return failed(error2.message);
         }
@@ -32873,7 +33989,7 @@ function presetTools({ dispatcher, presets, by }) {
 }
 
 // src/mcp/tools.js
-function createTools({ dispatcher, projectFiles = null, comparison = null, readLevels = null, listAudio = null, compareVersion = null, missingAudio = null, exportStems = null, stemsToClips = null, exportMix = null, exportBatch = null, renderTrack = null, catalogue = null, loadPlugin = null, openCollection = null, chains = null, presets = null, onPlay = null, onStop = null, onPanic = null, launcher = null, reel = null, shared = null, by = null }) {
+function createTools({ dispatcher, projectFiles = null, comparison = null, checkSong: checkSong2 = null, readLevels = null, listAudio = null, compareVersion = null, missingAudio = null, exportStems = null, stemsToClips = null, exportMix = null, exportBatch = null, renderTrack = null, catalogue = null, loadPlugin = null, openCollection = null, chains = null, presets = null, onPlay = null, onStop = null, onPanic = null, launcher = null, reel = null, shared = null, by = null }) {
   if (!dispatcher) throw new Error("the tool surface needs a dispatcher");
   const revisions = revisionTools(dispatcher, shared);
   return [
@@ -32888,7 +34004,7 @@ function createTools({ dispatcher, projectFiles = null, comparison = null, readL
     ...arrangementTools({ dispatcher }),
     ...clipTools({ dispatcher }),
     ...graphTools({ dispatcher }),
-    ...audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems, stemsToClips, exportMix, exportBatch, renderTrack, by }),
+    ...audioTools({ dispatcher, comparison, checkSong: checkSong2, readLevels, listAudio, exportStems, stemsToClips, exportMix, exportBatch, renderTrack, by }),
     ...performanceTools({ dispatcher, onPlay, onStop, onPanic, launcher, reel, by })
   ];
 }
@@ -33155,6 +34271,7 @@ var READ_ONLY = /* @__PURE__ */ new Set([
   "launcher_state",
   "levels_read",
   "audio_measure",
+  "song_check",
   "audio_compare",
   "audio_preview"
 ]);
@@ -33321,6 +34438,7 @@ function createRuntime(ctx2) {
       const registration = registerTools({
         dispatcher,
         comparison: createAudioComparison(ctx2, dispatcher),
+        checkSong: createSongCheck(ctx2, dispatcher),
         readLevels: createLevels(ctx2, dispatcher),
         renderTrack: ({ trackId, mode, ...options }) => ctx2.bounce.renderTrackAs(trackId, mode, options),
         listAudio: () => ctx2.audioFiles.forAgent(),
@@ -33476,368 +34594,6 @@ function createAutomationHost(ctx2) {
   };
   return host;
 }
-
-// src/engine/Chance.js
-function drawFor(key) {
-  let h2 = 2166136261;
-  for (let i2 = 0; i2 < key.length; i2++) {
-    h2 ^= key.charCodeAt(i2);
-    h2 = Math.imul(h2, 16777619);
-  }
-  h2 ^= h2 >>> 16;
-  h2 = Math.imul(h2, 2246822507);
-  h2 ^= h2 >>> 13;
-  h2 = Math.imul(h2, 3266489909);
-  h2 ^= h2 >>> 16;
-  return (h2 >>> 0) / 4294967296;
-}
-function sounds(chance2, key) {
-  if (chance2 === void 0 || chance2 >= 1) return true;
-  return drawFor(key) < chance2;
-}
-
-// src/engine/Scheduler.js
-var NOTE_ON = 144;
-var NOTE_OFF = 128;
-var CONTROL_CHANGE = 176;
-var PITCH_BEND2 = 224;
-var BEND_CENTRE = Uint8Array.from([PITCH_BEND2, 0, 64]);
-function clipNotes(project) {
-  const byNode = /* @__PURE__ */ new Map();
-  for (const track of project.tracks) {
-    if (!track.midiInput) continue;
-    for (const clip of project.arrangementClips) {
-      if (clip.track !== track.id || clip.kind !== "midi" || clip.muted) continue;
-      const end = clip.startBeat + clip.lengthBeats;
-      for (const note of playedContent(clip).notes) {
-        const on = clip.startBeat + note.startBeat;
-        if (on >= end) continue;
-        const off = Math.min(on + note.lengthBeats, end);
-        if (!byNode.has(track.midiInput)) byNode.set(track.midiInput, []);
-        byNode.get(track.midiInput).push({ on, off, pitch: note.pitch, velocity: note.velocity, ...note.chance === void 0 ? {} : { chance: note.chance } });
-      }
-    }
-  }
-  return byNode;
-}
-function clipControllers(project) {
-  const byNode = /* @__PURE__ */ new Map();
-  for (const track of project.tracks) {
-    if (!track.midiInput) continue;
-    for (const clip of project.arrangementClips) {
-      if (clip.track !== track.id || clip.kind !== "midi" || clip.muted) continue;
-      const end = clip.startBeat + clip.lengthBeats;
-      for (const event of playedContent(clip).controllers) {
-        const on = clip.startBeat + event.atBeat;
-        if (on >= end) continue;
-        const bend = event.controller === "pitchBend";
-        const bytes = bend ? Uint8Array.from([PITCH_BEND2, event.value + 8192 & 127, event.value + 8192 >> 7]) : Uint8Array.from([CONTROL_CHANGE, event.controller, event.value]);
-        if (!byNode.has(track.midiInput)) byNode.set(track.midiInput, []);
-        byNode.get(track.midiInput).push({ on, off: on, bytes, bend, key: bend ? "bend" : event.controller });
-      }
-    }
-  }
-  return byNode;
-}
-function clipAudio(project) {
-  return project.arrangementClips.filter((c3) => c3.kind === "audio" && !c3.muted).map((c3) => ({ id: c3.id, track: c3.track, source: c3.source, offsetSeconds: c3.offsetSeconds, fadeInBeats: c3.fadeInBeats, fadeOutBeats: c3.fadeOutBeats, on: c3.startBeat, off: c3.startBeat + c3.lengthBeats, ...c3.loopBeats && c3.loopBeats < c3.lengthBeats ? { loopBeats: c3.loopBeats } : {} }));
-}
-function* segments(transport, start, end, { playedFrom = 0 } = {}) {
-  const loop = transport.loop;
-  if (!transport.loopsFrom(playedFrom)) {
-    yield { from: 0, to: Infinity, lo: 0, hi: Infinity, shift: 0 };
-    return;
-  }
-  const loStart = transport.secondsAtBeat(loop.start);
-  const loEnd = transport.secondsAtBeat(loop.end);
-  const length = loEnd - loStart;
-  if (start < loEnd) yield { from: 0, to: loEnd, lo: 0, hi: loEnd, shift: 0 };
-  let k = start < loEnd ? 1 : 1 + Math.floor((start - loEnd) / length);
-  for (; ; k++) {
-    const from = loEnd + (k - 1) * length;
-    if (from >= end) return;
-    yield { from, to: from + length, lo: loStart, hi: loEnd, shift: from - loStart };
-  }
-}
-function audioBetween(transport, clips, passes, start, end) {
-  const found = [];
-  for (const clip of clips) {
-    const onS = transport.secondsAtBeat(clip.on);
-    const offS = transport.secondsAtBeat(clip.off);
-    const fadeIn = clip.fadeInBeats > 0 ? transport.secondsAtBeat(clip.on + clip.fadeInBeats) - onS : 0;
-    const fadeOut = clip.fadeOutBeats > 0 ? offS - transport.secondsAtBeat(clip.off - clip.fadeOutBeats) : 0;
-    const every2 = clip.loopBeats ?? clip.off - clip.on;
-    for (const pass of passes) {
-      const nearest2 = Math.max(onS, pass.lo, start - pass.shift);
-      for (let k = Math.max(0, Math.floor((transport.beatAtSeconds(nearest2) - clip.on) / every2) - 1); clip.on + k * every2 < clip.off; k++) {
-        const repeatS = transport.secondsAtBeat(clip.on + k * every2);
-        if (repeatS >= pass.hi || repeatS + pass.shift >= end) break;
-        const lo = Math.max(repeatS, pass.lo);
-        const hi = Math.min(offS, pass.hi, transport.secondsAtBeat(clip.on + (k + 1) * every2));
-        if (hi <= lo) continue;
-        const heard = lo + pass.shift;
-        if (heard < start || heard >= end) continue;
-        found.push({ clip, when: onS + pass.shift, offset: clip.offsetSeconds - (repeatS - onS), duration: offS - onS, fadeIn, fadeOut, part: { from: lo - onS, to: hi - onS } });
-      }
-    }
-  }
-  return found;
-}
-function notesBetween(transport, notes, start, end, { playedFrom = 0 } = {}) {
-  const found = [];
-  const timed = notes.map((n2) => ({ ...n2, onS: transport.secondsAtBeat(n2.on), offS: transport.secondsAtBeat(n2.off) }));
-  for (const seg of segments(transport, start, end, { playedFrom })) {
-    for (const note of timed) {
-      if (note.onS < seg.lo || note.onS >= seg.hi) continue;
-      const on = note.onS + seg.shift;
-      if (on < start || on >= end) continue;
-      const { onS, offS, ...rest } = note;
-      found.push({ ...rest, on, off: Math.min(offS, seg.hi) + seg.shift });
-    }
-  }
-  return found;
-}
-function launcherBetween(transport, plays, start, end) {
-  const notes = /* @__PURE__ */ new Map();
-  const controllers = /* @__PURE__ */ new Map();
-  if (plays.length === 0) return { notes, controllers };
-  const from = transport.beatAtSeconds(start);
-  const until = transport.beatAtSeconds(end);
-  const push = (map, nodeId2, item) => {
-    if (!map.has(nodeId2)) map.set(nodeId2, []);
-    map.get(nodeId2).push(item);
-  };
-  for (const play of plays) {
-    const stop = play.to ?? Infinity;
-    const first3 = Math.max(0, Math.floor((from - play.from) / play.length));
-    const last = Math.floor((Math.min(until, stop) - play.from) / play.length);
-    for (let pass = first3; pass <= last; pass++) {
-      const origin = play.from + pass * play.length;
-      const passEnd = Math.min(origin + play.length, stop);
-      for (const note of play.notes) {
-        const on = origin + note.startBeat;
-        if (on < from || on >= until || on >= passEnd) continue;
-        const off = Math.min(on + note.lengthBeats, passEnd);
-        push(notes, play.nodeId, { on: transport.secondsAtBeat(on), off: transport.secondsAtBeat(off), pitch: note.pitch, velocity: note.velocity, ...note.chance === void 0 ? {} : { chance: note.chance } });
-      }
-      for (const event of play.controllers) {
-        const on = origin + event.atBeat;
-        if (on < from || on >= until || on >= passEnd) continue;
-        const bend = event.controller === "pitchBend";
-        const bytes = bend ? Uint8Array.from([PITCH_BEND2, event.value + 8192 & 127, event.value + 8192 >> 7]) : Uint8Array.from([CONTROL_CHANGE, event.controller, event.value]);
-        const at = transport.secondsAtBeat(on);
-        push(controllers, play.nodeId, { on: at, off: at, bytes, bend });
-      }
-    }
-  }
-  return { notes, controllers };
-}
-var onClock = (instruction, origin) => ({
-  ...instruction,
-  at: origin + instruction.at,
-  ...instruction.end !== void 0 ? { end: origin + instruction.end } : {}
-});
-var Scheduler = class {
-  #now;
-  #sampleRate;
-  #lookahead;
-  #notes;
-  #controllers;
-  // The nodes that were sent a pitch bend, so stopping can bring the wheel back to rest.
-  #bent = /* @__PURE__ */ new Set();
-  #transport;
-  #send;
-  #audio;
-  #playAudio;
-  #stopAudio;
-  #automation;
-  #launcher;
-  #origin = null;
-  // Where in the song, in seconds, this play began. Kept for the whole play, unlike the seed, which the first tick uses up.
-  #playedFrom = 0;
-  #until = 0;
-  // Started and not yet ended: { nodeId, pitch, off (elapsed), onFrame }.
-  #sounding = [];
-  // Where the song was entered, until the first tick has seeded the envelopes there; null otherwise.
-  #seed = null;
-  /**
-   * - `now()`: the audio clock in seconds, AudioContext.currentTime.
-   * - `lookahead`: seconds ahead of the clock each tick schedules to. From
-   *   configuration, never defaulted here.
-   * - `notes()`: clipNotes of the project as it is now, read every tick so an
-   *   edit is heard at the next one.
-   * - `transport()`: the Transport as it is now.
-   * - `send(nodeId, events)`: deliver events, `{ frame, bytes }`.
-   * - `audio()`, `playAudio(clip, { when, offset, duration, fadeIn, fadeOut, part })` (audioBetween, `when` on the audio clock) and
-   *   `stopAudio()`: the audio clips, from clipAudio, and how to start and
-   *   stop them. All three or none; a host that plays no audio clips gives none.
-   * - `automation`: `{ envelopes(), apply(envelope, instruction), advance(until), stop() }`, or nothing for a host that
-   *   moves no parameters. `envelopes()` is `[{ id, target, points }]` as the project holds them; `apply`
-   *   gets each instruction of Automation.js with its times on the audio clock.
-   * - `launcher()`: the plays of the clip launcher as they are now (LauncherPlays.js), or nothing for a host without one. While a
-   *   play covers a node, that node's arrangement notes and events inside the same beats are not played.
-   */
-  constructor({ now, sampleRate, lookahead, notes, controllers, transport, send, audio, playAudio, stopAudio, automation, launcher }) {
-    if (typeof now !== "function" || typeof notes !== "function" || typeof transport !== "function" || typeof send !== "function") {
-      throw new Error("Scheduler needs now, notes, transport and send");
-    }
-    if (!(sampleRate > 0)) throw new Error("Scheduler needs a sample rate");
-    if (!(lookahead > 0)) throw new Error("Scheduler needs a lookahead in seconds, from configuration");
-    this.#now = now;
-    this.#sampleRate = sampleRate;
-    this.#lookahead = lookahead;
-    this.#notes = notes;
-    if (controllers !== void 0 && typeof controllers !== "function") throw new Error("Scheduler needs controllers as a function, or none");
-    this.#controllers = controllers ?? null;
-    this.#transport = transport;
-    this.#send = send;
-    const given = [audio, playAudio, stopAudio].filter((f) => f !== void 0);
-    if (given.length !== 0 && (given.length !== 3 || given.some((f) => typeof f !== "function"))) {
-      throw new Error("Scheduler needs all of audio, playAudio and stopAudio, or none of them");
-    }
-    this.#audio = audio ?? null;
-    this.#playAudio = playAudio ?? null;
-    this.#stopAudio = stopAudio ?? null;
-    if (automation !== void 0 && ["envelopes", "apply", "advance", "stop"].some((k) => typeof automation[k] !== "function")) {
-      throw new Error("Scheduler needs automation as { envelopes, apply, advance, stop }, or none");
-    }
-    this.#automation = automation ?? null;
-    if (launcher !== void 0 && typeof launcher !== "function") throw new Error("Scheduler needs launcher as a function, or none");
-    this.#launcher = launcher ?? null;
-  }
-  get running() {
-    return this.#origin !== null;
-  }
-  /** An absolute stream position, from elapsed seconds since the start. */
-  #frame(elapsed) {
-    return Math.round((this.#origin + elapsed) * this.#sampleRate);
-  }
-  /**
-   * Start at the clock time the transport's beat zero is heard.
-   *
-   * `from` is where in the song, in elapsed seconds, playing begins. Beat zero is then heard in the past, by that much, and
-   * nothing before `from` is scheduled: a note that began earlier is not struck late. The first tick sets every envelope to
-   * the value it has at `from`, and carries on from the middle of the segment it is in, as a loop's pass start does.
-   */
-  start(atTime, { from = 0 } = {}) {
-    if (!(from >= 0)) throw new Error(`a start position is zero or more seconds: ${from}`);
-    this.#origin = atTime;
-    this.#until = from;
-    this.#seed = from > 0 ? from : null;
-    this.#playedFrom = from;
-    this.#sounding = [];
-  }
-  /** Schedule everything up to the lookahead. Call often; a tick with nothing new sends nothing. */
-  tick() {
-    if (!this.running) return;
-    const end = this.#now() - this.#origin + this.#lookahead;
-    const start = this.#until;
-    if (end <= start) return;
-    const transport = this.#transport();
-    const outgoing = /* @__PURE__ */ new Map();
-    const add = (nodeId2, frame, bytes, order) => {
-      if (!outgoing.has(nodeId2)) outgoing.set(nodeId2, []);
-      outgoing.get(nodeId2).push({ frame, bytes, order });
-    };
-    const playedFrom = this.#playedFrom;
-    const normal = [...segments(transport, start, end, { playedFrom })];
-    const passes = this.#seed === null ? normal : [{ from: this.#seed, to: normal[0]?.to ?? Infinity, lo: this.#seed, hi: normal[0]?.hi ?? Infinity, shift: 0 }, ...normal.filter((p) => p.from > 0)];
-    const plays = this.#launcher ? this.#launcher() : [];
-    const launched = launcherBetween(transport, plays, start, end);
-    const covered = (nodeId2, beat) => plays.some((p) => p.nodeId === nodeId2 && beat >= p.from && beat < (p.to ?? Infinity));
-    const playing = (nodeId2, notes) => plays.some((p) => p.nodeId === nodeId2) ? notes.filter((n2) => !covered(nodeId2, n2.on)) : notes;
-    for (const [nodeId2, listed] of this.#notes()) {
-      const notes = playing(nodeId2, listed);
-      for (const note of notesBetween(transport, notes, start, end, { playedFrom })) {
-        if (!sounds(note.chance, `${nodeId2}|${note.pitch}|${note.on.toFixed(6)}`)) continue;
-        const onFrame = this.#frame(note.on);
-        add(nodeId2, onFrame, Uint8Array.from([NOTE_ON, note.pitch, note.velocity]), 1);
-        this.#sounding.push({ nodeId: nodeId2, pitch: note.pitch, off: note.off, onFrame });
-      }
-    }
-    for (const [nodeId2, list] of launched.notes) {
-      for (const note of list) {
-        if (!sounds(note.chance, `${nodeId2}|${note.pitch}|${note.on.toFixed(6)}`)) continue;
-        const onFrame = this.#frame(note.on);
-        add(nodeId2, onFrame, Uint8Array.from([NOTE_ON, note.pitch, note.velocity]), 1);
-        this.#sounding.push({ nodeId: nodeId2, pitch: note.pitch, off: note.off, onFrame });
-      }
-    }
-    for (const [nodeId2, list] of launched.controllers) {
-      for (const event of list) {
-        add(nodeId2, this.#frame(event.on), event.bytes, 0.5);
-        if (event.bend) this.#bent.add(nodeId2);
-      }
-    }
-    if (this.#controllers) {
-      for (const [nodeId2, listed] of this.#controllers()) {
-        const events = playing(nodeId2, listed);
-        for (const event of notesBetween(transport, events, start, end, { playedFrom })) {
-          add(nodeId2, this.#frame(event.on), event.bytes, 0.5);
-          if (event.bend) this.#bent.add(nodeId2);
-        }
-        for (const pass of passes) {
-          if (!(pass.from >= start && pass.from < end) || !(pass.lo > 0)) continue;
-          const held2 = /* @__PURE__ */ new Map();
-          for (const e of [...events].sort((a2, b) => a2.on - b.on)) if (transport.secondsAtBeat(e.on) < pass.lo) held2.set(e.key, e);
-          for (const e of events) if (e.bend && !held2.has("bend")) held2.set("bend", { ...e, bytes: BEND_CENTRE });
-          for (const e of held2.values()) {
-            add(nodeId2, this.#frame(pass.from), e.bytes, 0.25);
-            if (e.bend) this.#bent.add(nodeId2);
-          }
-        }
-      }
-    }
-    if (this.#audio) {
-      for (const { clip, when, ...rest } of audioBetween(transport, this.#audio(), passes, start, end)) {
-        this.#playAudio(clip, { when: this.#origin + when, ...rest });
-      }
-    }
-    if (this.#automation) {
-      for (const envelope of this.#automation.envelopes()) {
-        for (const instruction of automationBetween(transport, envelope.points, passes, start, end)) {
-          this.#automation.apply(envelope, onClock(instruction, this.#origin));
-        }
-      }
-      this.#automation.advance(this.#origin + end);
-    }
-    this.#seed = null;
-    this.#sounding = this.#sounding.filter((s) => {
-      if (s.off >= end) return true;
-      add(s.nodeId, Math.max(this.#frame(s.off), s.onFrame), Uint8Array.from([NOTE_OFF, s.pitch, 0]), 0);
-      return false;
-    });
-    this.#until = end;
-    this.#deliver(outgoing);
-  }
-  /** End everything still sounding, and stop. */
-  stop() {
-    if (!this.running) return;
-    const nowFrame = this.#frame(this.#now() - this.#origin);
-    const outgoing = /* @__PURE__ */ new Map();
-    for (const s of this.#sounding) {
-      if (!outgoing.has(s.nodeId)) outgoing.set(s.nodeId, []);
-      outgoing.get(s.nodeId).push({ frame: Math.max(nowFrame, s.onFrame), bytes: Uint8Array.from([NOTE_OFF, s.pitch, 0]), order: 0 });
-    }
-    for (const nodeId2 of this.#bent) {
-      if (!outgoing.has(nodeId2)) outgoing.set(nodeId2, []);
-      outgoing.get(nodeId2).push({ frame: nowFrame, bytes: BEND_CENTRE, order: 2 });
-    }
-    this.#bent.clear();
-    this.#sounding = [];
-    this.#origin = null;
-    this.#stopAudio?.();
-    this.#automation?.stop();
-    this.#deliver(outgoing);
-  }
-  /** In time order, and at one frame an off before an on, so a repeated note is retriggered rather than cut. */
-  #deliver(outgoing) {
-    for (const [nodeId2, events] of outgoing) {
-      events.sort((a2, b) => a2.frame - b.frame || a2.order - b.order);
-      this.#send(nodeId2, events.map(({ frame, bytes }) => ({ frame, bytes })));
-    }
-  }
-};
 
 // src/ui/TimeText.js
 function formatClock(seconds) {
@@ -34624,8 +35380,8 @@ function indexOf(dataset2) {
     for (const quad3 of dataset2) {
       let predicates = index.get(quad3.subject.value);
       if (!predicates) index.set(quad3.subject.value, predicates = /* @__PURE__ */ new Map());
-      const list = predicates.get(quad3.predicate.value);
-      if (list) list.push(quad3.object);
+      const list2 = predicates.get(quad3.predicate.value);
+      if (list2) list2.push(quad3.object);
       else predicates.set(quad3.predicate.value, [quad3.object]);
     }
     indexes.set(dataset2, index);
@@ -34805,11 +35561,11 @@ function foldIntoTracks(nodes, connections) {
   }
   const tracks = [];
   const trackOf = /* @__PURE__ */ new Map();
-  for (const list of members.values()) {
+  for (const list2 of members.values()) {
     const id = `track-${tracks.length + 1}`;
-    const end = list.find((n2) => !feeds.has(n2.id)) ?? list[0];
+    const end = list2.find((n2) => !feeds.has(n2.id)) ?? list2[0];
     tracks.push({ id, label: end.label, channel: end.channel });
-    for (const node of list) trackOf.set(node.id, id);
+    for (const node of list2) trackOf.set(node.id, id);
   }
   return { tracks, trackOf };
 }
@@ -35102,13 +35858,13 @@ function askConsent(document2, request) {
     const heading = document2.createElement("h2");
     heading.textContent = `Run ${request.label}?`;
     dialog.append(heading);
-    const list = document2.createElement("ul");
+    const list2 = document2.createElement("ul");
     for (const statement2 of request.statements) {
       const item = document2.createElement("li");
       item.textContent = statement2;
-      list.append(item);
+      list2.append(item);
     }
-    dialog.append(list);
+    dialog.append(list2);
     const buttons = document2.createElement("div");
     buttons.className = "consent-buttons";
     const no = document2.createElement("button");
@@ -35255,7 +36011,7 @@ var stem = (iri4) => fileName(iri4)?.replace(/\.[^.]*$/, "");
 function createMissingAudio(ctx2, { show }) {
   const { document: document2, log: log2 } = ctx2;
   const audioClips = () => (ctx2.dispatcher?.project.clips ?? []).filter((c3) => c3.kind === "audio");
-  function list() {
+  function list2() {
     const found = /* @__PURE__ */ new Map();
     for (const clip of audioClips()) {
       const failure = ctx2.clipPlayer.failure(clip.source);
@@ -35273,7 +36029,7 @@ function createMissingAudio(ctx2, { show }) {
     return ctx2.rack.trackLabel(tracks[at], at);
   };
   function tell() {
-    const missing = list();
+    const missing = list2();
     show(missing.length === 0 ? null : {
       names: missing.map((m) => `${m.name} on ${m.tracks.map(labelOf).join(" and ")}`),
       retry: check2,
@@ -35301,7 +36057,7 @@ function createMissingAudio(ctx2, { show }) {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const hex = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
       if (media.base !== base) throw new Error("Another session was opened, so the files were not used.");
-      const missing = list();
+      const missing = list2();
       const target2 = clipId !== null ? audioClips().find((c3) => c3.id === clipId)?.source : (missing.find((m) => stem(m.source) === hex) ?? missing.find((m) => fileName(m.source) === file.name) ?? (missing.length === 1 && files.length === 1 ? missing[0] : null))?.source;
       if (!target2) {
         unmatched.push(file.name);
@@ -35350,7 +36106,7 @@ function createMissingAudio(ctx2, { show }) {
     picker2.multiple = clipId === null;
     picker2.click();
   }
-  return { list, check: check2, supply, choose };
+  return { list: list2, check: check2, supply, choose };
 }
 
 // src/host/Zip.js
@@ -35853,7 +36609,7 @@ function writeAscii(view, offset, text) {
 }
 function encodeWav(channels, sampleRate, { float = false, bits = 16, dither = false } = {}) {
   if (channels.length === 0) throw new Error("encodeWav needs at least one channel");
-  const round2 = float ? null : rounding({ bits, dither });
+  const round3 = float ? null : rounding({ bits, dither });
   const frames = channels[0].length;
   for (const channel of channels) {
     if (channel.length !== frames) throw new Error("every channel must be the same length");
@@ -35889,10 +36645,10 @@ function encodeWav(channels, sampleRate, { float = false, bits = 16, dither = fa
       const sample = channels[c3][frame];
       if (float) view.setFloat32(offset, sample, true);
       else if (bits === 24) {
-        const whole = round2(sample);
+        const whole = round3(sample);
         view.setUint8(offset, whole & 255);
         view.setInt16(offset + 1, whole >> 8, true);
-      } else view.setInt16(offset, round2(sample), true);
+      } else view.setInt16(offset, round3(sample), true);
       offset += bytesPerSample;
     }
   }
@@ -36325,6 +37081,46 @@ async function captureRanges(context, taps, range, moduleUrl, WorkletNode) {
     }
   };
 }
+var PIECE = 1 << 17;
+async function streamRanges(context, taps, range, moduleUrl, WorkletNode, listen) {
+  await context.audioWorklet.addModule(moduleUrl);
+  const capture = new WorkletNode(context, "jigdaw-range-stream", {
+    numberOfInputs: taps.length,
+    numberOfOutputs: 1,
+    outputChannelCount: [1],
+    channelCount: 2,
+    channelCountMode: "explicit",
+    processorOptions: { ...range, piece: PIECE }
+  });
+  taps.forEach((tap, input) => tap.connect(capture, 0, input));
+  capture.connect(context.destination);
+  let failure = null;
+  const finished3 = new Promise((resolve) => {
+    capture.port.onmessage = ({ data: { channels, done } }) => {
+      try {
+        if (!failure) listen(channels);
+      } catch (error2) {
+        failure = error2;
+      }
+      if (done) resolve(true);
+    };
+    capture.onprocessorerror = () => resolve(false);
+  });
+  return async () => {
+    let timer;
+    try {
+      const whole = await Promise.race([finished3, new Promise((resolve) => {
+        timer = setTimeout(resolve, 3e3, false);
+      })]);
+      if (failure) throw failure;
+      if (!whole) throw new Error("The render did not deliver the requested audio");
+      return null;
+    } finally {
+      clearTimeout(timer);
+      capture.port.close();
+    }
+  };
+}
 
 // src/engine/Bounce.js
 var QUANTUM3 = 128;
@@ -36471,7 +37267,7 @@ async function renderIn(context, AudioWorkletNode, {
         if (!edit.ok) throw new Error(edit.message);
       }
       const taps = [output, ...comparison.trackIds.map((id) => engine.trackTap(id))];
-      readComparison = await captureRanges(context, taps, captureRange, captureModuleUrl, AudioWorkletNode);
+      readComparison = comparison.listen ? await streamRanges(context, taps, captureRange, captureModuleUrl, AudioWorkletNode, comparison.listen) : await captureRanges(context, taps, captureRange, captureModuleUrl, AudioWorkletNode);
     } else if (directTrack) {
       const done = dispatcher.apply([
         ...dispatcher.project.tracks.map((t) => ({
@@ -36686,7 +37482,7 @@ function setExtended(view, offset, value2) {
 function encodeAiff(channels, sampleRate, { bits = 16, dither = false } = {}) {
   if (channels.length === 0) throw new Error("encodeAiff needs at least one channel");
   if (!Number.isInteger(sampleRate) || sampleRate <= 0) throw new Error(`an AIFF file needs a whole sample rate: ${sampleRate}`);
-  const round2 = rounding({ bits, dither });
+  const round3 = rounding({ bits, dither });
   const frames = channels[0].length;
   if (channels.some((channel) => channel.length !== frames)) throw new Error("every channel must be the same length");
   const width = bits / 8;
@@ -36709,7 +37505,7 @@ function encodeAiff(channels, sampleRate, { bits = 16, dither = false } = {}) {
   let at = HEADER_BYTES;
   for (let frame = 0; frame < frames; frame++) {
     for (const channel of channels) {
-      const whole = round2(channel[frame]);
+      const whole = round3(channel[frame]);
       if (bits === 24) {
         view.setInt16(at, whole >> 8);
         view.setUint8(at + 2, whole & 255);
@@ -36733,15 +37529,15 @@ function md5() {
     for (let i2 = 0; i2 < 16; i2++, at += 4) words[i2] = bytes[at] | bytes[at + 1] << 8 | bytes[at + 2] << 16 | bytes[at + 3] << 24;
     let [a2, b, c3, d] = state;
     for (let i2 = 0; i2 < 64; i2++) {
-      const round2 = i2 >> 4;
+      const round3 = i2 >> 4;
       let f, g2;
-      if (round2 === 0) {
+      if (round3 === 0) {
         f = b & c3 | ~b & d;
         g2 = i2;
-      } else if (round2 === 1) {
+      } else if (round3 === 1) {
         f = d & b | ~d & c3;
         g2 = 5 * i2 + 1 & 15;
-      } else if (round2 === 2) {
+      } else if (round3 === 2) {
         f = b ^ c3 ^ d;
         g2 = 3 * i2 + 5 & 15;
       } else {
@@ -36749,7 +37545,7 @@ function md5() {
         g2 = 7 * i2 & 15;
       }
       const sum = a2 + f + CONSTANTS[i2] + words[g2] | 0;
-      const shift2 = SHIFTS[round2][i2 & 3];
+      const shift2 = SHIFTS[round3][i2 & 3];
       a2 = d;
       d = c3;
       c3 = b;
@@ -37033,7 +37829,7 @@ async function encodeFlac(channels, sampleRate, { bits = 16, dither = false, sig
   if (channels.length !== 1 && channels.length !== 2) throw new Error(`encodeFlac writes one or two channels: ${channels.length}`);
   const frames = channels[0].length;
   if (channels.some((c3) => c3.length !== frames)) throw new Error("every channel must be the same length");
-  const round2 = rounding({ bits, dither });
+  const round3 = rounding({ bits, dither });
   const width = bits / 8;
   const digest = md5();
   const out = bitWriter(64 + channels.length * (BLOCK * (width + 1) + 64));
@@ -37048,7 +37844,7 @@ async function encodeFlac(channels, sampleRate, { bits = 16, dither = false, sig
     const plain2 = new Uint8Array(length * channels.length * width);
     for (let i2 = 0, at2 = 0; i2 < length; i2++) {
       for (let c3 = 0; c3 < channels.length; c3++) {
-        const sample = whole[c3][i2] = round2(channels[c3][start + i2]);
+        const sample = whole[c3][i2] = round3(channels[c3][start + i2]);
         for (let b = 0; b < width; b++) plain2[at2++] = sample >> 8 * b;
       }
     }
@@ -37410,7 +38206,7 @@ function openRenderProgress(document2, label, action2 = "Render to audio", { can
   } else dialog.open = true;
   const drawing = canvas.getContext("2d");
   const accent = document2.defaultView.getComputedStyle(canvas).color;
-  let percent = -1;
+  let percent2 = -1;
   function draw2(peaks, ratio) {
     const { width, height } = canvas;
     const rendered = width * ratio;
@@ -37428,9 +38224,9 @@ function openRenderProgress(document2, label, action2 = "Render to audio", { can
       if (cancelling) return;
       draw2(peaks, waveformRatio);
       const next = Math.floor(ratio * 10) * 10;
-      if (next !== percent) {
-        percent = next;
-        status.textContent = `Rendering\u2026 ${percent}%`;
+      if (next !== percent2) {
+        percent2 = next;
+        status.textContent = `Rendering\u2026 ${percent2}%`;
       }
     },
     finish(message, buffer = null) {
@@ -37880,7 +38676,7 @@ function ownFormats(document2, { fileFormats, common }) {
   let fields = null;
   const element = Object.assign(document2.createElement("fieldset"), { className: "render-format render-own", hidden: true });
   const legend = Object.assign(document2.createElement("legend"), { textContent: "One file by itself" });
-  const list = Object.assign(document2.createElement("select"), { name: "ownFile" });
+  const list2 = Object.assign(document2.createElement("select"), { name: "ownFile" });
   const box = Object.assign(document2.createElement("input"), { type: "checkbox", name: "hasOwn" });
   const row = (...children) => {
     const label = document2.createElement("label");
@@ -37888,8 +38684,8 @@ function ownFormats(document2, { fileFormats, common }) {
     return label;
   };
   const said = document2.createElement("p");
-  element.append(legend, row("Name", list), row(box, Object.assign(document2.createElement("span"), { textContent: "In a format of its own" })), said);
-  const chosen = () => files[Number(list.value)];
+  element.append(legend, row("Name", list2), row(box, Object.assign(document2.createElement("span"), { textContent: "In a format of its own" })), said);
+  const chosen = () => files[Number(list2.value)];
   const formatOf = (file) => own.find((f) => same3(f, file))?.format;
   function draw2() {
     fields?.element.remove();
@@ -37907,7 +38703,7 @@ function ownFormats(document2, { fileFormats, common }) {
     const format = fileFormatOf({ ...common(), ...formatOf(file), ...file.source === "mix" ? {} : { normalize: "none" }, ...changes });
     own = [...own.filter((f) => !same3(f, file)), { part: file.part, source: file.source, format }];
   }
-  list.addEventListener("change", draw2);
+  list2.addEventListener("change", draw2);
   box.addEventListener("change", () => {
     if (box.checked) keep({});
     else own = own.filter((f) => !same3(f, chosen()));
@@ -37920,9 +38716,9 @@ function ownFormats(document2, { fileFormats, common }) {
       const before = chosen();
       files = next;
       element.hidden = false;
-      list.replaceChildren(...files.map((file, i2) => Object.assign(document2.createElement("option"), { value: String(i2), textContent: file.name })));
+      list2.replaceChildren(...files.map((file, i2) => Object.assign(document2.createElement("option"), { value: String(i2), textContent: file.name })));
       const at = before ? files.findIndex((f) => same3(f, before)) : -1;
-      list.children[Math.max(at, 0)].setAttribute("selected", "");
+      list2.children[Math.max(at, 0)].setAttribute("selected", "");
       if (at < 0) draw2();
       const different = files.filter(formatOf);
       said.textContent = different.length === 0 ? "Every file is as above." : `In a format of its own: ${different.map((f) => f.name).join(", ")}.`;
@@ -38380,10 +39176,10 @@ function createBounce(ctx2, { download = defaultDownload, bounceFn = bounce, sho
         audition: !comparison && ctx2.engine.inputTrackIds().length === 0,
         alignTracks: d.alignTracks ?? true,
         onProgress: (ratio) => {
-          const percent = Math.floor(ratio * 10) * 10;
-          if (announce && percent !== said && percent > 0) {
-            said = percent;
-            log2(`rendering ${percent}%`);
+          const percent2 = Math.floor(ratio * 10) * 10;
+          if (announce && percent2 !== said && percent2 > 0) {
+            said = percent2;
+            log2(`rendering ${percent2}%`);
           }
         }
       });
@@ -38711,7 +39507,7 @@ function kicked(cast, s) {
   return true;
 }
 var living = (things, dt) => things.filter((thing) => (thing.life -= dt) > 0);
-var any = (list) => (random) => list[Math.floor(random() * list.length)];
+var any = (list2) => (random) => list2[Math.floor(random() * list2.length)];
 
 // src/visual/Crystal.js
 var signs = [-1, 1];
@@ -38812,7 +39608,7 @@ function react(cast, feed, kill) {
   const { across, down, prey, eater, prey2, eater2 } = cast;
   for (let y = 0; y < down; y++) {
     const row = y * across;
-    const above = (y === 0 ? down - 1 : y - 1) * across;
+    const above2 = (y === 0 ? down - 1 : y - 1) * across;
     const below = (y === down - 1 ? 0 : y + 1) * across;
     for (let x = 0; x < across; x++) {
       const left = x === 0 ? across - 1 : x - 1;
@@ -38821,8 +39617,8 @@ function react(cast, feed, kill) {
       const u2 = prey[at];
       const v = eater[at];
       const eaten = u2 * v * v;
-      prey2[at] = u2 + 0.2 * (prey[row + left] + prey[row + right] + prey[above + x] + prey[below + x] - 4 * u2) - eaten + feed * (1 - u2);
-      eater2[at] = v + 0.1 * (eater[row + left] + eater[row + right] + eater[above + x] + eater[below + x] - 4 * v) + eaten - (feed + kill) * v;
+      prey2[at] = u2 + 0.2 * (prey[row + left] + prey[row + right] + prey[above2 + x] + prey[below + x] - 4 * u2) - eaten + feed * (1 - u2);
+      eater2[at] = v + 0.1 * (eater[row + left] + eater[row + right] + eater[above2 + x] + eater[below + x] - 4 * v) + eaten - (feed + kill) * v;
     }
   }
   cast.prey = prey2;
@@ -39668,20 +40464,20 @@ function createVisualiser({ width, height, look, seed = 1, after = null }) {
       current2.draw(pen, moment);
       let total = 0;
       for (let i2 = 0; i2 < next.length; i2 += 96) total += 1 - Math.exp(-(next[i2] + next[i2 + 1] + next[i2 + 2]) / 3);
-      const mean = total / (next.length / 96);
-      const wanted = mean > FULL ? FULL / mean : 1;
+      const mean2 = total / (next.length / 96);
+      const wanted = mean2 > FULL ? FULL / mean2 : 1;
       exposure += (wanted - exposure) * (1 - Math.exp(-dt * 2));
       holdBack(dt);
       for (let y = 0, i2 = 0, o2 = 0; y < height; y++) {
         const place = Math.min(BLOCKS.down - 1, Math.max(0, (y + 0.5) / height * BLOCKS.down - 0.5));
-        const above = (place | 0) * BLOCKS.across;
+        const above2 = (place | 0) * BLOCKS.across;
         const below = Math.min(BLOCKS.down - 1, (place | 0) + 1) * BLOCKS.across;
         const down = place - (place | 0);
         for (let x = 0; x < width; x++, i2 += 3, o2 += channels) {
           const k = places[x] | 0;
           const beside = k < BLOCKS.across - 1 ? k + 1 : k;
           const across = places[x] - k;
-          const over = gains[above + k] + (gains[above + beside] - gains[above + k]) * across;
+          const over = gains[above2 + k] + (gains[above2 + beside] - gains[above2 + k]) * across;
           const under = gains[below + k] + (gains[below + beside] - gains[below + k]) * across;
           const full = 255 * (over + (under - over) * down);
           const r = next[i2] * exposure;
@@ -39708,7 +40504,7 @@ var LONGEST2 = 3;
 function createListener({ sampleRate }) {
   const re = new Float64Array(WINDOW2);
   const im = new Float64Array(WINDOW2);
-  const hann = Float64Array.from({ length: WINDOW2 }, (_, i2) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i2 / WINDOW2));
+  const hann2 = Float64Array.from({ length: WINDOW2 }, (_, i2) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i2 / WINDOW2));
   const wave = new Float32Array(WAVE);
   const usual = { bass: FLOOR2, mid: FLOOR2, treble: FLOOR2 };
   const heard = { bass: 0, mid: 0, treble: 0, level: 0, hit: 0, wave };
@@ -39720,7 +40516,7 @@ function createListener({ sampleRate }) {
       let peak = 0;
       for (let i2 = 0; i2 < WINDOW2; i2++) {
         const v = samples[i2];
-        re[i2] = v * hann[i2];
+        re[i2] = v * hann2[i2];
         im[i2] = 0;
         square += v * v;
         peak = Math.max(peak, Math.abs(v));
@@ -39979,10 +40775,10 @@ function createVisuals(ctx2, { download, fetch: fetch2 = (...args) => globalThis
         const told = JSON.parse(line2);
         if (told.error) throw new Error(told.error);
         if (told.id) return told.id;
-        const percent = Math.min(100, Math.floor(told.seconds / seconds * 10) * 10);
-        if (percent !== said) {
-          said = percent;
-          status.textContent = `Drawing the video, ${percent}%`;
+        const percent2 = Math.min(100, Math.floor(told.seconds / seconds * 10) * 10);
+        if (percent2 !== said) {
+          said = percent2;
+          status.textContent = `Drawing the video, ${percent2}%`;
         }
       }
     }
@@ -40337,8 +41133,8 @@ function createSongList(document2, { onOpen, onDelete, onBringBack, onRemove, wh
   return {
     element,
     /** `list` as `Songs.list()` gives it, and the id of the one that is open. */
-    draw(list, { current: current2 = null } = {}) {
-      const [here, gone] = [list.filter((s) => !s.deleted), list.filter((s) => s.deleted)];
+    draw(list2, { current: current2 = null } = {}) {
+      const [here, gone] = [list2.filter((s) => !s.deleted), list2.filter((s) => s.deleted)];
       songs.replaceChildren(...here.map((song) => {
         const open = button(song.title, `Open ${song.title}`, () => onOpen(song), "song-open");
         if (song.id === current2) open.setAttribute("aria-current", "true");
@@ -40376,24 +41172,24 @@ function createSongShelf(ctx2, { download, onOpened, paused = () => false, store
   const settle = () => {
     known = state();
   };
-  const list = createSongList(document2, {
+  const list2 = createSongList(document2, {
     onOpen: (song) => run(() => openSong(song.id)),
     onDelete: (song) => run(async () => {
       await setDeleted(song, true);
       await draw2();
-      list.focus();
+      list2.focus();
       log2(`Deleted ${song.title}. It is under Deleted songs, where you can bring it back.`);
     }),
     onBringBack: (song) => run(async () => {
       await setDeleted(song, false);
       await draw2();
-      list.focus();
+      list2.focus();
       log2(`${song.title} is back.`);
     }),
     onRemove: (song) => run(async () => {
       await store.remove(song.id);
       await draw2();
-      list.focus();
+      list2.focus();
       log2(`${song.title} is gone.`);
     })
   });
@@ -40404,7 +41200,7 @@ function createSongShelf(ctx2, { download, onOpened, paused = () => false, store
   const run = (work) => work().catch((error2) => log2(error2.message, "error"));
   async function draw2() {
     const songs = await store.list();
-    list.draw(songs, { current: kept?.id ?? null });
+    list2.draw(songs, { current: kept?.id ?? null });
     $2("songs").hidden = songs.length === 0;
     return songs;
   }
@@ -40520,7 +41316,7 @@ function createSongShelf(ctx2, { download, onOpened, paused = () => false, store
     log2(`${name} is in your downloads. Send it to your computer and open it in the full studio.`);
   }
   function mount() {
-    $2("songs-mount").append(list.element);
+    $2("songs-mount").append(list2.element);
     $2("song-open").addEventListener("click", () => $2("song-file").click());
     $2("song-file").addEventListener("change", (event) => run(async () => {
       const file = event.target.files[0];
@@ -40596,8 +41392,8 @@ function createStrokes(ctx2, { restMs = REST_MS } = {}) {
 // src/model/StepPattern.js
 var MOST_BARS = 4;
 var NEAR3 = 1e-6;
-var STEPS3 = [1, 0.5, 0.25];
-var FINEST = STEPS3.at(-1);
+var STEPS4 = [1, 0.5, 0.25];
+var FINEST = STEPS4.at(-1);
 var patternBeats = (clip) => clip.loopBeats && clip.loopBeats < clip.lengthBeats ? clip.loopBeats : clip.lengthBeats;
 var isOn = (beat, step) => Math.abs(beat / step - Math.round(beat / step)) < NEAR3;
 var isAt = (note, beat) => Math.abs(note.startBeat - beat) < NEAR3;
@@ -40614,7 +41410,7 @@ function stepsOf(clip, { beatsPerBar, layout }) {
   const notes = clip.notes.filter((n2) => n2.startBeat < beats2);
   const { columns } = layout;
   const known = notes.filter((n2) => isOn(n2.startBeat, FINEST) && columnOf(notes, columns, n2) >= 0);
-  const step = STEPS3.filter((s) => s <= layout.step).find((s) => known.every((n2) => isOn(n2.startBeat, s)));
+  const step = STEPS4.filter((s) => s <= layout.step).find((s) => known.every((n2) => isOn(n2.startBeat, s)));
   const on = new Set(known.flatMap((n2) => columns.flatMap((c3, i2) => sounding(notes, c3, n2.startBeat).includes(n2) ? [cellKey(i2, Math.round(n2.startBeat / step))] : [])));
   return { bars, stepsPerBar: beatsPerBar / step, step, on, others: notes.length - known.length };
 }
@@ -41198,7 +41994,7 @@ function moveBlock(d, id, by) {
 function createBlockRow(document2, { onChoose, onDo }) {
   const element = document2.createElement("div");
   element.className = "blocks";
-  const list = document2.createElement("ol");
+  const list2 = document2.createElement("ol");
   const actions = document2.createElement("div");
   actions.className = "block-actions";
   actions.setAttribute("role", "group");
@@ -41213,20 +42009,20 @@ function createBlockRow(document2, { onChoose, onDo }) {
   let chosen = null;
   const buttons = Object.fromEntries([["again", "Same again"], ["copy", "Copy to change"], ["left", "Move left"], ["right", "Move right"], ["remove", "Take out"]].map(([what, words]) => [what, press(`block-${what}`, words, () => onDo(what, chosen))]));
   actions.append(...Object.values(buttons));
-  element.append(list, actions);
+  element.append(list2, actions);
   let lit = null;
-  const nth = (i2) => list.children[i2]?.firstChild;
+  const nth = (i2) => list2.children[i2]?.firstChild;
   return {
     element,
     /** `blocks` as readBlocks gives them, and the id of the chosen one. */
     draw(blocks3, id) {
       chosen = id;
-      while (list.children.length > blocks3.length) list.lastChild.remove();
-      while (list.children.length < blocks3.length) {
+      while (list2.children.length > blocks3.length) list2.lastChild.remove();
+      while (list2.children.length < blocks3.length) {
         const li = document2.createElement("li");
         const b = press("", "", () => onChoose(b.dataset.block));
         li.append(b);
-        list.append(li);
+        list2.append(li);
       }
       blocks3.forEach((block, i2) => {
         const b = nth(i2);
@@ -41268,7 +42064,7 @@ function createBlocks(ctx2, { onChoose, busy }) {
   let place = 0;
   let working = false;
   let heard = "song";
-  let round2 = null;
+  let round3 = null;
   let beatNow = null;
   const row = createBlockRow(document2, { onChoose: choose, onDo: (what, id) => act(what, id).catch((error2) => log2(error2.message, "error")) });
   $2("blocks-mount").append(row.element);
@@ -41319,9 +42115,9 @@ function createBlocks(ctx2, { onChoose, busy }) {
   function follow() {
     ctx2.dispatcher.setLoopNow(wanted());
     const { loop } = ctx2.dispatcher.transport();
-    if (sameLoop(loop, round2)) return;
-    const known = round2 !== null;
-    round2 = loop;
+    if (sameLoop(loop, round3)) return;
+    const known = round3 !== null;
+    round3 = loop;
     if (!known || beatNow === null || !ctx2.transport.playing()) return;
     const inside2 = !loop.enabled || beatNow >= loop.start && beatNow < loop.end;
     ctx2.transport.seek(inside2 ? beatNow : loop.start);
@@ -41348,11 +42144,11 @@ function createBlocks(ctx2, { onChoose, busy }) {
       chosen = null;
       place = 0;
       heard = "song";
-      round2 = null;
+      round3 = null;
     },
     playhead(beat) {
       if (beat === null) beatNow = null;
-      else if (sameLoop(ctx2.dispatcher.transport().loop, round2)) beatNow = beat;
+      else if (sameLoop(ctx2.dispatcher.transport().loop, round3)) beatNow = beat;
       const blocks3 = beat === null || !ctx2.dispatcher ? null : read();
       const at = blocks3?.findIndex((b) => beat >= b.startBeat && beat < b.startBeat + b.lengthBeats) ?? -1;
       row.now(at < 0 ? null : at);
@@ -41983,9 +42779,9 @@ function nearest(word, candidates, count2 = 3) {
       let previous = row[0];
       row[0] = i2;
       for (let j = 1; j <= b.length; j++) {
-        const above = row[j];
+        const above2 = row[j];
         row[j] = Math.min(row[j] + 1, row[j - 1] + 1, previous + (a2[i2 - 1] === b[j - 1] ? 0 : 1));
-        previous = above;
+        previous = above2;
       }
     }
     return row[b.length];
@@ -42257,6 +43053,7 @@ var NOT_SCRIPTABLE = Object.freeze({
   audio_list: "a query; a script cannot branch on a result",
   version_compare: "a query; a script cannot branch on a result",
   audio_measure: "a query; a script cannot branch on a result",
+  song_check: "a query; a script cannot branch on a result",
   audio_compare: "a query; a script cannot branch on a result",
   audio_preview: "plays a comparison, which a script does not make",
   track_render: "takes as long as the track is to render, and replaces what a script is playing",
@@ -42713,14 +43510,14 @@ function createScriptPanel(document2, { mount, onRun, onCheck, onStop, storage =
       else stop.setAttribute("hidden", "");
     },
     /** Problems with their lines, or nothing to take the section away. */
-    problems(list) {
+    problems(list2) {
       clear2(problemsList);
-      if (!list?.length) {
+      if (!list2?.length) {
         problems.setAttribute("hidden", "");
         return;
       }
-      problemsHeading.textContent = `Problems (${list.length})`;
-      for (const p of list) {
+      problemsHeading.textContent = `Problems (${list2.length})`;
+      for (const p of list2) {
         const where2 = p.line ? `Line ${p.line}${p.column ? `, column ${p.column}` : ""}: ` : "";
         const item = el("li", {}, el("span", { class: "script-error-word" }, "Error"), ` ${where2}${p.message} `);
         if (p.line) {
@@ -43663,10 +44460,10 @@ var CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 var TRAVEL = 160;
 var FINE = 6;
 var SVG_NS2 = "http://www.w3.org/2000/svg";
-var round = (n2) => Math.round(n2 * 100) / 100;
+var round2 = (n2) => Math.round(n2 * 100) / 100;
 function facePoint(fraction, radius) {
   const radians = (START_DEGREES + SWEEP_DEGREES * fraction) * Math.PI / 180;
-  return [round(CENTRE + radius * Math.cos(radians)), round(CENTRE + radius * Math.sin(radians))];
+  return [round2(CENTRE + radius * Math.cos(radians)), round2(CENTRE + radius * Math.sin(radians))];
 }
 function createDial(document2, port, id, { input: adopted = null, begin: begin2 = null, end = null } = {}) {
   const element = document2.createElement("div");
@@ -43727,8 +44524,8 @@ function setSweep(circle, from, to) {
   const sweep = CIRCUMFERENCE * (SWEEP_DEGREES / 360);
   const low = Math.min(from, to);
   const high = Math.max(from, to);
-  circle.setAttribute("stroke-dasharray", `${round((high - low) * sweep)} ${round(CIRCUMFERENCE)}`);
-  circle.setAttribute("stroke-dashoffset", String(round(-low * sweep)));
+  circle.setAttribute("stroke-dasharray", `${round2((high - low) * sweep)} ${round2(CIRCUMFERENCE)}`);
+  circle.setAttribute("stroke-dashoffset", String(round2(-low * sweep)));
 }
 function attachDrag(element, input, port, { begin: begin2 = null, end: finished3 = null } = {}) {
   const span = port.maximum - port.minimum;
@@ -44732,7 +45529,7 @@ var KINDS2 = Object.freeze({
 });
 
 // src/ui/Strip.js
-function decibels(gain) {
+function decibels2(gain) {
   if (!(gain > 0)) return "-inf";
   const db2 = 20 * Math.log10(gain);
   return `${db2 > 0 ? "+" : ""}${db2.toFixed(1)}`;
@@ -44887,8 +45684,8 @@ function createTrackCards(document2, { onSwitch, onLevel, onOpen, onBeat }) {
     return entry;
   }
   const showLevel = (entry, n2) => {
-    entry.loudValue.textContent = `${decibels(n2)} dB`;
-    entry.slider.setAttribute("aria-valuetext", `${decibels(n2)} decibels`);
+    entry.loudValue.textContent = `${decibels2(n2)} dB`;
+    entry.slider.setAttribute("aria-valuetext", `${decibels2(n2)} decibels`);
   };
   return {
     element,
@@ -44972,11 +45769,11 @@ function createSoundRack(document2, { onBack, onSound, panelFor: panelFor2 }) {
   return {
     element,
     /** The sounds to choose from, `[{ name, on }]`, or none. A button is kept for as long as it has the same name, and so is the focus. */
-    drawSounds(list) {
-      sounds2.hidden = summary.hidden = list.length === 0;
-      if (list.length === 0) controls.open = true;
-      if ([...sounds2.children].map((b) => b.textContent).join("|") !== list.map((s) => s.name).join("|")) {
-        sounds2.replaceChildren(...list.map(({ name }) => {
+    drawSounds(list2) {
+      sounds2.hidden = summary.hidden = list2.length === 0;
+      if (list2.length === 0) controls.open = true;
+      if ([...sounds2.children].map((b) => b.textContent).join("|") !== list2.map((s) => s.name).join("|")) {
+        sounds2.replaceChildren(...list2.map(({ name }) => {
           const button = document2.createElement("button");
           button.type = "button";
           button.textContent = name;
@@ -44984,21 +45781,21 @@ function createSoundRack(document2, { onBack, onSound, panelFor: panelFor2 }) {
           return button;
         }));
       }
-      list.forEach(({ on }, i2) => sounds2.children[i2].setAttribute("aria-pressed", String(on)));
+      list2.forEach(({ on }, i2) => sounds2.children[i2].setAttribute("aria-pressed", String(on)));
     },
     /** Show the rack for a track. `plugins`: `[{ id, label, about }]` in signal order. */
-    show({ label, plugins: list }) {
+    show({ label, plugins: list2 }) {
       title.textContent = `${label}: change the sound`;
       controls.open = sounds2.hidden;
-      this.update(list);
+      this.update(list2);
       element.hidden = false;
     },
     /** The plugins on the track have changed, or may have: the panels are made again only if they did. */
-    update(list) {
-      const key = list.map((p) => p.id).join("|");
+    update(list2) {
+      const key = list2.map((p) => p.id).join("|");
       if (built === key) return;
       built = key;
-      plugins.replaceChildren(...list.map((plugin) => {
+      plugins.replaceChildren(...list2.map((plugin) => {
         const section = document2.createElement("section");
         section.className = "plugin";
         const h2 = document2.createElement("h3");

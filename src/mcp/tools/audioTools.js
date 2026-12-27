@@ -28,7 +28,7 @@ const { tailSeconds, ...FILE_FORMAT } = FORMAT_PROPERTIES
 /** Stems keep their levels, or they would not add up to the mix. */
 const { normalize, targetLufs, ceilingDbTP, ...STEM_FORMAT } = FORMAT_PROPERTIES
 
-export function audioTools ({ dispatcher, comparison, readLevels, listAudio, exportStems, stemsToClips, exportMix, exportBatch, renderTrack, by }) {
+export function audioTools ({ dispatcher, comparison, checkSong, readLevels, listAudio, exportStems, stemsToClips, exportMix, exportBatch, renderTrack, by }) {
   return [
     {
       name: 'levels_read',
@@ -78,6 +78,25 @@ export function audioTools ({ dispatcher, comparison, readLevels, listAudio, exp
       async handler (options) {
         if (!comparison) return failed('Audio measurement requires the Jiggy studio')
         try { return ok(await comparison.measure(options)) } catch (error) { return failed(error.message) }
+      }
+    },
+    {
+      name: 'song_check',
+      description: 'Check the whole song as music, in one offline render: loudness and its range, how much each section differs from the one before (loudness, tone, how busy it is, which parts come in and go out), ' +
+        'attacks in a beat, how much of each part the others cover and which ones do it, and how much comes round again: loops that never change and sections that bring back an earlier one. ' +
+        'The sections are the regions of the project, so name them with region_add first, or give sectionBars to cut the song into equal lengths. hints says in words what passed a limit. ' +
+        'A hint is a reason to listen and not a fault, since some music does it on purpose. Use it after a draft and again after each round of changes. ' +
+        'A long song takes longer than one call may: pending true means call again with the same arguments.',
+      inputSchema: {
+        type: 'object',
+        properties: {
+          sectionBars: { type: 'integer', minimum: 1, description: 'Take every so many bars as a section, and not the regions' },
+          expectedRevision: { type: 'integer' }
+        }
+      },
+      async handler (options = {}) {
+        if (!checkSong) return failed('Checking a song requires the Jiggy studio')
+        try { return ok(await checkSong(options)) } catch (error) { return failed(error.message) }
       }
     },
     {

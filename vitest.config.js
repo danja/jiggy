@@ -27,6 +27,7 @@ export default defineConfig({
       'tests/compiler/**/*.test.js',
       'tests/ops/**/*.test.js',
       'tests/engine/**/*.test.js',
+      'tests/quality/**/*.test.js',
       'tests/catalogue/**/*.test.js',
       'tests/mcp/**/*.test.js',
       'tests/native/**/*.test.js',

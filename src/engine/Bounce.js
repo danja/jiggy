@@ -21,7 +21,7 @@ import { OpDispatcher } from '../ops/OpDispatcher.js'
 import { openProject } from '../ops/OpenProject.js'
 import { changesFor } from '../model/Project.js'
 import { BRAKED_LOOKAHEAD_SECONDS, canSuspend, messagesDelivered, paceByBraking, paceBySuspending } from './RenderPace.js'
-import { captureRanges, connectTrackCapture, readTrackCapture } from './TrackCapture.js'
+import { captureRanges, connectTrackCapture, readTrackCapture, streamRanges } from './TrackCapture.js'
 import { startEffectAudition, stopEffectAudition } from '../host/EffectAudition.js'
 
 const QUANTUM = 128
@@ -51,6 +51,8 @@ export function suspendTimes (seconds, tickSeconds, sampleRate) {
  * - `missing`: node id -> why its plugin is not there. It is left out of the render and said in `errors`, and not asked for again.
  * - `foreign`: the page's ForeignSupport, or null to load no foreign plugin.
  * - `seconds`: how long to render. `onlyTrack`: a track id, or nothing for the mix.
+ * - `comparison`: `{ trackIds, changes, listen }`: the master and those tracks from one pass, after `changes` if there are any. With `listen` they are handed to it
+ *   as they render, and `buffer` is null.
  * - `preFader`: preserve the track's channel layout before the fader. Requires `captureModuleUrl`.
  *   `captureRange` limits the waveform preview and channel layout check to the frames the caller will keep.
  * - `brakeModuleUrl`: where render-brake-processor.js is, needed only by a browser that cannot suspend a render.
@@ -145,7 +147,9 @@ async function renderIn (context, AudioWorkletNode, {
       }
       // The master first, then each track.
       const taps = [output, ...comparison.trackIds.map(id => engine.trackTap(id))]
-      readComparison = await captureRanges(context, taps, captureRange, captureModuleUrl, AudioWorkletNode)
+      readComparison = comparison.listen
+        ? await streamRanges(context, taps, captureRange, captureModuleUrl, AudioWorkletNode, comparison.listen)
+        : await captureRanges(context, taps, captureRange, captureModuleUrl, AudioWorkletNode)
     } else if (directTrack) {
       // Listen directly to the fader, before output routing and latency alignment.
       // Other strips can still feed its inputs and sidechains.

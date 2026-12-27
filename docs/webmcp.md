@@ -253,6 +253,17 @@ These are measurements to mix by. Nothing here says that a file meets a broadcas
 The powers of the bands add up to that of `rmsDbFS`. Two tracks that are both strong in one band and play together may be
 masking one another there. That is a reason to listen, not a finding. A band is null where there is nothing at all.
 
+## Check a song as music
+
+`song_check` renders the whole song once, up to 600 seconds, and returns its loudness and range, what changes from each section to the next, attacks in a beat,
+how much of each part the others cover, and what repeats. `hints` says in words what passed a limit. [song-check.md](song-check.md) says what each figure means.
+
+The sections are the regions of the project; `sectionBars` cuts equal lengths where there are none. The parts are the tracks that play straight to the master and are
+not silenced, so a bus stands for the tracks it `carries`. It changes nothing, and takes `expectedRevision`.
+
+A long song takes longer than one call may wait. The answer is then `pending: true` with `percent`: call again with the same arguments until it is not.
+The result is kept until the project changes, so asking twice does not render twice.
+
 ## Export audio from the paired browser
 
 Call `audio_export_mix` to download a stereo WAV, FLAC, AIFF, MP3 or OGG. The default scope is the whole

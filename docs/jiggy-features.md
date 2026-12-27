@@ -368,10 +368,12 @@ starts on the simple page.
   hold two settings of one plugin to go between while it plays, and going to and fro leaves at most one undo step. Both are above a plugin's controls
   wherever those are in the studio, and in the agents' `preset_` tools and `plugin_compare`, so an agent can put its idea on B and leave the choice to a
   person. Presets stay in the browser; A and B last while the session is open (`src/host/PluginPresets.js`, `src/ops/PluginSettings.js`).
-- **99 tools** over the same dispatcher the page uses, through WebMCP: search and load plugins, edit tracks
+- **100 tools** over the same dispatcher the page uses, through WebMCP: search and load plugins, edit tracks
   and clips, connect and bypass and reorder nodes, set and reset parameters, write envelopes, undo and redo, and play and stop.
   Nothing an agent does goes around the operations the interface uses, so it is undoable and checked the same
   way ([webmcp.md](webmcp.md)).
+- **Musical checks.** `song_check` renders the song and says how its sections differ, how busy it is, which parts cover which and what repeats, with its
+  loudness, and hints where a figure passes a limit. The same check runs on files, for Valis and REAPER ([song-check.md](song-check.md)).
 - **Several agents at once, with you.** Any number of MCP clients share one bridge and one open session. Each has a name, its edits
   are signed with it in the undo history, and one agent cannot undo another's work or yours unless it is told to. They see what
   everybody has done and can speak to each other and to you. The **Working together** section at the foot of the page (Show set to

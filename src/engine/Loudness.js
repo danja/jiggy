@@ -105,13 +105,14 @@ class TruePeak {
 }
 
 export class Loudness {
-  constructor (sampleRate) {
+  /** `truePeak` false leaves it out, at zero, which halves the work. */
+  constructor (sampleRate, { truePeak = true } = {}) {
     if (!(sampleRate > 0)) throw new Error(`Loudness needs a sample rate: ${sampleRate}`)
     this.blockFrames = Math.round(sampleRate / 10)
     this.left = new Weighting(sampleRate)
     this.right = new Weighting(sampleRate)
-    this.peakLeft = new TruePeak()
-    this.peakRight = new TruePeak()
+    this.peakLeft = truePeak ? new TruePeak() : null
+    this.peakRight = truePeak ? new TruePeak() : null
     this.ring = new Float64Array(SHORT_BLOCKS)
     this.counts = new Uint32Array(STEPS)
     this.energies = new Float64Array(STEPS)
@@ -122,8 +123,8 @@ export class Loudness {
   reset () {
     this.left.reset()
     this.right.reset()
-    this.peakLeft.reset()
-    this.peakRight.reset()
+    this.peakLeft?.reset()
+    this.peakRight?.reset()
     this.counts.fill(0)
     this.energies.fill(0)
     this.frames = 0
@@ -141,10 +142,12 @@ export class Loudness {
   process (left, right) {
     const l = Number.isFinite(left) ? left : 0
     const r = Number.isFinite(right) ? right : 0
-    const peakLeft = this.peakLeft.process(l)
-    const peakRight = this.peakRight.process(r)
-    if (peakLeft > this.truePeak) this.truePeak = peakLeft
-    if (peakRight > this.truePeak) this.truePeak = peakRight
+    if (this.peakLeft !== null) {
+      const peakLeft = this.peakLeft.process(l)
+      const peakRight = this.peakRight.process(r)
+      if (peakLeft > this.truePeak) this.truePeak = peakLeft
+      if (peakRight > this.truePeak) this.truePeak = peakRight
+    }
     const wl = this.left.process(l)
     const wr = this.right.process(r)
     this.sum += wl * wl + wr * wr

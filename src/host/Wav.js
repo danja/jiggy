@@ -114,7 +114,8 @@ export function encodeWav (channels, sampleRate, { float = false, bits = 16, dit
 
 /**
  * Read a WAV file held in `bytes`: 16, 24 or 32 bit PCM, or 32 bit float. `mono(start, into)` fills an array with the channels averaged,
- * from frame `start`, and silence where that is outside the file. Samples are read when asked for, since a long mix decoded
+ * from frame `start`, and silence where that is outside the file. `sides(start, left, right)` fills two with the first two channels, or with the
+ * same one twice for a mono file. Samples are read when asked for, since a long mix decoded
  * whole is several times the size of its file.
  */
 export function decodeWav (bytes) {
@@ -158,6 +159,16 @@ export function decodeWav (bytes) {
         let sum = 0
         if (frame >= 0 && frame < frames) for (let c = 0; c < channels; c++) sum += read(data.at + frame * size + c * bits / 8)
         into[i] = sum / channels
+      }
+    },
+    sides (start, left, right) {
+      const second = channels > 1 ? bits / 8 : 0
+      for (let i = 0; i < left.length; i++) {
+        const frame = start + i
+        const at = data.at + frame * size
+        const inside = frame >= 0 && frame < frames
+        left[i] = inside ? read(at) : 0
+        right[i] = inside ? read(at + second) : 0
       }
     }
   }

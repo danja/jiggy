@@ -115,3 +115,38 @@ class RangeCapture extends AudioWorkletProcessor {
 }
 
 registerProcessor('jigdaw-range-capture', RangeCapture)
+
+// The same, handed over a piece at a time, for a whole song that is measured as it renders and never held. Only for an offline render: it makes new buffers for each
+// piece, as the ones it filled have gone to the page. The page takes them before it lets the render go on, so few are ever waiting.
+class RangeStream extends AudioWorkletProcessor {
+  constructor ({ numberOfInputs, processorOptions: { start, end, piece } }) {
+    super()
+    Object.assign(this, { start, end, piece, count: 2 * numberOfInputs, filled: 0 })
+    this.renew(Math.min(piece, end - start))
+  }
+
+  renew (frames) { this.channels = Array.from({ length: this.count }, () => new Float32Array(frames)) }
+
+  process (inputs, outputs) {
+    if (!this.channels) return false
+    const last = Math.min(this.end, currentFrame + outputs[0][0].length)
+    for (let frame = Math.max(this.start, currentFrame); frame < last;) {
+      const frames = Math.min(last - frame, this.channels[0].length - this.filled)
+      for (let channel = 0; channel < this.count; channel++) {
+        const source = inputs[channel >> 1][channel & 1]
+        if (!source) continue
+        for (let i = 0; i < frames; i++) this.channels[channel][this.filled + i] = source[frame - currentFrame + i]
+      }
+      this.filled += frames
+      frame += frames
+      if (this.filled < this.channels[0].length) continue
+      this.port.postMessage({ channels: this.channels, done: frame === this.end }, this.channels.map(channel => channel.buffer))
+      this.filled = 0
+      if (frame === this.end) { this.channels = null; return false }
+      this.renew(Math.min(this.piece, this.end - frame))
+    }
+    return true
+  }
+}
+
+registerProcessor('jigdaw-range-stream', RangeStream)

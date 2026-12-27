@@ -600,24 +600,24 @@ var require_buffer = __commonJS({
           return false;
       }
     };
-    Buffer3.concat = function concat(list, length) {
-      if (!Array.isArray(list)) {
+    Buffer3.concat = function concat(list2, length) {
+      if (!Array.isArray(list2)) {
         throw new TypeError('"list" argument must be an Array of Buffers');
       }
-      if (list.length === 0) {
+      if (list2.length === 0) {
         return Buffer3.alloc(0);
       }
       let i2;
       if (length === void 0) {
         length = 0;
-        for (i2 = 0; i2 < list.length; ++i2) {
-          length += list[i2].length;
+        for (i2 = 0; i2 < list2.length; ++i2) {
+          length += list2[i2].length;
         }
       }
       const buffer = Buffer3.allocUnsafe(length);
       let pos = 0;
-      for (i2 = 0; i2 < list.length; ++i2) {
-        let buf = list[i2];
+      for (i2 = 0; i2 < list2.length; ++i2) {
+        let buf = list2[i2];
         if (isInstance(buf, Uint8Array)) {
           if (pos + buf.length > buffer.length) {
             if (!Buffer3.isBuffer(buf)) buf = Buffer3.from(buf);
@@ -1159,7 +1159,7 @@ var require_buffer = __commonJS({
       }
       return res;
     }
-    Buffer3.prototype.slice = function slice(start, end) {
+    Buffer3.prototype.slice = function slice2(start, end) {
       const len = this.length;
       start = ~~start;
       end = end === void 0 ? len : ~~end;
@@ -2623,27 +2623,27 @@ var require_events = __commonJS({
       return this;
     };
     EventEmitter.prototype.removeListener = function removeListener(type, listener) {
-      var list, events, position2, i2, originalListener;
+      var list2, events, position2, i2, originalListener;
       checkListener(listener);
       events = this._events;
       if (events === void 0)
         return this;
-      list = events[type];
-      if (list === void 0)
+      list2 = events[type];
+      if (list2 === void 0)
         return this;
-      if (list === listener || list.listener === listener) {
+      if (list2 === listener || list2.listener === listener) {
         if (--this._eventsCount === 0)
           this._events = /* @__PURE__ */ Object.create(null);
         else {
           delete events[type];
           if (events.removeListener)
-            this.emit("removeListener", type, list.listener || listener);
+            this.emit("removeListener", type, list2.listener || listener);
         }
-      } else if (typeof list !== "function") {
+      } else if (typeof list2 !== "function") {
         position2 = -1;
-        for (i2 = list.length - 1; i2 >= 0; i2--) {
-          if (list[i2] === listener || list[i2].listener === listener) {
-            originalListener = list[i2].listener;
+        for (i2 = list2.length - 1; i2 >= 0; i2--) {
+          if (list2[i2] === listener || list2[i2].listener === listener) {
+            originalListener = list2[i2].listener;
             position2 = i2;
             break;
           }
@@ -2651,12 +2651,12 @@ var require_events = __commonJS({
         if (position2 < 0)
           return this;
         if (position2 === 0)
-          list.shift();
+          list2.shift();
         else {
-          spliceOne(list, position2);
+          spliceOne(list2, position2);
         }
-        if (list.length === 1)
-          events[type] = list[0];
+        if (list2.length === 1)
+          events[type] = list2[0];
         if (events.removeListener !== void 0)
           this.emit("removeListener", type, originalListener || listener);
       }
@@ -2749,10 +2749,10 @@ var require_events = __commonJS({
         copy[i2] = arr[i2];
       return copy;
     }
-    function spliceOne(list, index) {
-      for (; index + 1 < list.length; index++)
-        list[index] = list[index + 1];
-      list.pop();
+    function spliceOne(list2, index) {
+      for (; index + 1 < list2.length; index++)
+        list2[index] = list2[index + 1];
+      list2.pop();
     }
     function unwrapListeners(arr) {
       var ret = new Array(arr.length);
@@ -4293,9 +4293,9 @@ var require_buffer_list = __commonJS({
       consume(n2, hasStrings) {
         const data = this.head.data;
         if (n2 < data.length) {
-          const slice = data.slice(0, n2);
+          const slice2 = data.slice(0, n2);
           this.head.data = data.slice(n2);
-          return slice;
+          return slice2;
         }
         if (n2 === data.length) {
           return this.shift();
@@ -8543,12 +8543,12 @@ var require_Permuter = __commonJS({
        *
        * @param list the array of elements to iterate over.
        */
-      constructor(list) {
-        this.current = list.sort();
+      constructor(list2) {
+        this.current = list2.sort();
         this.done = false;
         this.dir = /* @__PURE__ */ new Map();
-        for (let i2 = 0; i2 < list.length; ++i2) {
-          this.dir.set(list[i2], true);
+        for (let i2 = 0; i2 < list2.length; ++i2) {
+          this.dir.set(list2[i2], true);
         }
       }
       /**
@@ -15369,14 +15369,14 @@ var init_N3Parser = __esm({
       }
       // ### `_readListItem` reads items from a list
       _readListItem(token) {
-        let item = null, list = null, next = this._readListItem;
+        let item = null, list2 = null, next = this._readListItem;
         const previousList = this._subject, stack = this._contextStack, parent = stack[stack.length - 1];
         switch (token.type) {
           case "[":
             this._saveContext(
               "blank",
               this._graph,
-              list = this._factory.blankNode(),
+              list2 = this._factory.blankNode(),
               this.RDF_FIRST,
               this._subject = item = this._factory.blankNode()
             );
@@ -15386,7 +15386,7 @@ var init_N3Parser = __esm({
             this._saveContext(
               "list",
               this._graph,
-              list = this._factory.blankNode(),
+              list2 = this._factory.blankNode(),
               this.RDF_FIRST,
               this.RDF_NIL
             );
@@ -15419,7 +15419,7 @@ var init_N3Parser = __esm({
               if (this._object === this.RDF_NIL)
                 return next;
             }
-            list = this.RDF_NIL;
+            list2 = this.RDF_NIL;
             break;
           case "literal":
             if (token.prefix.length === 0) {
@@ -15433,21 +15433,21 @@ var init_N3Parser = __esm({
           case "{":
             if (!this._n3Mode)
               return this._error("Unexpected graph", token);
-            list = this._factory.blankNode();
+            list2 = this._factory.blankNode();
             item = this._factory.blankNode();
             if (previousList === null) {
               if (parent.predicate === null)
-                parent.subject = list;
+                parent.subject = list2;
               else
-                parent.object = list;
+                parent.object = list2;
             } else {
-              this._emit(previousList, this.RDF_REST, list, this._graph);
+              this._emit(previousList, this.RDF_REST, list2, this._graph);
             }
-            this._emit(list, this.RDF_FIRST, item, this._graph);
+            this._emit(list2, this.RDF_FIRST, item, this._graph);
             this._saveContext(
               "formula",
               this._graph,
-              list,
+              list2,
               this.RDF_FIRST,
               this._graph = item
             );
@@ -15467,27 +15467,27 @@ var init_N3Parser = __esm({
             if ((item = this._readEntity(token)) === void 0)
               return;
         }
-        if (list === null)
-          this._subject = list = this._factory.blankNode();
+        if (list2 === null)
+          this._subject = list2 = this._factory.blankNode();
         if (token.type === "<<" || token.type === "<<(")
           stack[stack.length - 1].subject = this._subject;
         if (previousList === null) {
           if (parent.predicate === null)
-            parent.subject = list;
+            parent.subject = list2;
           else if (parent.object === null)
-            parent.predicate = list;
+            parent.predicate = list2;
           else
-            parent.object = list;
+            parent.object = list2;
         } else {
-          this._emit(previousList, this.RDF_REST, list, this._graph);
+          this._emit(previousList, this.RDF_REST, list2, this._graph);
         }
         if (item !== null) {
           if (this._n3Mode && (token.type === "IRI" || token.type === "prefixed" || token.type === "var" || token.type === "blank" || token.type === "literal")) {
-            this._saveContext("item", this._graph, list, this.RDF_FIRST, item);
+            this._saveContext("item", this._graph, list2, this.RDF_FIRST, item);
             this._subject = item, this._predicate = null;
             return this._getPathReader(this._readListItem);
           }
-          this._emit(list, this.RDF_FIRST, item, this._graph);
+          this._emit(list2, this.RDF_FIRST, item, this._graph);
         }
         return next;
       }
@@ -18161,11 +18161,11 @@ async function loadForeignPlugin(profile, context, {
   };
 }
 function hostGroupFor(context, origin2, place) {
-  context[GROUP] ??= startGroup(context, origin2, place).catch((error2) => {
-    delete context[GROUP];
+  context[GROUP2] ??= startGroup(context, origin2, place).catch((error2) => {
+    delete context[GROUP2];
     throw error2;
   });
-  return context[GROUP];
+  return context[GROUP2];
 }
 async function startGroup(context, origin2, place) {
   const { default: initializeWamHost } = await place.importModule(`${origin2.scope}wam-host.js`);
@@ -18173,7 +18173,7 @@ async function startGroup(context, origin2, place) {
   await context.audioWorklet.addModule(`${origin2.scope}wam-events.js`);
   return groupId;
 }
-var ADAPTER_MODULES, GROUP;
+var ADAPTER_MODULES, GROUP2;
 var init_ForeignPlugin = __esm({
   "src/host/ForeignPlugin.js"() {
     init_ForeignLoader();
@@ -18183,7 +18183,7 @@ var init_ForeignPlugin = __esm({
     ADAPTER_MODULES = Object.freeze({
       wam: () => Promise.resolve().then(() => (init_WamAdapter(), WamAdapter_exports))
     });
-    GROUP = /* @__PURE__ */ Symbol.for("jigdaw.wamHostGroup");
+    GROUP2 = /* @__PURE__ */ Symbol.for("jigdaw.wamHostGroup");
   }
 });
 
@@ -20905,16 +20905,16 @@ var Scheduler = class {
         this.#sounding.push({ nodeId: nodeId2, pitch: note.pitch, off: note.off, onFrame });
       }
     }
-    for (const [nodeId2, list] of launched.notes) {
-      for (const note of list) {
+    for (const [nodeId2, list2] of launched.notes) {
+      for (const note of list2) {
         if (!sounds(note.chance, `${nodeId2}|${note.pitch}|${note.on.toFixed(6)}`)) continue;
         const onFrame = this.#frame(note.on);
         add(nodeId2, onFrame, Uint8Array.from([NOTE_ON, note.pitch, note.velocity]), 1);
         this.#sounding.push({ nodeId: nodeId2, pitch: note.pitch, off: note.off, onFrame });
       }
     }
-    for (const [nodeId2, list] of launched.controllers) {
-      for (const event of list) {
+    for (const [nodeId2, list2] of launched.controllers) {
+      for (const event of list2) {
         add(nodeId2, this.#frame(event.on), event.bytes, 0.5);
         if (event.bend) this.#bent.add(nodeId2);
       }
@@ -21559,9 +21559,9 @@ var ScriptState = class _ScriptState {
     this.#changed();
   }
   /** Replace everything with what `readScripts` returned. A bad entry throws and changes nothing. */
-  load(list) {
+  load(list2) {
     const next = new _ScriptState();
-    for (const s of list) next.set(s.id, s);
+    for (const s of list2) next.set(s.id, s);
     this.#scripts = next.#scripts;
     this.#changed();
   }
@@ -22232,9 +22232,9 @@ var OPERATIONS = {
     const bySignalKind = (links) => {
       const grouped = /* @__PURE__ */ new Map();
       for (const link of links) {
-        const list = grouped.get(link.signalKind) ?? [];
-        list.push(link);
-        grouped.set(link.signalKind, list);
+        const list2 = grouped.get(link.signalKind) ?? [];
+        list2.push(link);
+        grouped.set(link.signalKind, list2);
       }
       return grouped;
     };
@@ -22276,14 +22276,14 @@ var OPERATIONS = {
       const outgoing = /* @__PURE__ */ new Map();
       for (const connection of state.connections.values()) {
         if (connection.to.node === change2.id) {
-          const list = incoming.get(connection.signalKind) ?? [];
-          list.push(connection);
-          incoming.set(connection.signalKind, list);
+          const list2 = incoming.get(connection.signalKind) ?? [];
+          list2.push(connection);
+          incoming.set(connection.signalKind, list2);
         }
         if (connection.from.node === change2.id) {
-          const list = outgoing.get(connection.signalKind) ?? [];
-          list.push(connection);
-          outgoing.set(connection.signalKind, list);
+          const list2 = outgoing.get(connection.signalKind) ?? [];
+          list2.push(connection);
+          outgoing.set(connection.signalKind, list2);
         }
       }
       const track2 = state.nodes.get(change2.id).track;
@@ -23071,14 +23071,14 @@ var MIDI2 = "midi";
 var kindOf2 = (connection) => isMidi(connection.signalKind) ? MIDI2 : AUDIO2;
 var intoMain = (connection) => connection.to.portSymbol === void 0 && (connection.to.portIndex ?? 0) === 0;
 function effectiveConnections(connections, { bypassed, passes }) {
-  let list = connections.map((c3) => c3);
+  let list2 = connections.map((c3) => c3);
   for (let guard = 0; guard <= connections.length + 1; guard++) {
-    const target2 = list.flatMap((c3) => [c3.from.node, c3.to.node]).find((id) => bypassed(id) && [AUDIO2, MIDI2].some((kind) => passes(id, kind) && list.some((c3) => c3.to.node === id && kindOf2(c3) === kind && intoMain(c3)) && list.some((c3) => c3.from.node === id && kindOf2(c3) === kind)));
+    const target2 = list2.flatMap((c3) => [c3.from.node, c3.to.node]).find((id) => bypassed(id) && [AUDIO2, MIDI2].some((kind) => passes(id, kind) && list2.some((c3) => c3.to.node === id && kindOf2(c3) === kind && intoMain(c3)) && list2.some((c3) => c3.from.node === id && kindOf2(c3) === kind)));
     if (target2 === void 0) break;
     for (const kind of [AUDIO2, MIDI2]) {
       if (!passes(target2, kind)) continue;
-      const into = list.filter((c3) => c3.to.node === target2 && kindOf2(c3) === kind && intoMain(c3));
-      const out = list.filter((c3) => c3.from.node === target2 && kindOf2(c3) === kind);
+      const into = list2.filter((c3) => c3.to.node === target2 && kindOf2(c3) === kind && intoMain(c3));
+      const out = list2.filter((c3) => c3.from.node === target2 && kindOf2(c3) === kind);
       if (into.length === 0 || out.length === 0) continue;
       const joined2 = [];
       for (const a2 of into) {
@@ -23088,10 +23088,10 @@ function effectiveConnections(connections, { bypassed, passes }) {
         }
       }
       const gone = /* @__PURE__ */ new Set([...into, ...out]);
-      list = [...list.filter((c3) => !gone.has(c3)), ...joined2];
+      list2 = [...list2.filter((c3) => !gone.has(c3)), ...joined2];
     }
   }
-  return list.filter((c3) => !bypassed(c3.from.node) && !(bypassed(c3.to.node) && passes(c3.to.node, kindOf2(c3)) && intoMain(c3)));
+  return list2.filter((c3) => !bypassed(c3.from.node) && !(bypassed(c3.to.node) && passes(c3.to.node, kindOf2(c3)) && intoMain(c3)));
 }
 
 // src/ops/EngineWiring.js
@@ -23316,15 +23316,15 @@ function expandComposites({ nodes, connections, treeOf = () => null, bypassed = 
     bypassed: bypassed(n2.id) === true,
     tree: treeOf(n2.id)?.kind === "composite" ? treeOf(n2.id) : null
   }));
-  let list = connections.map((c3) => c3);
+  let list2 = connections.map((c3) => c3);
   for (let guard = pending.length + 1e3; guard > 0; guard--) {
     const parent = pending.find((n2) => n2.tree !== null);
     if (!parent) break;
     const { composite, members } = parent.tree;
     const { inputs, outputs, params, inner } = boundaryOf(parent, composite);
-    const intoParent = (key) => list.filter((c3) => c3.to.node === parent.id && c3.to.portSymbol === void 0 && keyOf(c3.signalKind, c3.to.portIndex) === key).map((c3) => c3.from);
+    const intoParent = (key) => list2.filter((c3) => c3.to.node === parent.id && c3.to.portSymbol === void 0 && keyOf(c3.signalKind, c3.to.portIndex) === key).map((c3) => c3.from);
     const rewritten = [];
-    for (const c3 of list) {
+    for (const c3 of list2) {
       if (c3.from.node !== parent.id && c3.to.node !== parent.id) {
         rewritten.push(c3);
         continue;
@@ -23348,10 +23348,10 @@ function expandComposites({ nodes, connections, treeOf = () => null, bypassed = 
         };
       })
     ];
-    list = [...rewritten, ...inner];
+    list2 = [...rewritten, ...inner];
   }
   if (pending.some((n2) => n2.tree !== null)) throw new Error("a composite did not finish expanding");
-  return { nodes: pending.map(({ id, path, plugin, bypassed: out }) => ({ id, path, plugin, bypassed: out })), connections: list };
+  return { nodes: pending.map(({ id, path, plugin, bypassed: out }) => ({ id, path, plugin, bypassed: out })), connections: list2 };
 }
 
 // src/ops/ParameterOps.js
@@ -25051,7 +25051,7 @@ var SINGLES = Object.freeze(["transport", "master", "key"]);
 var same = (a2, b2) => a2 === b2 || JSON.stringify(a2) === JSON.stringify(b2);
 var isObject = (v2) => v2 !== null && typeof v2 === "object" && !Array.isArray(v2);
 var plain = ({ position: position2, ...entity }) => entity;
-var byId = (list) => new Map(list.map((entity) => [entity.id, plain(entity)]));
+var byId = (list2) => new Map(list2.map((entity) => [entity.id, plain(entity)]));
 function merge(from, to, now, path, conflicts) {
   if (same(from, to)) return now;
   if (same(now, from) || same(now, to)) return to;
@@ -25089,7 +25089,7 @@ function mergeStep(from, to, now) {
   }
   const left = dangling(target2);
   for (const [key, id] of left) target2[key] = target2[key].filter((entity) => entity.id !== id);
-  const [tracks, nodes] = [target2.tracks, target2.nodes].map((list) => new Set(list.map((e) => e.id)));
+  const [tracks, nodes] = [target2.tracks, target2.nodes].map((list2) => new Set(list2.map((e) => e.id)));
   const current = new Map(now.tracks.map((t) => [t.id, t]));
   const rerouted = (entity, was, key, ends2) => {
     if (entity[key] == null || ends2.has(entity[key])) return entity;
@@ -26614,6 +26614,46 @@ async function captureRanges(context, taps, range, moduleUrl, WorkletNode) {
     }
   };
 }
+var PIECE = 1 << 17;
+async function streamRanges(context, taps, range, moduleUrl, WorkletNode, listen) {
+  await context.audioWorklet.addModule(moduleUrl);
+  const capture = new WorkletNode(context, "jigdaw-range-stream", {
+    numberOfInputs: taps.length,
+    numberOfOutputs: 1,
+    outputChannelCount: [1],
+    channelCount: 2,
+    channelCountMode: "explicit",
+    processorOptions: { ...range, piece: PIECE }
+  });
+  taps.forEach((tap, input) => tap.connect(capture, 0, input));
+  capture.connect(context.destination);
+  let failure = null;
+  const finished4 = new Promise((resolve) => {
+    capture.port.onmessage = ({ data: { channels, done } }) => {
+      try {
+        if (!failure) listen(channels);
+      } catch (error2) {
+        failure = error2;
+      }
+      if (done) resolve(true);
+    };
+    capture.onprocessorerror = () => resolve(false);
+  });
+  return async () => {
+    let timer;
+    try {
+      const whole = await Promise.race([finished4, new Promise((resolve) => {
+        timer = setTimeout(resolve, 3e3, false);
+      })]);
+      if (failure) throw failure;
+      if (!whole) throw new Error("The render did not deliver the requested audio");
+      return null;
+    } finally {
+      clearTimeout(timer);
+      capture.port.close();
+    }
+  };
+}
 
 // src/host/EffectAudition.js
 function startEffectAudition(dispatcher, context, { when, offset = 0, enabled = true }) {
@@ -26794,7 +26834,7 @@ async function renderIn(context, AudioWorkletNode, {
         if (!edit.ok) throw new Error(edit.message);
       }
       const taps = [output, ...comparison.trackIds.map((id) => engine.trackTap(id))];
-      readComparison = await captureRanges(context, taps, captureRange, captureModuleUrl, AudioWorkletNode);
+      readComparison = comparison.listen ? await streamRanges(context, taps, captureRange, captureModuleUrl, AudioWorkletNode, comparison.listen) : await captureRanges(context, taps, captureRange, captureModuleUrl, AudioWorkletNode);
     } else if (directTrack) {
       const done = dispatcher.apply([
         ...dispatcher.project.tracks.map((t) => ({
@@ -26957,8 +26997,19 @@ async function openRenderFrame(document2) {
 }
 
 // src/engine/Fft.js
+var turns = /* @__PURE__ */ new Map();
+function turnsOf(n2) {
+  if (!turns.has(n2)) {
+    turns.set(n2, {
+      cos: Float64Array.from({ length: n2 / 2 }, (_2, k) => Math.cos(-2 * Math.PI * k / n2)),
+      sin: Float64Array.from({ length: n2 / 2 }, (_2, k) => Math.sin(-2 * Math.PI * k / n2))
+    });
+  }
+  return turns.get(n2);
+}
 function fft(re, im) {
   const n2 = re.length;
+  const { cos, sin } = turnsOf(n2);
   for (let i2 = 1, j = 0; i2 < n2; i2++) {
     let bit = n2 >> 1;
     for (; j & bit; bit >>= 1) j ^= bit;
@@ -26969,10 +27020,10 @@ function fft(re, im) {
     }
   }
   for (let size = 2; size <= n2; size <<= 1) {
-    const step = -2 * Math.PI / size;
+    const every = n2 / size;
     for (let k = 0; k < size / 2; k++) {
-      const c3 = Math.cos(step * k);
-      const s = Math.sin(step * k);
+      const c3 = cos[k * every];
+      const s = sin[k * every];
       for (let i2 = k; i2 < n2; i2 += size) {
         const j = i2 + size / 2;
         const x2 = re[j] * c3 - im[j] * s;
@@ -27073,13 +27124,14 @@ var TruePeak = class {
   }
 };
 var Loudness = class {
-  constructor(sampleRate) {
+  /** `truePeak` false leaves it out, at zero, which halves the work. */
+  constructor(sampleRate, { truePeak = true } = {}) {
     if (!(sampleRate > 0)) throw new Error(`Loudness needs a sample rate: ${sampleRate}`);
     this.blockFrames = Math.round(sampleRate / 10);
     this.left = new Weighting(sampleRate);
     this.right = new Weighting(sampleRate);
-    this.peakLeft = new TruePeak();
-    this.peakRight = new TruePeak();
+    this.peakLeft = truePeak ? new TruePeak() : null;
+    this.peakRight = truePeak ? new TruePeak() : null;
     this.ring = new Float64Array(SHORT_BLOCKS);
     this.counts = new Uint32Array(STEPS2);
     this.energies = new Float64Array(STEPS2);
@@ -27089,8 +27141,8 @@ var Loudness = class {
   reset() {
     this.left.reset();
     this.right.reset();
-    this.peakLeft.reset();
-    this.peakRight.reset();
+    this.peakLeft?.reset();
+    this.peakRight?.reset();
     this.counts.fill(0);
     this.energies.fill(0);
     this.frames = 0;
@@ -27107,10 +27159,12 @@ var Loudness = class {
   process(left, right) {
     const l3 = Number.isFinite(left) ? left : 0;
     const r = Number.isFinite(right) ? right : 0;
-    const peakLeft = this.peakLeft.process(l3);
-    const peakRight = this.peakRight.process(r);
-    if (peakLeft > this.truePeak) this.truePeak = peakLeft;
-    if (peakRight > this.truePeak) this.truePeak = peakRight;
+    if (this.peakLeft !== null) {
+      const peakLeft = this.peakLeft.process(l3);
+      const peakRight = this.peakRight.process(r);
+      if (peakLeft > this.truePeak) this.truePeak = peakLeft;
+      if (peakRight > this.truePeak) this.truePeak = peakRight;
+    }
     const wl = this.left.process(l3);
     const wr = this.right.process(r);
     this.sum += wl * wl + wr * wr;
@@ -27147,11 +27201,11 @@ var Loudness = class {
   integrated() {
     return this.gated(this.gated(-Infinity) - 10);
   }
-  gated(above) {
+  gated(above2) {
     let count3 = 0;
     let energy = 0;
     for (let step = 0; step < STEPS2; step++) {
-      if (FLOOR + (step + 0.5) * STEP <= above) continue;
+      if (FLOOR + (step + 0.5) * STEP <= above2) continue;
       count3 += this.counts[step];
       energy += this.energies[step];
     }
@@ -27237,7 +27291,7 @@ function measureBands(buffer, firstChannel) {
   const names = Object.keys(BANDS);
   const edges2 = Object.values(BANDS).map((hz) => hz * WINDOW / buffer.sampleRate);
   const bandOf = Uint8Array.from({ length: WINDOW / 2 + 1 }, (_2, bin) => edges2.findLastIndex((edge) => bin >= edge));
-  const hann = Float64Array.from({ length: WINDOW }, (_2, i2) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i2 / WINDOW));
+  const hann2 = Float64Array.from({ length: WINDOW }, (_2, i2) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i2 / WINDOW));
   const re = new Float64Array(WINDOW);
   const im = new Float64Array(WINDOW);
   const powers = new Float64Array(names.length);
@@ -27249,8 +27303,8 @@ function measureBands(buffer, firstChannel) {
       for (let i2 = 0; i2 < WINDOW; i2++) {
         const at2 = start + i2;
         const inside2 = at2 >= 0 && at2 < buffer.length;
-        re[i2] = inside2 ? left[at2] * hann[i2] : 0;
-        im[i2] = inside2 ? right[at2] * hann[i2] : 0;
+        re[i2] = inside2 ? left[at2] * hann2[i2] : 0;
+        im[i2] = inside2 ? right[at2] * hann2[i2] : 0;
         loud ||= re[i2] !== 0 || im[i2] !== 0;
       }
       if (!loud) continue;
@@ -27510,12 +27564,12 @@ function createTrackPanel(document2, { onRename, onColor, onFolder, onMove, onDe
   group.className = "track-actions";
   group.setAttribute("role", "group");
   group.id = "track-group-level";
-  const groupStep = (id, text, decibels2) => {
+  const groupStep = (id, text, decibels3) => {
     const button = document2.createElement("button");
     button.type = "button";
     button.id = id;
     button.textContent = text;
-    button.addEventListener("click", () => onGroupLevel(trackId, decibels2));
+    button.addEventListener("click", () => onGroupLevel(trackId, decibels3));
     return button;
   };
   const panStep = (id, text, amount) => {
@@ -27532,7 +27586,7 @@ function createTrackPanel(document2, { onRename, onColor, onFolder, onMove, onDe
   }
   if (onGroupLevel) {
     group.append(groupStep("track-group-down", "Members down 1 dB", -1), groupStep("track-group-up", "Members up 1 dB", 1));
-    group.append(createAmountField(document2, { id: "track-group-by", label: "Members by", unit: "dB", min: -60, max: 24, step: 0.5, onApply: (decibels2) => onGroupLevel(trackId, decibels2) }).element);
+    group.append(createAmountField(document2, { id: "track-group-by", label: "Members by", unit: "dB", min: -60, max: 24, step: 0.5, onApply: (decibels3) => onGroupLevel(trackId, decibels3) }).element);
   }
   group.hidden = true;
   const exportMidi = document2.createElement("button");
@@ -27642,8 +27696,8 @@ function audioFrom(clip, cut, transport2) {
   const end = clip.startBeat + clip.lengthBeats;
   const at2 = clip.startBeat + cut;
   const loop = clip.loopBeats && clip.loopBeats < clip.lengthBeats ? clip.loopBeats : null;
-  const round3 = loop === null ? 0 : Math.floor(cut / loop + 1e-9);
-  const repeat = clip.startBeat + round3 * (loop ?? 0);
+  const round4 = loop === null ? 0 : Math.floor(cut / loop + 1e-9);
+  const repeat = clip.startBeat + round4 * (loop ?? 0);
   const into = at2 - repeat > 1e-9 ? transport2.secondsAtBeat(at2) - transport2.secondsAtBeat(repeat) : 0;
   const next = loop === null ? end : Math.min(end, repeat + loop);
   const looped = (startBeat, lengthBeats) => ({ startBeat, lengthBeats, offsetSeconds: clip.offsetSeconds, ...lengthBeats > loop ? { loopBeats: loop } : {} });
@@ -28004,7 +28058,7 @@ function writeAscii(view, offset, text) {
 }
 function encodeWav(channels, sampleRate, { float = false, bits = 16, dither = false } = {}) {
   if (channels.length === 0) throw new Error("encodeWav needs at least one channel");
-  const round3 = float ? null : rounding({ bits, dither });
+  const round4 = float ? null : rounding({ bits, dither });
   const frames = channels[0].length;
   for (const channel of channels) {
     if (channel.length !== frames) throw new Error("every channel must be the same length");
@@ -28040,10 +28094,10 @@ function encodeWav(channels, sampleRate, { float = false, bits = 16, dither = fa
       const sample = channels[c3][frame];
       if (float) view.setFloat32(offset, sample, true);
       else if (bits === 24) {
-        const whole = round3(sample);
+        const whole = round4(sample);
         view.setUint8(offset, whole & 255);
         view.setInt16(offset + 1, whole >> 8, true);
-      } else view.setInt16(offset, round3(sample), true);
+      } else view.setInt16(offset, round4(sample), true);
       offset += bytesPerSample;
     }
   }
@@ -28060,7 +28114,7 @@ function setExtended(view, offset, value2) {
 function encodeAiff(channels, sampleRate, { bits = 16, dither = false } = {}) {
   if (channels.length === 0) throw new Error("encodeAiff needs at least one channel");
   if (!Number.isInteger(sampleRate) || sampleRate <= 0) throw new Error(`an AIFF file needs a whole sample rate: ${sampleRate}`);
-  const round3 = rounding({ bits, dither });
+  const round4 = rounding({ bits, dither });
   const frames = channels[0].length;
   if (channels.some((channel) => channel.length !== frames)) throw new Error("every channel must be the same length");
   const width = bits / 8;
@@ -28083,7 +28137,7 @@ function encodeAiff(channels, sampleRate, { bits = 16, dither = false } = {}) {
   let at2 = HEADER_BYTES;
   for (let frame = 0; frame < frames; frame++) {
     for (const channel of channels) {
-      const whole = round3(channel[frame]);
+      const whole = round4(channel[frame]);
       if (bits === 24) {
         view.setInt16(at2, whole >> 8);
         view.setUint8(at2 + 2, whole & 255);
@@ -28107,15 +28161,15 @@ function md5() {
     for (let i2 = 0; i2 < 16; i2++, at2 += 4) words2[i2] = bytes[at2] | bytes[at2 + 1] << 8 | bytes[at2 + 2] << 16 | bytes[at2 + 3] << 24;
     let [a2, b2, c3, d2] = state;
     for (let i2 = 0; i2 < 64; i2++) {
-      const round3 = i2 >> 4;
+      const round4 = i2 >> 4;
       let f2, g2;
-      if (round3 === 0) {
+      if (round4 === 0) {
         f2 = b2 & c3 | ~b2 & d2;
         g2 = i2;
-      } else if (round3 === 1) {
+      } else if (round4 === 1) {
         f2 = d2 & b2 | ~d2 & c3;
         g2 = 5 * i2 + 1 & 15;
-      } else if (round3 === 2) {
+      } else if (round4 === 2) {
         f2 = b2 ^ c3 ^ d2;
         g2 = 3 * i2 + 5 & 15;
       } else {
@@ -28123,7 +28177,7 @@ function md5() {
         g2 = 7 * i2 & 15;
       }
       const sum = a2 + f2 + CONSTANTS[i2] + words2[g2] | 0;
-      const shift = SHIFTS[round3][i2 & 3];
+      const shift = SHIFTS[round4][i2 & 3];
       a2 = d2;
       d2 = c3;
       c3 = b2;
@@ -28407,7 +28461,7 @@ async function encodeFlac(channels, sampleRate, { bits = 16, dither = false, sig
   if (channels.length !== 1 && channels.length !== 2) throw new Error(`encodeFlac writes one or two channels: ${channels.length}`);
   const frames = channels[0].length;
   if (channels.some((c3) => c3.length !== frames)) throw new Error("every channel must be the same length");
-  const round3 = rounding({ bits, dither });
+  const round4 = rounding({ bits, dither });
   const width = bits / 8;
   const digest = md5();
   const out = bitWriter(64 + channels.length * (BLOCK * (width + 1) + 64));
@@ -28422,7 +28476,7 @@ async function encodeFlac(channels, sampleRate, { bits = 16, dither = false, sig
     const plain3 = new Uint8Array(length * channels.length * width);
     for (let i2 = 0, at3 = 0; i2 < length; i2++) {
       for (let c3 = 0; c3 < channels.length; c3++) {
-        const sample = whole[c3][i2] = round3(channels[c3][start + i2]);
+        const sample = whole[c3][i2] = round4(channels[c3][start + i2]);
         for (let b2 = 0; b2 < width; b2++) plain3[at3++] = sample >> 8 * b2;
       }
     }
@@ -28784,7 +28838,7 @@ function openRenderProgress(document2, label, action2 = "Render to audio", { can
   } else dialog.open = true;
   const drawing = canvas.getContext("2d");
   const accent = document2.defaultView.getComputedStyle(canvas).color;
-  let percent = -1;
+  let percent2 = -1;
   function draw2(peaks, ratio) {
     const { width, height } = canvas;
     const rendered = width * ratio;
@@ -28802,9 +28856,9 @@ function openRenderProgress(document2, label, action2 = "Render to audio", { can
       if (cancelling) return;
       draw2(peaks, waveformRatio);
       const next = Math.floor(ratio * 10) * 10;
-      if (next !== percent) {
-        percent = next;
-        status.textContent = `Rendering\u2026 ${percent}%`;
+      if (next !== percent2) {
+        percent2 = next;
+        status.textContent = `Rendering\u2026 ${percent2}%`;
       }
     },
     finish(message, buffer = null) {
@@ -29418,7 +29472,7 @@ function ownFormats(document2, { fileFormats, common }) {
   let fields = null;
   const element = Object.assign(document2.createElement("fieldset"), { className: "render-format render-own", hidden: true });
   const legend = Object.assign(document2.createElement("legend"), { textContent: "One file by itself" });
-  const list = Object.assign(document2.createElement("select"), { name: "ownFile" });
+  const list2 = Object.assign(document2.createElement("select"), { name: "ownFile" });
   const box = Object.assign(document2.createElement("input"), { type: "checkbox", name: "hasOwn" });
   const row = (...children) => {
     const label = document2.createElement("label");
@@ -29426,8 +29480,8 @@ function ownFormats(document2, { fileFormats, common }) {
     return label;
   };
   const said = document2.createElement("p");
-  element.append(legend, row("Name", list), row(box, Object.assign(document2.createElement("span"), { textContent: "In a format of its own" })), said);
-  const chosen = () => files[Number(list.value)];
+  element.append(legend, row("Name", list2), row(box, Object.assign(document2.createElement("span"), { textContent: "In a format of its own" })), said);
+  const chosen = () => files[Number(list2.value)];
   const formatOf = (file) => own.find((f2) => same3(f2, file))?.format;
   function draw2() {
     fields?.element.remove();
@@ -29445,7 +29499,7 @@ function ownFormats(document2, { fileFormats, common }) {
     const format = fileFormatOf({ ...common(), ...formatOf(file), ...file.source === "mix" ? {} : { normalize: "none" }, ...changes });
     own = [...own.filter((f2) => !same3(f2, file)), { part: file.part, source: file.source, format }];
   }
-  list.addEventListener("change", draw2);
+  list2.addEventListener("change", draw2);
   box.addEventListener("change", () => {
     if (box.checked) keep({});
     else own = own.filter((f2) => !same3(f2, chosen()));
@@ -29458,9 +29512,9 @@ function ownFormats(document2, { fileFormats, common }) {
       const before = chosen();
       files = next;
       element.hidden = false;
-      list.replaceChildren(...files.map((file, i2) => Object.assign(document2.createElement("option"), { value: String(i2), textContent: file.name })));
+      list2.replaceChildren(...files.map((file, i2) => Object.assign(document2.createElement("option"), { value: String(i2), textContent: file.name })));
       const at2 = before ? files.findIndex((f2) => same3(f2, before)) : -1;
-      list.children[Math.max(at2, 0)].setAttribute("selected", "");
+      list2.children[Math.max(at2, 0)].setAttribute("selected", "");
       if (at2 < 0) draw2();
       const different = files.filter(formatOf);
       said.textContent = different.length === 0 ? "Every file is as above." : `In a format of its own: ${different.map((f2) => f2.name).join(", ")}.`;
@@ -29918,10 +29972,10 @@ function createBounce(ctx2, { download = defaultDownload, bounceFn = bounce, sho
         audition: !comparison && ctx2.engine.inputTrackIds().length === 0,
         alignTracks: d2.alignTracks ?? true,
         onProgress: (ratio) => {
-          const percent = Math.floor(ratio * 10) * 10;
-          if (announce && percent !== said && percent > 0) {
-            said = percent;
-            log2(`rendering ${percent}%`);
+          const percent2 = Math.floor(ratio * 10) * 10;
+          if (announce && percent2 !== said && percent2 > 0) {
+            said = percent2;
+            log2(`rendering ${percent2}%`);
           }
         }
       });
@@ -30255,10 +30309,10 @@ function createContextMenu(document2) {
     return entries.filter((entry) => entry.button);
   }
   function move(from, delta) {
-    const list = focusables();
-    if (list.length === 0) return;
-    const index = list.findIndex((entry) => entry.button === from);
-    list[(index + delta + list.length) % list.length].button.focus();
+    const list2 = focusables();
+    if (list2.length === 0) return;
+    const index = list2.findIndex((entry) => entry.button === from);
+    list2[(index + delta + list2.length) % list2.length].button.focus();
   }
   function close({ restore = true } = {}) {
     if (element.hidden) return;
@@ -30354,23 +30408,23 @@ function menuAround(element) {
   for (let target2 = element; target2; target2 = target2.parentElement) {
     const items = menus.get(target2);
     if (!items) continue;
-    const list = (items({ target: element, button: 0, clientX: 0, clientY: 0 }) ?? []).filter((item) => item !== "-");
-    if (list.length === 0) return null;
+    const list2 = (items({ target: element, button: 0, clientX: 0, clientY: 0 }) ?? []).filter((item) => item !== "-");
+    if (list2.length === 0) return null;
     const name2 = (target2.getAttribute("aria-label") ?? target2.textContent).replace(/\s+/g, " ").trim();
-    return { target: target2, name: name2.length > 48 ? `${name2.slice(0, 47).trimEnd()}\u2026` : name2, items: list };
+    return { target: target2, name: name2.length > 48 ? `${name2.slice(0, 47).trimEnd()}\u2026` : name2, items: list2 };
   }
   return null;
 }
 function attachMenu(target2, menu, items) {
   menus.set(target2, items);
   target2.addEventListener("contextmenu", (event) => {
-    const list = items(event);
-    if (!list || list.length === 0) return;
+    const list2 = items(event);
+    if (!list2 || list2.length === 0) return;
     event.preventDefault();
     event.stopPropagation();
     const fromKeyboard = event.button !== 2 && !event.clientX && !event.clientY;
     const box = target2.getBoundingClientRect?.() ?? { left: 0, bottom: 0 };
-    menu.open(list, {
+    menu.open(list2, {
       x: fromKeyboard ? box.left + 8 : event.clientX,
       y: fromKeyboard ? box.bottom - 4 : event.clientY,
       from: target2
@@ -30691,7 +30745,7 @@ function kicked(cast, s) {
   return true;
 }
 var living = (things, dt2) => things.filter((thing) => (thing.life -= dt2) > 0);
-var any = (list) => (random) => list[Math.floor(random() * list.length)];
+var any = (list2) => (random) => list2[Math.floor(random() * list2.length)];
 
 // src/visual/Crystal.js
 var signs = [-1, 1];
@@ -30792,7 +30846,7 @@ function react(cast, feed, kill) {
   const { across, down, prey, eater, prey2, eater2 } = cast;
   for (let y2 = 0; y2 < down; y2++) {
     const row = y2 * across;
-    const above = (y2 === 0 ? down - 1 : y2 - 1) * across;
+    const above2 = (y2 === 0 ? down - 1 : y2 - 1) * across;
     const below = (y2 === down - 1 ? 0 : y2 + 1) * across;
     for (let x2 = 0; x2 < across; x2++) {
       const left = x2 === 0 ? across - 1 : x2 - 1;
@@ -30801,8 +30855,8 @@ function react(cast, feed, kill) {
       const u2 = prey[at2];
       const v2 = eater[at2];
       const eaten = u2 * v2 * v2;
-      prey2[at2] = u2 + 0.2 * (prey[row + left] + prey[row + right] + prey[above + x2] + prey[below + x2] - 4 * u2) - eaten + feed * (1 - u2);
-      eater2[at2] = v2 + 0.1 * (eater[row + left] + eater[row + right] + eater[above + x2] + eater[below + x2] - 4 * v2) + eaten - (feed + kill) * v2;
+      prey2[at2] = u2 + 0.2 * (prey[row + left] + prey[row + right] + prey[above2 + x2] + prey[below + x2] - 4 * u2) - eaten + feed * (1 - u2);
+      eater2[at2] = v2 + 0.1 * (eater[row + left] + eater[row + right] + eater[above2 + x2] + eater[below + x2] - 4 * v2) + eaten - (feed + kill) * v2;
     }
   }
   cast.prey = prey2;
@@ -31648,20 +31702,20 @@ function createVisualiser({ width, height, look, seed = 1, after = null }) {
       current.draw(pen, moment);
       let total = 0;
       for (let i2 = 0; i2 < next.length; i2 += 96) total += 1 - Math.exp(-(next[i2] + next[i2 + 1] + next[i2 + 2]) / 3);
-      const mean = total / (next.length / 96);
-      const wanted = mean > FULL ? FULL / mean : 1;
+      const mean2 = total / (next.length / 96);
+      const wanted = mean2 > FULL ? FULL / mean2 : 1;
       exposure += (wanted - exposure) * (1 - Math.exp(-dt2 * 2));
       holdBack(dt2);
       for (let y2 = 0, i2 = 0, o2 = 0; y2 < height; y2++) {
         const place = Math.min(BLOCKS.down - 1, Math.max(0, (y2 + 0.5) / height * BLOCKS.down - 0.5));
-        const above = (place | 0) * BLOCKS.across;
+        const above2 = (place | 0) * BLOCKS.across;
         const below = Math.min(BLOCKS.down - 1, (place | 0) + 1) * BLOCKS.across;
         const down = place - (place | 0);
         for (let x2 = 0; x2 < width; x2++, i2 += 3, o2 += channels) {
           const k = places[x2] | 0;
           const beside = k < BLOCKS.across - 1 ? k + 1 : k;
           const across = places[x2] - k;
-          const over = gains[above + k] + (gains[above + beside] - gains[above + k]) * across;
+          const over = gains[above2 + k] + (gains[above2 + beside] - gains[above2 + k]) * across;
           const under = gains[below + k] + (gains[below + beside] - gains[below + k]) * across;
           const full = 255 * (over + (under - over) * down);
           const r = next[i2] * exposure;
@@ -31688,7 +31742,7 @@ var LONGEST2 = 3;
 function createListener({ sampleRate }) {
   const re = new Float64Array(WINDOW2);
   const im = new Float64Array(WINDOW2);
-  const hann = Float64Array.from({ length: WINDOW2 }, (_2, i2) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i2 / WINDOW2));
+  const hann2 = Float64Array.from({ length: WINDOW2 }, (_2, i2) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i2 / WINDOW2));
   const wave = new Float32Array(WAVE);
   const usual = { bass: FLOOR2, mid: FLOOR2, treble: FLOOR2 };
   const heard = { bass: 0, mid: 0, treble: 0, level: 0, hit: 0, wave };
@@ -31700,7 +31754,7 @@ function createListener({ sampleRate }) {
       let peak = 0;
       for (let i2 = 0; i2 < WINDOW2; i2++) {
         const v2 = samples[i2];
-        re[i2] = v2 * hann[i2];
+        re[i2] = v2 * hann2[i2];
         im[i2] = 0;
         square += v2 * v2;
         peak = Math.max(peak, Math.abs(v2));
@@ -31959,10 +32013,10 @@ function createVisuals(ctx2, { download, fetch: fetch2 = (...args) => globalThis
         const told = JSON.parse(line2);
         if (told.error) throw new Error(told.error);
         if (told.id) return told.id;
-        const percent = Math.min(100, Math.floor(told.seconds / seconds * 10) * 10);
-        if (percent !== said) {
-          said = percent;
-          status.textContent = `Drawing the video, ${percent}%`;
+        const percent2 = Math.min(100, Math.floor(told.seconds / seconds * 10) * 10);
+        if (percent2 !== said) {
+          said = percent2;
+          status.textContent = `Drawing the video, ${percent2}%`;
         }
       }
     }
@@ -32197,8 +32251,8 @@ function readTrack(bytes, what) {
   let status = 0;
   const open = /* @__PURE__ */ new Map();
   const close = (channel, pitch) => {
-    const list = open.get(`${channel}:${pitch}`);
-    const started = list?.shift();
+    const list2 = open.get(`${channel}:${pitch}`);
+    const started = list2?.shift();
     if (started) notes.push({ tick: started.tick, ticks: Math.max(1, tick - started.tick), pitch, velocity: started.velocity, channel });
   };
   while (r.at < bytes.length) {
@@ -32234,9 +32288,9 @@ function readTrack(bytes, what) {
       else if (kind === 224) controllers.push({ tick, channel, controller: "pitchBend", value: (b2 << 7 | a2) - 8192 });
     }
   }
-  for (const [key, list] of open) {
+  for (const [key, list2] of open) {
     const [channel, pitch] = key.split(":").map(Number);
-    for (const started of list) notes.push({ tick: started.tick, ticks: Math.max(1, tick - started.tick), pitch, velocity: started.velocity, channel });
+    for (const started of list2) notes.push({ tick: started.tick, ticks: Math.max(1, tick - started.tick), pitch, velocity: started.velocity, channel });
   }
   notes.sort((x2, y2) => x2.tick - y2.tick || x2.pitch - y2.pitch);
   return { name: name2, notes, controllers, tempos, signatures, endTick: tick };
@@ -32633,8 +32687,8 @@ function createMidiRecord(ctx2) {
       return;
     }
     const into = described.merged ? `, into ${described.merged === 1 ? "the clip it met" : `${described.merged} clips it met`}` : "";
-    const round3 = passes > 0 ? `, ${passes + 1} passes round the loop in one clip` : "";
-    log2(`kept ${described.notes} note${described.notes === 1 ? "" : "s"} and ${described.controllers} controller event${described.controllers === 1 ? "" : "s"} on ${described.tracks} track${described.tracks === 1 ? "" : "s"} from beat ${startBeat.toFixed(2)}${round3}${into}`, "ok");
+    const round4 = passes > 0 ? `, ${passes + 1} passes round the loop in one clip` : "";
+    log2(`kept ${described.notes} note${described.notes === 1 ? "" : "s"} and ${described.controllers} controller event${described.controllers === 1 ? "" : "s"} on ${described.tracks} track${described.tracks === 1 ? "" : "s"} from beat ${startBeat.toFixed(2)}${round4}${into}`, "ok");
   }
   return { toggle, toggleOverdub, finishTake, capture, isRecording: () => take2 !== null, overdub: () => overdub };
 }
@@ -36718,6 +36772,727 @@ function createAudioComparison(ctx2, dispatcher) {
   return { compare: (options) => run(options, false), measure: (options) => run(options, true), audition };
 }
 
+// src/quality/Hearing.js
+var BARK_EDGES = Object.freeze([0, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2e3, 2320, 2700, 3150, 3700, 4400, 5300, 6400, 7700, 9500, 12e3, 15500]);
+var BARK_BANDS = BARK_EDGES.length - 1;
+var UPWARD_DB = 10;
+var DOWNWARD_DB = 27;
+var COVERED_DB = 6;
+var LOUDNESS_POWER = 0.23;
+var SPREAD = Float64Array.from({ length: BARK_BANDS * BARK_BANDS }, (_2, i2) => {
+  const from = Math.floor(i2 / BARK_BANDS);
+  const to = i2 % BARK_BANDS;
+  return 10 ** (-(to >= from ? (to - from) * UPWARD_DB : (from - to) * DOWNWARD_DB) / 10);
+});
+function spread(from, offset, into) {
+  into.fill(0);
+  for (let a2 = 0; a2 < BARK_BANDS; a2++) {
+    const power = from[offset + a2];
+    if (power === 0) continue;
+    for (let b2 = 0; b2 < BARK_BANDS; b2++) into[b2] += power * SPREAD[a2 * BARK_BANDS + b2];
+  }
+}
+function bandsOfBins(size, sampleRate) {
+  return Int8Array.from({ length: size / 2 + 1 }, (_2, bin) => {
+    const hz = bin * sampleRate / size;
+    return hz >= BARK_EDGES[BARK_BANDS] ? -1 : BARK_EDGES.findLastIndex((edge) => hz >= edge);
+  });
+}
+
+// src/quality/PartListener.js
+var WINDOW_SECONDS = 0.085;
+var ATTACK_WINDOW_SECONDS = 0.021;
+var windowFor = (seconds, sampleRate) => 2 ** Math.round(Math.log2(seconds * sampleRate));
+var hann = (size) => Float64Array.from({ length: size }, (_2, i2) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i2 / size));
+var Frames = class {
+  constructor(size, onFrame) {
+    this.size = size;
+    this.onFrame = onFrame;
+    this.window = hann(size);
+    this.left = new Float64Array(size);
+    this.right = new Float64Array(size);
+    this.re = new Float64Array(size);
+    this.im = new Float64Array(size);
+    this.filled = size / 2;
+  }
+  push(l3, r) {
+    this.left[this.filled] = l3;
+    this.right[this.filled] = r;
+    if (++this.filled < this.size) return;
+    let loud = false;
+    for (let i2 = 0; i2 < this.size; i2++) {
+      this.re[i2] = this.left[i2] * this.window[i2];
+      this.im[i2] = this.right[i2] * this.window[i2];
+      loud ||= this.re[i2] !== 0 || this.im[i2] !== 0;
+    }
+    if (loud) fft(this.re, this.im);
+    this.onFrame(this.re, this.im);
+    this.left.copyWithin(0, this.size / 2);
+    this.right.copyWithin(0, this.size / 2);
+    this.filled = this.size / 2;
+  }
+};
+var powerAt = (re, im, bin) => {
+  const mirror = (re.length - bin) % re.length;
+  return re[bin] * re[bin] + im[bin] * im[bin] + (mirror === bin ? 0 : re[mirror] * re[mirror] + im[mirror] * im[mirror]);
+};
+var PartListener = class {
+  /** `attacks`: find where sounds begin, for a part whose notes are not known. `truePeak`: measure it, for a mix. */
+  constructor(sampleRate, { attacks = false, truePeak = false } = {}) {
+    this.sampleRate = sampleRate;
+    this.frames = 0;
+    this.nonFinite = 0;
+    this.loudness = new Loudness(sampleRate, { truePeak });
+    this.energies = [];
+    this.bands = [];
+    const size = windowFor(WINDOW_SECONDS, sampleRate);
+    const bandOf = bandsOfBins(size, sampleRate);
+    const scale = 1 / (size * hann(size).reduce((sum, w2) => sum + w2 * w2, 0));
+    this.slow = new Frames(size, (re, im) => {
+      const powers = new Float64Array(BARK_BANDS);
+      for (let bin = 0; bin < bandOf.length; bin++) if (bandOf[bin] >= 0) powers[bandOf[bin]] += powerAt(re, im, bin) * scale;
+      for (const power of powers) this.bands.push(power);
+    });
+    this.quick = attacks ? [] : null;
+    if (attacks) {
+      const quickSize = windowFor(ATTACK_WINDOW_SECONDS, sampleRate);
+      const quickBandOf = bandsOfBins(quickSize, sampleRate);
+      const powers = new Float64Array(BARK_BANDS);
+      this.fast = new Frames(quickSize, (re, im) => {
+        powers.fill(0);
+        for (let bin = 1; bin < quickBandOf.length; bin++) if (quickBandOf[bin] >= 0) powers[quickBandOf[bin]] += powerAt(re, im, bin);
+        for (const power of powers) this.quick.push(power ** LOUDNESS_POWER);
+      });
+    }
+  }
+  /** The next samples of each side, of one length. */
+  push(left, right) {
+    const { loudness } = this;
+    for (let i2 = 0; i2 < left.length; i2++) {
+      let l3 = left[i2];
+      let r = right[i2];
+      if (!Number.isFinite(l3) || !Number.isFinite(r)) {
+        this.nonFinite++;
+        l3 = 0;
+        r = 0;
+      }
+      loudness.process(l3, r);
+      if (loudness.inBlock === 0) this.energies.push(loudness.meanOfLast(1));
+      this.slow.push(l3, r);
+      this.fast?.push(l3, r);
+    }
+    this.frames += left.length;
+  }
+  /** What was heard. Nothing may be pushed after it. */
+  finish() {
+    for (let i2 = 0; i2 < this.slow.size / 2; i2++) this.slow.push(0, 0);
+    for (let i2 = 0; this.fast && i2 < this.fast.size / 2; i2++) this.fast.push(0, 0);
+    return {
+      sampleRate: this.sampleRate,
+      seconds: this.frames / this.sampleRate,
+      nonFinite: this.nonFinite,
+      /** Zero where it was not measured. */
+      truePeak: this.loudness.truePeak,
+      /** Mean K-weighted energy of each tenth of a second, both sides added. */
+      energies: Float64Array.from(this.energies),
+      energySeconds: this.loudness.blockFrames / this.sampleRate,
+      /** Power in each band of each frame, in a row. Frame n is centred on n * frameSeconds. */
+      bands: Float32Array.from(this.bands),
+      frameSeconds: this.slow.size / 2 / this.sampleRate,
+      /** Where notes are not known: how loud each band seems, some hundred times a second, and where sounds begin. */
+      quick: this.quick && Float32Array.from(this.quick),
+      quickSeconds: this.quick && this.fast.size / 2 / this.sampleRate,
+      attackSeconds: this.quick && attacksIn(this.quick, this.fast.size / 2 / this.sampleRate)
+    };
+  }
+};
+var LEAST_RISE = 0.2;
+var STANDS_OUT = 1.5;
+var APART = 0.06;
+function attacksIn(loud, step) {
+  const frames = loud.length / BARK_BANDS;
+  const totals = Array.from({ length: frames }, (_2, f2) => {
+    let sum = 0;
+    for (let b2 = 0; b2 < BARK_BANDS; b2++) sum += loud[f2 * BARK_BANDS + b2];
+    return sum;
+  });
+  const sounding = totals.filter((t) => t > 0).sort((a2, b2) => a2 - b2);
+  if (sounding.length === 0) return [];
+  const usual = sounding[Math.floor(0.9 * (sounding.length - 1))];
+  const rises = totals.map((_2, f2) => {
+    let rise = 0;
+    for (let b2 = 0; b2 < BARK_BANDS; b2++) rise += Math.max(0, loud[f2 * BARK_BANDS + b2] - (f2 >= 2 ? loud[(f2 - 2) * BARK_BANDS + b2] : 0));
+    return rise / usual;
+  });
+  const near2 = Math.round(0.1 / step);
+  const found = [];
+  for (let i2 = 0; i2 < frames; i2++) {
+    if (rises[i2] < LEAST_RISE) continue;
+    let sum = 0;
+    let count3 = 0;
+    let highest = true;
+    for (let j = Math.max(0, i2 - near2); j <= Math.min(frames - 1, i2 + near2); j++) {
+      sum += rises[j];
+      count3++;
+      if (Math.abs(j - i2) <= 3 && (rises[j] > rises[i2] || rises[j] === rises[i2] && j < i2)) highest = false;
+    }
+    if (!highest || rises[i2] < STANDS_OUT * sum / count3) continue;
+    if (found.length > 0 && i2 * step - found.at(-1) < APART) continue;
+    found.push(i2 * step);
+  }
+  return found;
+}
+
+// src/quality/Layout.js
+var SLOTS_PER_BEAT = 12;
+function createLayout({ bars, endSeconds }) {
+  if (!Array.isArray(bars) || bars.length === 0) throw new Error("a song has at least one bar");
+  const starts = [...bars.map((b2) => b2.seconds), endSeconds];
+  if (starts.some((s, i2) => !Number.isFinite(s) || i2 > 0 && s <= starts[i2 - 1])) throw new Error("each bar starts after the one before it, in seconds, and the song ends after the last");
+  const beats3 = [];
+  let beat = 0;
+  for (const { beats: length } of bars) {
+    if (!(length > 0)) throw new Error(`a bar has beats: ${length}`);
+    beats3.push(beat);
+    beat += length;
+  }
+  beats3.push(beat);
+  const last = (list2, value2) => {
+    if (value2 < list2[0] || value2 >= list2[list2.length - 1]) return -1;
+    let low = 0;
+    let high = list2.length - 1;
+    while (high - low > 1) {
+      const middle2 = low + high >> 1;
+      if (list2[middle2] <= value2) low = middle2;
+      else high = middle2;
+    }
+    return low;
+  };
+  return Object.freeze({
+    count: bars.length,
+    beatsIn: (bar) => bars[bar].beats,
+    startOf: (bar) => starts[bar],
+    barAtSeconds: (seconds) => last(starts, seconds),
+    /** `{ bar, slot }` for a beat, or null outside the song. A note a little ahead of a bar line belongs to the bar it leads into. */
+    placeOfBeat(value2) {
+      const at2 = Math.round(value2 * SLOTS_PER_BEAT) / SLOTS_PER_BEAT;
+      const bar = last(beats3, at2 + 1e-9);
+      return bar < 0 ? null : { bar, slot: Math.round((at2 - beats3[bar]) * SLOTS_PER_BEAT) };
+    },
+    beatAtSeconds(seconds) {
+      const bar = last(starts, seconds);
+      return bar < 0 ? null : beats3[bar] + (seconds - starts[bar]) / (starts[bar + 1] - starts[bar]) * bars[bar].beats;
+    }
+  });
+}
+function checkSections(sections, layout) {
+  return sections.map(({ name: name2, fromBar, bars }) => {
+    if (typeof name2 !== "string" || name2 === "") throw new Error("a section has a name");
+    const from = fromBar - 1;
+    if (!Number.isInteger(from) || !Number.isInteger(bars) || from < 0 || bars < 1 || from + bars > layout.count) {
+      throw new Error(`section ${name2} is outside the song: ${bars} bars from bar ${fromBar} of ${layout.count}`);
+    }
+    return { name: name2, from, to: from + bars };
+  });
+}
+
+// src/quality/Masking.js
+var PRESENT_DB = 30;
+var NAMES = Object.keys(BANDS);
+var GROUP = Uint8Array.from({ length: BARK_BANDS }, (_2, band) => Object.values(BANDS).findLastIndex((hz) => (BARK_EDGES[band] + BARK_EDGES[band + 1]) / 2 >= hz));
+function usualPower({ bands }) {
+  const peaks = [];
+  for (let at2 = 0; at2 < bands.length; at2 += BARK_BANDS) {
+    let peak = 0;
+    for (let b2 = 0; b2 < BARK_BANDS; b2++) if (bands[at2 + b2] > peak) peak = bands[at2 + b2];
+    if (peak > 0) peaks.push(peak);
+  }
+  if (peaks.length === 0) return 0;
+  peaks.sort((a2, b2) => a2 - b2);
+  const loudest = peaks[peaks.length - 1];
+  const playing = peaks.filter((p) => p > loudest * 1e-4);
+  return playing[Math.floor(0.9 * (playing.length - 1))];
+}
+function measureMasking(sounds2, layout) {
+  const count3 = sounds2.length;
+  const frames = Math.max(...sounds2.map((s) => s.bands.length / BARK_BANDS));
+  const least = sounds2.map((s) => usualPower(s) * 10 ** (-PRESENT_DB / 10));
+  const covering = 10 ** (-COVERED_DB / 10);
+  const groups = NAMES.length;
+  const width = groups * (count3 + 1);
+  const sums = sounds2.map(() => new Float64Array(layout.count * width));
+  const spreads = sounds2.map(() => new Float64Array(BARK_BANDS));
+  const total = new Float64Array(BARK_BANDS);
+  const { frameSeconds } = sounds2[0];
+  for (let frame = 0; frame < frames; frame++) {
+    const bar = layout.barAtSeconds(frame * frameSeconds);
+    if (bar < 0) continue;
+    const at2 = frame * BARK_BANDS;
+    total.fill(0);
+    for (let p = 0; p < count3; p++) {
+      if (at2 >= sounds2[p].bands.length) {
+        spreads[p].fill(0);
+        continue;
+      }
+      spread(sounds2[p].bands, at2, spreads[p]);
+      for (let b2 = 0; b2 < BARK_BANDS; b2++) total[b2] += spreads[p][b2];
+    }
+    for (let p = 0; p < count3; p++) {
+      const { bands } = sounds2[p];
+      if (at2 >= bands.length || least[p] === 0) continue;
+      for (let b2 = 0; b2 < BARK_BANDS; b2++) {
+        const power = bands[at2 + b2];
+        if (power < least[p]) continue;
+        const place = bar * width + GROUP[b2] * (count3 + 1);
+        const loudness = power ** LOUDNESS_POWER;
+        sums[p][place] += loudness;
+        if (power >= (total[b2] - spreads[p][b2]) * covering) continue;
+        let most = -1;
+        for (let q2 = 0; q2 < count3; q2++) if (q2 !== p && (most < 0 || spreads[q2][b2] > spreads[most][b2])) most = q2;
+        sums[p][place + 1 + most] += loudness;
+      }
+    }
+  }
+  return {
+    share(part, from, to) {
+      let all = 0;
+      const by = new Float64Array(count3);
+      const own = new Float64Array(groups);
+      const hidden = new Float64Array(groups);
+      for (let bar = from; bar < to; bar++) {
+        for (let g2 = 0; g2 < groups; g2++) {
+          const place = bar * width + g2 * (count3 + 1);
+          own[g2] += sums[part][place];
+          for (let q2 = 0; q2 < count3; q2++) {
+            by[q2] += sums[part][place + 1 + q2];
+            hidden[g2] += sums[part][place + 1 + q2];
+          }
+        }
+      }
+      for (const value2 of own) all += value2;
+      if (all === 0) return null;
+      return {
+        covered: by.reduce((a2, b2) => a2 + b2, 0) / all,
+        by: [...by].map((value2, index) => ({ part: index, share: value2 / all })).filter((b2) => b2.share > 0).sort((a2, b2) => b2.share - a2.share),
+        // Only bands that carry some of the part: all of nothing much is not worth saying.
+        bands: Object.fromEntries(NAMES.map((name2, g2) => [name2, own[g2] / all]).filter(([, share]) => share >= 0.05).map(([name2]) => [name2, hidden[NAMES.indexOf(name2)] / own[NAMES.indexOf(name2)]]))
+      };
+    }
+  };
+}
+
+// src/quality/Repetition.js
+var SAME_NOTES = 0.9;
+var SAME_TONE_DB = 6;
+var SAME_SOUND = 0.25;
+var STEPS3 = 8;
+var SILENT_DB = 25;
+var decibels = (power) => 10 * Math.log10(power);
+function barTones({ bands, frameSeconds }, layout) {
+  const found = Array.from({ length: layout.count }, () => new Float64Array(BARK_BANDS));
+  const frames = new Uint32Array(layout.count);
+  for (let at2 = 0, frame = 0; at2 < bands.length; at2 += BARK_BANDS, frame++) {
+    const seconds = frame * frameSeconds;
+    const bar = layout.barAtSeconds(seconds);
+    if (bar < 0) continue;
+    if (seconds - layout.startOf(bar) < frameSeconds || layout.startOf(bar + 1) - seconds < frameSeconds) continue;
+    frames[bar]++;
+    for (let b2 = 0; b2 < BARK_BANDS; b2++) found[bar][b2] += bands[at2 + b2];
+  }
+  return found.map((tone2, bar) => tone2.map((power) => power / Math.max(1, frames[bar])));
+}
+function barPictures({ quick, quickSeconds }, layout) {
+  const found = Array.from({ length: layout.count }, () => new Float64Array(STEPS3 * BARK_BANDS));
+  for (let frame = 0; frame * BARK_BANDS < quick.length; frame++) {
+    const seconds = frame * quickSeconds;
+    const bar = layout.barAtSeconds(seconds);
+    if (bar < 0) continue;
+    const start = layout.startOf(bar);
+    const place = (seconds - start) / (layout.startOf(bar + 1) - start) * STEPS3 - 0.5;
+    const step = Math.floor(place);
+    for (const [at2, share] of [[step, step + 1 - place], [step + 1, place - step]]) {
+      if (at2 < 0 || at2 >= STEPS3) continue;
+      for (let b2 = 0; b2 < BARK_BANDS; b2++) found[bar][at2 * BARK_BANDS + b2] += share * quick[frame * BARK_BANDS + b2];
+    }
+  }
+  return found;
+}
+function pictureDifference(a2, b2) {
+  let apart2 = 0;
+  let all = 0;
+  for (let i2 = 0; i2 < a2.length; i2++) {
+    apart2 += (a2[i2] - b2[i2]) ** 2;
+    all += a2[i2] ** 2 + b2[i2] ** 2;
+  }
+  return all === 0 ? 0 : Math.sqrt(2 * apart2 / all);
+}
+function differenceDb(a2, b2) {
+  const least = Math.max(...a2, ...b2) * 1e-3;
+  let sum = 0;
+  let count3 = 0;
+  for (let i2 = 0; i2 < a2.length; i2++) {
+    if (a2[i2] < least && b2[i2] < least) continue;
+    sum += (decibels(Math.max(a2[i2], least)) - decibels(Math.max(b2[i2], least))) ** 2;
+    count3++;
+  }
+  return count3 === 0 ? 0 : Math.sqrt(sum / count3);
+}
+function agreement(a2, b2) {
+  if (a2.size === 0 && b2.size === 0) return 1;
+  let both = 0;
+  for (const note of a2) if (b2.has(note)) both++;
+  return both / (a2.size + b2.size - both);
+}
+function numberBars(sound, notes, layout) {
+  const tones = barTones(sound, layout);
+  const pictures = notes === null ? barPictures(sound, layout) : null;
+  const least = usualPower(sound) * 10 ** (-SILENT_DB / 10);
+  const same6 = (i2, j) => notes === null ? pictureDifference(pictures[i2], pictures[j]) <= SAME_SOUND : agreement(notes[i2], notes[j]) >= SAME_NOTES && differenceDb(tones[i2], tones[j]) <= SAME_TONE_DB;
+  const kinds = [];
+  return tones.map((tone2, i2) => {
+    if (Math.max(...tone2) <= least && !(notes?.[i2].size > 0)) return 0;
+    const like = kinds.findIndex((k) => same6(k, i2));
+    return like >= 0 ? like + 1 : kinds.push(i2);
+  });
+}
+function longestLoop(rows) {
+  const count3 = rows[0].length;
+  const same6 = (i2, j) => rows.every((row) => row[i2] === row[j]);
+  const heard = (i2) => rows.some((row) => row[i2] !== 0);
+  let best = null;
+  for (let period = 1; period <= Math.min(16, Math.floor(count3 / 2)); period++) {
+    let from = 0;
+    for (let i2 = period; i2 <= count3; i2++) {
+      if (i2 < count3 && same6(i2, i2 - period)) continue;
+      const bars = i2 - from;
+      if (bars >= 2 * period && bars > (best?.bars ?? 0) && Array.from({ length: period }, (_2, k) => from + k).some(heard)) {
+        best = { fromBar: from + 1, bars, periodBars: period, times: Math.floor(bars / period) };
+      }
+      from = i2 - period + 1;
+    }
+  }
+  return best;
+}
+function likeness(rows, earlier, later) {
+  let same6 = 0;
+  let all = 0;
+  for (let bar = 0; bar < Math.max(earlier.to - earlier.from, later.to - later.from); bar++) {
+    for (const row of rows) {
+      const [a2, b2] = [earlier, later].map((s) => s.from + bar < s.to ? row[s.from + bar] : 0);
+      if (a2 === 0 && b2 === 0) continue;
+      all++;
+      if (a2 === b2) same6++;
+    }
+  }
+  return all === 0 ? 0 : same6 / all;
+}
+
+// src/quality/SongCheck.js
+var LIMITS = Object.freeze({
+  /** A join between sections is flat where every one of these is under its limit and no part comes in or goes out. */
+  flatLoudnessLu: 1,
+  flatDensityRatio: 1.15,
+  flatToneDb: 1.5,
+  /** The busiest section against the calmest, over the whole song. */
+  evenDensityRatio: 1.25,
+  /** How much of a part may be covered in a section. */
+  covered: 0.5,
+  /** The whole arrangement, unchanged, this many times round and for this many bars. */
+  loopTimes: 4,
+  loopBars: 16,
+  /** How like an earlier section one has to be for something to have come back, in a song of at least this many sections. */
+  returns: 0.25,
+  returnSections: 4,
+  truePeakDbTP: -1
+});
+var round2 = (value2, places = 1) => value2 === null || !Number.isFinite(value2) ? null : Math.round(value2 * 10 ** places) / 10 ** places;
+var percent = (share) => Math.round(share * 100);
+var lufs2 = (energy) => -0.691 + 10 * Math.log10(energy);
+var mean = (list2) => list2.reduce((a2, b2) => a2 + b2, 0) / list2.length;
+function windows(energies, length) {
+  const found = [];
+  let sum = 0;
+  for (let i2 = 0; i2 < energies.length; i2++) {
+    sum += energies[i2];
+    if (i2 >= length) sum -= energies[i2 - length];
+    if (i2 >= length - 1) found.push(Math.max(0, sum / length));
+  }
+  return found;
+}
+var above = (list2, level) => list2.filter((e) => e > 0 && lufs2(e) >= level);
+function integratedLoudness(energies) {
+  const audible = above(windows(energies, 4), -70);
+  if (audible.length === 0) return null;
+  return lufs2(mean(above(audible, lufs2(mean(audible)) - 10)));
+}
+function loudnessRange(energies) {
+  const audible = above(windows(energies, 30), -70);
+  if (audible.length === 0) return null;
+  const levels = above(audible, lufs2(mean(audible)) - 20).map(lufs2).sort((a2, b2) => a2 - b2);
+  const at2 = (share) => levels[Math.round(share * (levels.length - 1))];
+  return at2(0.95) - at2(0.1);
+}
+function placeNotes({ notes, sound }, layout) {
+  const known = Array.isArray(notes);
+  if (!known && sound.attackSeconds === null) throw new Error("a part without notes is listened to for where its sounds begin");
+  const perBar = known ? Array.from({ length: layout.count }, () => /* @__PURE__ */ new Set()) : null;
+  const attacks = Array.from({ length: layout.count }, () => /* @__PURE__ */ new Set());
+  const beats3 = known ? notes.map((n2) => n2.startBeat) : sound.attackSeconds.map(layout.beatAtSeconds).filter((beat) => beat !== null);
+  beats3.forEach((beat, i2) => {
+    const place = layout.placeOfBeat(beat);
+    if (!place) return;
+    attacks[place.bar].add(place.slot);
+    if (known) perBar[place.bar].add(`${place.slot}:${notes[i2].pitch}`);
+  });
+  return { perBar, attacks, from: known ? "notes" : "sound" };
+}
+function density(lists, layout, from, to) {
+  let beats3 = 0;
+  let attacks = 0;
+  let off = 0;
+  for (let bar = from; bar < to; bar++) {
+    beats3 += layout.beatsIn(bar);
+    for (const slot of new Set(lists.flatMap((list2) => [...list2[bar]]))) {
+      attacks++;
+      if (slot % SLOTS_PER_BEAT !== 0) off++;
+    }
+  }
+  return { attacksPerBeat: attacks / beats3, offBeat: attacks === 0 ? null : off / attacks };
+}
+var slice = (sound, layout, from, to) => sound.energies.slice(Math.round(layout.startOf(from) / sound.energySeconds), Math.round(layout.startOf(to) / sound.energySeconds));
+function tone(sound, layout, from, to) {
+  const powers = new Float64Array(BARK_BANDS);
+  const first4 = Math.ceil(layout.startOf(from) / sound.frameSeconds);
+  const end = Math.min(sound.bands.length / BARK_BANDS, Math.ceil(layout.startOf(to) / sound.frameSeconds));
+  for (let frame = first4; frame < end; frame++) for (let b2 = 0; b2 < BARK_BANDS; b2++) powers[b2] += sound.bands[frame * BARK_BANDS + b2];
+  const all = powers.reduce((a2, b2) => a2 + b2, 0);
+  return all === 0 ? null : powers.map((p) => p / all);
+}
+var list = (names) => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+function checkSong({ bars, endSeconds, sections: given, parts, mix }) {
+  if (!parts?.length) throw new Error("a song has at least one part");
+  const layout = createLayout({ bars, endSeconds });
+  const sections = checkSections(given, layout);
+  const sounds2 = [...parts.map((p) => p.sound), mix.sound];
+  if (sounds2.some((s) => s.sampleRate !== mix.sound.sampleRate)) throw new Error(`every part has the sample rate of the mix, ${mix.sound.sampleRate} Hz`);
+  const names = parts.map((p) => p.name);
+  if (new Set(names).size !== names.length) throw new Error("each part has a name of its own");
+  const own = parts.map((p, i2) => i2).filter((i2) => !parts[i2].derived);
+  const placed = new Map(own.map((i2) => [i2, placeNotes(parts[i2], layout)]));
+  const rows = new Map(own.map((i2) => [i2, numberBars(parts[i2].sound, placed.get(i2).perBar, layout)]));
+  const masking = measureMasking(parts.map((p) => p.sound), layout);
+  const attacks = own.map((i2) => placed.get(i2).attacks);
+  const hints = [];
+  const hint3 = (check2, message, where2 = {}) => hints.push({ check: check2, ...where2, message });
+  const plays = (i2, { from, to }) => rows.get(i2).slice(from, to).some((n2) => n2 !== 0);
+  const covered = (i2, from, to) => {
+    const found = masking.share(i2, from, to);
+    return found && { coveredPercent: percent(found.covered), by: found.by.filter((b2) => b2.share >= 0.05).map((b2) => ({ part: names[b2.part], percent: percent(b2.share) })), bandsPercent: Object.fromEntries(Object.entries(found.bands).map(([band, share]) => [band, percent(share)])) };
+  };
+  const loudness = {
+    integratedLufs: round2(integratedLoudness(mix.sound.energies)),
+    rangeLu: round2(loudnessRange(mix.sound.energies)),
+    truePeakDbTP: mix.finished && mix.sound.truePeak > 0 ? round2(20 * Math.log10(mix.sound.truePeak)) : null,
+    finished: mix.finished
+  };
+  if (loudness.truePeakDbTP !== null && loudness.truePeakDbTP > LIMITS.truePeakDbTP) hint3("loudness", `The true peak is ${loudness.truePeakDbTP} dBTP, over ${LIMITS.truePeakDbTP}, so a lossy file or a converter may clip.`);
+  for (const [i2, { sound: { nonFinite } }] of parts.entries()) if (nonFinite) hint3("loudness", `${names[i2]} has ${nonFinite} samples that are not numbers. They were measured as silence.`, { part: names[i2] });
+  const told = sections.map((section, at2) => {
+    const { from, to } = section;
+    const busy = density(attacks, layout, from, to);
+    const playing = own.filter((i2) => plays(i2, section));
+    const earlier = sections.slice(0, at2).map((s) => ({ section: s.name, share: likeness([...rows.values()], s, section) })).sort((a2, b2) => b2.share - a2.share)[0];
+    return {
+      section,
+      playing,
+      tone: tone(mix.sound, layout, from, to),
+      out: {
+        name: section.name,
+        fromBar: from + 1,
+        bars: to - from,
+        loudnessLufs: round2(integratedLoudness(slice(mix.sound, layout, from, to))),
+        attacksPerBeat: round2(busy.attacksPerBeat, 2),
+        offBeatPercent: busy.offBeat === null ? null : percent(busy.offBeat),
+        parts: playing.map((i2) => names[i2]),
+        likeEarlier: earlier && earlier.share > 0 ? { section: earlier.section, percent: percent(earlier.share) } : null
+      }
+    };
+  });
+  told.forEach((now, at2) => {
+    if (at2 === 0) return;
+    const was = told[at2 - 1];
+    const comeIn = now.playing.filter((i2) => !was.playing.includes(i2)).map((i2) => names[i2]);
+    const goOut = was.playing.filter((i2) => !now.playing.includes(i2)).map((i2) => names[i2]);
+    const levels = [was.out.loudnessLufs, now.out.loudnessLufs];
+    const lu = levels.includes(null) ? null : round2(levels[1] - levels[0]);
+    const rates2 = [was.out.attacksPerBeat, now.out.attacksPerBeat];
+    const ratio = Math.max(...rates2) === 0 ? 1 : Math.max(...rates2) / Math.min(...rates2);
+    const toneDb = was.tone && now.tone ? round2(differenceDb(was.tone, now.tone)) : null;
+    now.out.change = { from: was.out.name, loudnessLu: lu, attacksPerBeat: round2(rates2[1] - rates2[0], 2), toneDb, comeIn, goOut };
+    if (comeIn.length === 0 && goOut.length === 0 && lu !== null && toneDb !== null && Math.abs(lu) < LIMITS.flatLoudnessLu && ratio < LIMITS.flatDensityRatio && toneDb < LIMITS.flatToneDb) {
+      hint3("contrast", `${now.out.name} is hardly different from ${was.out.name}: ${Math.abs(lu)} LU in loudness, ${toneDb} dB in tone, much the same rhythm, and no part comes in or goes out.`, { section: now.out.name });
+    }
+  });
+  if (sections.length < 2) hint3("contrast", "There are not two sections to compare, so contrast was not measured.");
+  const rates = told.map((t) => t.out.attacksPerBeat).filter((rate) => rate > 0);
+  if (rates.length >= 3 && Math.max(...rates) / Math.min(...rates) < LIMITS.evenDensityRatio) {
+    hint3("density", `Every section is about as busy as the rest, from ${Math.min(...rates)} to ${Math.max(...rates)} attacks in a beat.`);
+  }
+  const everyBar = { from: 0, to: layout.count };
+  const spans = sections.length > 0 ? sections : [{ name: null, ...everyBar }];
+  const partsOut = parts.map((part, i2) => {
+    const level = { name: part.name, loudnessLufs: round2(integratedLoudness(part.sound.energies)) };
+    if (part.derived) return { ...level, derived: true };
+    const row = rows.get(i2);
+    const heard = row.filter((n2) => n2 !== 0).length;
+    if (heard === 0) {
+      hint3("loudness", `${part.name} is silent all through.`, { part: part.name });
+      return { ...level, barsPlayed: 0 };
+    }
+    const playedBars = row.flatMap((n2, bar) => n2 === 0 ? [] : [bar]);
+    const busy = playedBars.map((bar) => density([placed.get(i2).attacks], layout, bar, bar + 1).attacksPerBeat);
+    const all2 = density([placed.get(i2).attacks], layout, 0, layout.count);
+    const worst = spans.filter((s) => row.slice(s.from, s.to).filter((n2) => n2 !== 0).length >= Math.max(2, (s.to - s.from) / 4)).map((s) => ({ section: s.name, ...covered(i2, s.from, s.to) })).filter((s) => s.coveredPercent >= LIMITS.covered * 100 && s.by.length > 0);
+    if (worst.length > 0) {
+      const most = worst.reduce((a2, b2) => b2.coveredPercent > a2.coveredPercent ? b2 : a2);
+      const where2 = most.section === null ? "" : ` in ${list(worst.map((w2) => w2.section))}`;
+      const bands = Object.entries(most.bandsPercent).filter(([, p]) => p >= LIMITS.covered * 100).map(([band]) => band);
+      hint3("masking", `${part.name} is largely covered${where2}, by up to ${most.coveredPercent}%, mostly by ${list(most.by.slice(0, 2).map((b2) => b2.part))}${bands.length ? ` (${list(bands)})` : ""}.`, { part: part.name, sections: worst.map((w2) => w2.section).filter((name2) => name2 !== null) });
+    }
+    return {
+      ...level,
+      barsPlayed: heard,
+      differentBars: new Set(row.filter((n2) => n2 !== 0)).size,
+      longestLoop: longestLoop([row]),
+      attacksPerBeat: round2(mean(busy), 2),
+      offBeatPercent: all2.offBeat === null ? null : percent(all2.offBeat),
+      attacksFrom: placed.get(i2).from,
+      masking: covered(i2, 0, layout.count)
+    };
+  });
+  const all = [...rows.values()];
+  const loop = all.length ? longestLoop(all) : null;
+  if (loop && loop.times >= LIMITS.loopTimes && loop.bars >= LIMITS.loopBars) {
+    hint3("repetition", `Nothing at all changes from bar ${loop.fromBar} for ${loop.bars} bars: ${loop.periodBars === 1 ? "one bar" : `the same ${loop.periodBars} bars`} ${loop.times} times.`);
+  }
+  const played = all.flat().filter((n2) => n2 !== 0).length;
+  const fresh = all.reduce((sum, row) => sum + new Set(row.filter((n2) => n2 !== 0)).size, 0);
+  const back = told.slice(1).map((t) => t.out.likeEarlier?.percent ?? 0);
+  if (sections.length >= LIMITS.returnSections && Math.max(...back) < LIMITS.returns * 100) {
+    hint3("repetition", `No section brings back an earlier one: the nearest is ${Math.max(...back)}% the same.`);
+  }
+  return {
+    bars: layout.count,
+    seconds: round2(endSeconds),
+    loudness,
+    repetition: { longestLoop: loop, heardBeforePercent: played === 0 ? null : percent(1 - fresh / played) },
+    sections: told.map((t) => t.out),
+    parts: partsOut,
+    hints
+  };
+}
+
+// web/app/SongCheck.js
+var MOST_SECONDS = 600;
+var isReturn = (project, track2) => track2.midiInput == null && !project.clips.some((c3) => c3.track === track2.id) && !project.tracks.some((t) => t.output === track2.id) && project.sends.some((s) => s.to === track2.id && s.kind !== "midi");
+function notesOf(project, track2, notes) {
+  const other2 = project.tracks.some((t) => t.output === track2.id) || project.sends.some((s) => s.to === track2.id) || project.arrangementClips.some((c3) => c3.track === track2.id && c3.kind === "audio" && !c3.muted) || project.connections.some((c3) => [c3.from.node, c3.to.node].includes(track2.midiInput) && isMidiSignal(c3.signalKind));
+  return other2 ? null : notes.get(track2.midiInput)?.map((n2) => ({ startBeat: n2.on, pitch: n2.pitch })) ?? null;
+}
+function songLayout(project, secondsAtBeat, sectionBars) {
+  const map = barsOf(project.transport);
+  const ends2 = [...project.arrangementClips.filter((c3) => !c3.muted), ...project.regions].map((c3) => c3.startBeat + c3.lengthBeats);
+  if (ends2.length === 0) throw new Error("There is nothing on the timeline to check");
+  const endBeat = map.barLine(Math.max(...ends2));
+  const bars = map.until(endBeat);
+  const barAt = (beat) => Math.min(bars.length, map.at(beat).bar + (map.at(beat).beatInBar >= map.at(beat).beatsPerBar / 2 ? 1 : 0));
+  const sections = sectionBars === void 0 ? [...project.regions].sort((a2, b2) => a2.startBeat - b2.startBeat).map((region, i2) => {
+    const from = Math.min(bars.length - 1, barAt(region.startBeat));
+    return { name: region.label || `Region ${i2 + 1}`, fromBar: from + 1, bars: Math.max(1, barAt(region.startBeat + region.lengthBeats) - from) };
+  }) : Array.from({ length: Math.ceil(bars.length / sectionBars) }, (_2, i2) => {
+    const from = i2 * sectionBars;
+    const length = Math.min(sectionBars, bars.length - from);
+    return { name: `Bars ${from + 1} to ${from + length}`, fromBar: from + 1, bars: length };
+  });
+  return { endBeat, endSeconds: secondsAtBeat(endBeat), sections, bars: bars.map((b2) => ({ seconds: secondsAtBeat(b2.start), beats: b2.beatsPerBar })) };
+}
+function createSongCheck(ctx2, dispatcher) {
+  const patienceMs = ctx2.hostConfig.bridgeCallTimeoutMs * 0.8;
+  let job = null;
+  return async function ask({ sectionBars, expectedRevision } = {}) {
+    const { project } = dispatcher;
+    const { revision } = project;
+    if (expectedRevision !== void 0 && expectedRevision !== revision) throw new Error("Stale project revision");
+    if (job?.project !== project || job.revision !== revision || job.sectionBars !== sectionBars) {
+      if (job?.running) throw new Error(`Revision ${job.revision} is still being checked, ${job.percent()}% done. Ask again when it is finished`);
+      const next = { project, revision, sectionBars, running: true, percent: () => 0 };
+      next.result = check2(next).finally(() => {
+        next.running = false;
+      });
+      next.result.catch(() => {
+        if (job === next) job = null;
+      });
+      job = next;
+    }
+    const asked = job;
+    let timer;
+    const late = new Promise((resolve) => {
+      timer = setTimeout(resolve, patienceMs, null);
+    });
+    const report = await Promise.race([asked.result, late]).finally(() => clearTimeout(timer));
+    return report ?? { pending: true, percent: asked.percent(), revision, message: "The song is still being rendered. Call song_check again with the same arguments for the result." };
+  };
+  async function check2(job2) {
+    const { project, revision, sectionBars } = job2;
+    if (ctx2.bounce.busy) throw new Error("A render is already running");
+    if (sectionBars !== void 0 && !(Number.isInteger(sectionBars) && sectionBars > 0)) throw new Error(`sectionBars is a whole number of bars: ${sectionBars}`);
+    const { sampleRate } = ctx2.engine.context;
+    const timing = Transport.fromProject(project, sampleRate);
+    const { endBeat, ...layout } = songLayout(project, (beat) => timing.secondsAtBeat(beat), sectionBars);
+    if (layout.endSeconds > MOST_SECONDS) throw new Error(`A song of up to ${MOST_SECONDS} seconds can be checked, and this one lasts ${Math.round(layout.endSeconds)}`);
+    const silent = new Set(dispatcher.audibility().filter((a2) => a2.silent).map((a2) => a2.trackId));
+    const tracks = project.tracks.filter((t) => t.output == null && !silent.has(t.id));
+    if (tracks.length === 0) throw new Error("No track plays to the master");
+    const notes = clipNotes(project);
+    const labels = tracks.map((t) => t.label || t.id);
+    const carries = new Map(tracks.map(({ id }) => [id, project.tracks.filter((t) => t.output === id).map((t) => t.label || t.id)]));
+    const parts = tracks.map((track2) => ({ track: track2, notes: notesOf(project, track2, notes), derived: isReturn(project, track2) }));
+    const mix = new PartListener(sampleRate, { truePeak: true });
+    const listeners = parts.map((p) => new PartListener(sampleRate, { attacks: !p.derived && p.notes === null }));
+    job2.percent = () => Math.min(99, Math.round(mix.frames / sampleRate / layout.endSeconds * 100));
+    const snapshot = await captureRenderSnapshot(dispatcher);
+    const { errors } = await ctx2.bounce.render({
+      snapshot,
+      range: { fromBeat: 0, toBeat: endBeat },
+      exactRange: true,
+      announce: false,
+      comparison: {
+        trackIds: tracks.map((t) => t.id),
+        listen(channels) {
+          [mix, ...listeners].forEach((listener, i2) => listener.push(channels[2 * i2], channels[2 * i2 + 1]));
+        }
+      }
+    });
+    if (errors.length > 0) throw new Error(errors.join("; "));
+    const heard = parts.map(({ notes: notes2, derived }, i2) => ({ notes: notes2, derived, sound: listeners[i2].finish() }));
+    const kept = heard.map((_2, i2) => i2).filter((i2) => heard[i2].sound.energies.some((e) => e > 0) || heard[i2].notes?.length > 0);
+    if (kept.length === 0) throw new Error("No track made a sound");
+    const report = checkSong({
+      ...layout,
+      mix: { sound: mix.finish(), finished: true },
+      parts: kept.map((i2) => ({ ...heard[i2], name: labels.indexOf(labels[i2]) === labels.lastIndexOf(labels[i2]) ? labels[i2] : `${labels[i2]} (${tracks[i2].id})` }))
+    });
+    return {
+      revision,
+      ...report,
+      parts: report.parts.map((part, at2) => {
+        const { id } = tracks[kept[at2]];
+        return { trackId: id, ...part, ...carries.get(id).length > 0 ? { carries: carries.get(id) } : {} };
+      })
+    };
+  }
+}
+
 // src/catalogue/facets.js
 var TRN3 = "http://purl.org/stuff/transmissions/";
 var FACETS = Object.freeze({
@@ -37641,8 +38416,8 @@ function legato(notes) {
     return next === void 0 ? { ...note } : { ...note, lengthBeats: next - note.startBeat };
   });
 }
-function strum(notes, { spread, direction = "up" } = {}) {
-  if (!(Number.isFinite(spread) && spread > 0)) throw new Error(`spread must be beats above zero: ${spread}`);
+function strum(notes, { spread: spread2, direction = "up" } = {}) {
+  if (!(Number.isFinite(spread2) && spread2 > 0)) throw new Error(`spread must be beats above zero: ${spread2}`);
   if (direction !== "up" && direction !== "down") throw new Error(`direction must be up or down: ${direction}`);
   const order = /* @__PURE__ */ new Map();
   const chords = /* @__PURE__ */ new Map();
@@ -37655,7 +38430,7 @@ function strum(notes, { spread, direction = "up" } = {}) {
     if (direction === "down") sorted.reverse();
     sorted.forEach((index, place) => order.set(index, place));
   }
-  return notes.map((note, i2) => ({ ...note, startBeat: note.startBeat + order.get(i2) * spread }));
+  return notes.map((note, i2) => ({ ...note, startBeat: note.startBeat + order.get(i2) * spread2 }));
 }
 function setChance(notes, chance2) {
   if (!(Number.isFinite(chance2) && chance2 > 0 && chance2 <= 1)) throw new Error(`chance must be above 0 and at most 1: ${chance2}`);
@@ -38493,7 +39268,7 @@ var FORMAT_PROPERTIES = {
 };
 var { tailSeconds, ...FILE_FORMAT2 } = FORMAT_PROPERTIES;
 var { normalize, targetLufs, ceilingDbTP, ...STEM_FORMAT } = FORMAT_PROPERTIES;
-function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems, stemsToClips, exportMix, exportBatch, renderTrack, by }) {
+function audioTools({ dispatcher, comparison, checkSong: checkSong2, readLevels, listAudio, exportStems, stemsToClips, exportMix, exportBatch, renderTrack, by }) {
   return [
     {
       name: "levels_read",
@@ -38547,6 +39322,25 @@ function audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems
         if (!comparison) return failed("Audio measurement requires the Jiggy studio");
         try {
           return ok(await comparison.measure(options));
+        } catch (error2) {
+          return failed(error2.message);
+        }
+      }
+    },
+    {
+      name: "song_check",
+      description: "Check the whole song as music, in one offline render: loudness and its range, how much each section differs from the one before (loudness, tone, how busy it is, which parts come in and go out), attacks in a beat, how much of each part the others cover and which ones do it, and how much comes round again: loops that never change and sections that bring back an earlier one. The sections are the regions of the project, so name them with region_add first, or give sectionBars to cut the song into equal lengths. hints says in words what passed a limit. A hint is a reason to listen and not a fault, since some music does it on purpose. Use it after a draft and again after each round of changes. A long song takes longer than one call may: pending true means call again with the same arguments.",
+      inputSchema: {
+        type: "object",
+        properties: {
+          sectionBars: { type: "integer", minimum: 1, description: "Take every so many bars as a section, and not the regions" },
+          expectedRevision: { type: "integer" }
+        }
+      },
+      async handler(options = {}) {
+        if (!checkSong2) return failed("Checking a song requires the Jiggy studio");
+        try {
+          return ok(await checkSong2(options));
         } catch (error2) {
           return failed(error2.message);
         }
@@ -39309,7 +40103,7 @@ function presetTools({ dispatcher, presets, by }) {
 }
 
 // src/mcp/tools.js
-function createTools({ dispatcher, projectFiles = null, comparison = null, readLevels = null, listAudio = null, compareVersion = null, missingAudio = null, exportStems = null, stemsToClips = null, exportMix = null, exportBatch = null, renderTrack = null, catalogue = null, loadPlugin = null, openCollection = null, chains = null, presets = null, onPlay = null, onStop = null, onPanic = null, launcher = null, reel = null, shared = null, by = null }) {
+function createTools({ dispatcher, projectFiles = null, comparison = null, checkSong: checkSong2 = null, readLevels = null, listAudio = null, compareVersion = null, missingAudio = null, exportStems = null, stemsToClips = null, exportMix = null, exportBatch = null, renderTrack = null, catalogue = null, loadPlugin = null, openCollection = null, chains = null, presets = null, onPlay = null, onStop = null, onPanic = null, launcher = null, reel = null, shared = null, by = null }) {
   if (!dispatcher) throw new Error("the tool surface needs a dispatcher");
   const revisions = revisionTools(dispatcher, shared);
   return [
@@ -39324,7 +40118,7 @@ function createTools({ dispatcher, projectFiles = null, comparison = null, readL
     ...arrangementTools({ dispatcher }),
     ...clipTools({ dispatcher }),
     ...graphTools({ dispatcher }),
-    ...audioTools({ dispatcher, comparison, readLevels, listAudio, exportStems, stemsToClips, exportMix, exportBatch, renderTrack, by }),
+    ...audioTools({ dispatcher, comparison, checkSong: checkSong2, readLevels, listAudio, exportStems, stemsToClips, exportMix, exportBatch, renderTrack, by }),
     ...performanceTools({ dispatcher, onPlay, onStop, onPanic, launcher, reel, by })
   ];
 }
@@ -39591,6 +40385,7 @@ var READ_ONLY = /* @__PURE__ */ new Set([
   "launcher_state",
   "levels_read",
   "audio_measure",
+  "song_check",
   "audio_compare",
   "audio_preview"
 ]);
@@ -39757,6 +40552,7 @@ function createRuntime(ctx2) {
       const registration = registerTools({
         dispatcher,
         comparison: createAudioComparison(ctx2, dispatcher),
+        checkSong: createSongCheck(ctx2, dispatcher),
         readLevels: createLevels(ctx2, dispatcher),
         renderTrack: ({ trackId, mode, ...options }) => ctx2.bounce.renderTrackAs(trackId, mode, options),
         listAudio: () => ctx2.audioFiles.forAgent(),
@@ -39959,10 +40755,10 @@ function litBars(peak, bars, { floorDb = FLOOR_DB } = {}) {
   if (!(db2 > floorDb)) return 0;
   return Math.min(bars, Math.max(1, Math.round((db2 - floorDb) / -floorDb * bars)));
 }
-var SILENT_DB = -99.9;
+var SILENT_DB2 = -99.9;
 function readout(peak) {
   const db2 = peakDb(peak);
-  if (db2 < SILENT_DB) return "-inf dB";
+  if (db2 < SILENT_DB2) return "-inf dB";
   return `${db2 > 0 ? "+" : ""}${db2.toFixed(1)} dB`;
 }
 function createPeakHold({ holdMs = 1500 } = {}) {
@@ -40516,10 +41312,10 @@ var CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 var TRAVEL = 160;
 var FINE = 6;
 var SVG_NS2 = "http://www.w3.org/2000/svg";
-var round2 = (n2) => Math.round(n2 * 100) / 100;
+var round3 = (n2) => Math.round(n2 * 100) / 100;
 function facePoint(fraction, radius) {
   const radians = (START_DEGREES + SWEEP_DEGREES * fraction) * Math.PI / 180;
-  return [round2(CENTRE + radius * Math.cos(radians)), round2(CENTRE + radius * Math.sin(radians))];
+  return [round3(CENTRE + radius * Math.cos(radians)), round3(CENTRE + radius * Math.sin(radians))];
 }
 function createDial(document2, port, id, { input: adopted = null, begin = null, end = null } = {}) {
   const element = document2.createElement("div");
@@ -40580,8 +41376,8 @@ function setSweep(circle, from, to) {
   const sweep = CIRCUMFERENCE * (SWEEP_DEGREES / 360);
   const low = Math.min(from, to);
   const high = Math.max(from, to);
-  circle.setAttribute("stroke-dasharray", `${round2((high - low) * sweep)} ${round2(CIRCUMFERENCE)}`);
-  circle.setAttribute("stroke-dashoffset", String(round2(-low * sweep)));
+  circle.setAttribute("stroke-dasharray", `${round3((high - low) * sweep)} ${round3(CIRCUMFERENCE)}`);
+  circle.setAttribute("stroke-dashoffset", String(round3(-low * sweep)));
 }
 function attachDrag(element, input, port, { begin = null, end: finished4 = null } = {}) {
   const span = port.maximum - port.minimum;
@@ -40639,7 +41435,7 @@ function createChannelToggle(document2, { key, id, pressed = false, name: name2 
 }
 
 // src/ui/Strip.js
-function decibels(gain) {
+function decibels2(gain) {
   if (!(gain > 0)) return "-inf";
   const db2 = 20 * Math.log10(gain);
   return `${db2 > 0 ? "+" : ""}${db2.toFixed(1)}`;
@@ -40677,8 +41473,8 @@ function createStrip(document2, channel, onChange, { label: initialLabel = "", i
   const gainValue = document2.createElement("span");
   gainValue.className = "value";
   const showGain = () => {
-    gainValue.textContent = `${decibels(state.gain)} dB`;
-    gain.setAttribute("aria-valuetext", `${decibels(state.gain)} decibels`);
+    gainValue.textContent = `${decibels2(state.gain)} dB`;
+    gain.setAttribute("aria-valuetext", `${decibels2(state.gain)} decibels`);
     gainDial?.render(state.gain);
   };
   gainLabel.setAttribute("for", gain.id);
@@ -40873,17 +41669,17 @@ function createFxList(document2, { id, onAdd, onRemove, actions: actions2 = {}, 
   region.id = `${id}-fx-list`;
   region.setAttribute("role", "group");
   region.hidden = !embedded;
-  const list = document2.createElement(embedded ? "ol" : "ul");
+  const list2 = document2.createElement(embedded ? "ol" : "ul");
   const add = document2.createElement("button");
   add.type = "button";
   add.className = "fx-add";
   add.id = `${id}-fx-add`;
   add.textContent = "Add plugin";
   add.addEventListener("click", onAdd);
-  region.append(list, add);
+  region.append(list2, add);
   toggle.addEventListener("click", () => {
     onAdd();
-    if (list.children.length === 0) return;
+    if (list2.children.length === 0) return;
     const open = toggle.getAttribute("aria-expanded") !== "true";
     toggle.setAttribute("aria-expanded", String(open));
     region.hidden = !open;
@@ -40903,7 +41699,7 @@ function createFxList(document2, { id, onAdd, onRemove, actions: actions2 = {}, 
       region.setAttribute("aria-label", `Plugins on ${label}`);
       add.setAttribute("aria-label", `Add a plugin to ${label}`);
       toggle.textContent = plugins.length > 0 ? `FX ${plugins.length}` : "FX";
-      list.replaceChildren(...plugins.map((plugin) => {
+      list2.replaceChildren(...plugins.map((plugin) => {
         const item = document2.createElement("li");
         item.dataset.node = plugin.id;
         if (embedded) item.tabIndex = -1;
@@ -40989,7 +41785,7 @@ function createFxList(document2, { id, onAdd, onRemove, actions: actions2 = {}, 
         }
         return item;
       }));
-      list.hidden = plugins.length === 0;
+      list2.hidden = plugins.length === 0;
     }
   };
 }
@@ -42191,10 +42987,10 @@ function createPluginFrame(document2, {
 }
 
 // src/ui/NoteRange.js
-var NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+var NAMES2 = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 function noteName(note) {
   if (!(Number.isInteger(note) && note >= 0 && note <= 127)) throw new Error(`a MIDI note is a whole number from 0 to 127: ${note}`);
-  return `${NAMES[note % 12]}${Math.floor(note / 12) - 1}`;
+  return `${NAMES2[note % 12]}${Math.floor(note / 12) - 1}`;
 }
 function createNoteRange(document2, { idBase, what, onChange }) {
   if (!idBase) throw new Error("createNoteRange needs an idBase");
@@ -42375,8 +43171,8 @@ function createConnectionList(document2, { connections, labelFor, onRemove, moni
 // src/ui/Keyboard.js
 var WHITE = [0, 2, 4, 5, 7, 9, 11];
 var BLACK = { 1: 0, 3: 1, 6: 3, 8: 4, 10: 5 };
-var NAMES2 = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-var noteName2 = (note) => `${NAMES2[note % 12]}${Math.floor(note / 12) - 1}`;
+var NAMES3 = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+var noteName2 = (note) => `${NAMES3[note % 12]}${Math.floor(note / 12) - 1}`;
 var MIN_KEY_WIDTH = 24;
 function octavesForWidth(width, { max = 2, minKeyWidth = MIN_KEY_WIDTH } = {}) {
   for (let octaves = max; octaves > 1; octaves--) {
@@ -42809,7 +43605,7 @@ function kindOf3(connection) {
   return connection.to.portSymbol !== void 0 && connection.to.portSymbol !== null ? "modulation" : "audio";
 }
 var kindsOf = (ports) => [...new Set(ports.filter((p) => p.portSymbol === void 0).map((p) => isMidiSignal(p.kind) ? "MIDI" : "audio"))];
-var join = (list) => list.length <= 1 ? list.join("") : `${list.slice(0, -1).join(", ")} and ${list.at(-1)}`;
+var join = (list2) => list2.length <= 1 ? list2.join("") : `${list2.slice(0, -1).join(", ")} and ${list2.at(-1)}`;
 function describeChain(project, trackId, { profileOf, labelOf: labelOf2, failedOf, trackLabelOf }) {
   const nameOfTrack = (id) => id === MASTER_TRACK ? "Master" : trackLabelOf(id);
   const track2 = project.track(trackId);
@@ -44312,7 +45108,7 @@ function createTrackHeader(document2, { id, onSelect, onAdd, onAddAudio, onChann
     });
     return { label, input, show };
   };
-  const level = slider("Level", "gain", 0, 2, 1, (n2) => `${decibels(n2)} dB`, (n2) => `${decibels(n2)} decibels`);
+  const level = slider("Level", "gain", 0, 2, 1, (n2) => `${decibels2(n2)} dB`, (n2) => `${decibels2(n2)} decibels`);
   const pan = slider("Pan", "pan", -1, 1, 0, panPosition, panPosition);
   const fx = document2.createElement("button");
   fx.type = "button";
@@ -44425,16 +45221,16 @@ function createChainStrip(document2, { onSelect, onBypass, onMove, onReplace = n
   const element = document2.createElement("div");
   element.className = "timeline-chain";
   element.setAttribute("role", "group");
-  const list = document2.createElement("ol");
-  list.className = "chain-list";
-  element.append(list);
+  const list2 = document2.createElement("ol");
+  list2.className = "chain-list";
+  element.append(list2);
   return {
     element,
     /** `chain` is describeChain's answer; `selected` the node id selected, or null. */
     update(chain, { label, selected = null }) {
       element.hidden = chain.nodes.length === 0;
       element.setAttribute("aria-label", `Plugins on ${label}`);
-      list.replaceChildren(...chain.nodes.map((node, index) => {
+      list2.replaceChildren(...chain.nodes.map((node, index) => {
         const item = document2.createElement("li");
         item.className = "chain-item";
         if (node.failed) item.classList.add("failed");
@@ -44739,9 +45535,9 @@ function createEnvelopeLanes(document2, { onChange, onRemove, view }) {
   return {
     element,
     /** `list` is the lanes for this track, each as EnvelopeLane.update takes it. */
-    update(list, { beatsPerBar, width }) {
-      for (const id of [...lanes.keys()]) if (!list.some((l3) => l3.id === id)) lanes.delete(id);
-      const wanted = list.map((lane) => {
+    update(list2, { beatsPerBar, width }) {
+      for (const id of [...lanes.keys()]) if (!list2.some((l3) => l3.id === id)) lanes.delete(id);
+      const wanted = list2.map((lane) => {
         let entry = lanes.get(lane.id);
         if (!entry) {
           entry = createEnvelopeLane(document2, { onChange, onRemove, view });
@@ -44793,7 +45589,7 @@ function createMasterRow(document2, { onChange, onRemove, onAutomate, view }) {
   return {
     element,
     /** `available` is `[{ kind, label }]` of the master's parameters with no lane yet; `list` the lanes there are. */
-    update({ list, available }, { beatsPerBar, width }) {
+    update({ list: list2, available }, { beatsPerBar, width }) {
       chosen = available[0]?.kind ?? null;
       select.replaceChildren(...available.map((a2) => {
         const option = document2.createElement("option");
@@ -44802,7 +45598,7 @@ function createMasterRow(document2, { onChange, onRemove, onAutomate, view }) {
         return option;
       }));
       label.hidden = go.hidden = available.length === 0;
-      lanes.update(list, { beatsPerBar, width });
+      lanes.update(list2, { beatsPerBar, width });
     }
   };
 }
@@ -46934,7 +47730,7 @@ var STEP_KEYS = Object.freeze({
   o: 13,
   l: 14
 });
-var NAMES3 = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+var NAMES4 = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 var LENGTHS = [["0.25", "Quarter beat"], ["0.5", "Half beat"], ["1", "Beat"], ["2", "2 beats"], ["4", "4 beats"]];
 var MIN_OCTAVE = 0;
 var MAX_OCTAVE = 8;
@@ -46989,7 +47785,7 @@ function createRollStep(document2, { onNote, onRest, onBack, onChange }) {
   chord.title = "While on, a note is entered without moving on, so the next one joins it";
   const notes = document2.createElement("div");
   notes.className = "piano-roll-step-notes";
-  const noteButtons = NAMES3.map((name2, semitone) => {
+  const noteButtons = NAMES4.map((name2, semitone) => {
     const b2 = button(`roll-step-note-${semitone}`, name2, () => onNote(pitchFor(state.octave, semitone), { advance: !state.chord }));
     notes.append(b2);
     return b2;
@@ -47010,7 +47806,7 @@ function createRollStep(document2, { onNote, onRest, onBack, onChange }) {
     chord.setAttribute("aria-pressed", String(state.chord));
     noteButtons.forEach((b2, semitone) => {
       const pitch = pitchFor(state.octave, semitone);
-      b2.setAttribute("aria-label", `Enter ${NAMES3[semitone]}${state.octave}${pitch > 127 ? " (out of range)" : ""}`);
+      b2.setAttribute("aria-label", `Enter ${NAMES4[semitone]}${state.octave}${pitch > 127 ? " (out of range)" : ""}`);
       b2.hidden = pitch > 127;
     });
   }
@@ -47250,7 +48046,7 @@ function createRollControllers(document2, { onEvents, place }) {
     return { controller, name: name2, range: CC, fine: 1, coarse: 10 };
   };
   const bendWords = (value2) => value2 === 0 ? "centre" : value2 > 0 ? "bent up" : "bent down";
-  const send = (list) => onEvents(list);
+  const send = (list2) => onEvents(list2);
   const same6 = (a2, b2) => a2.controller === b2.controller && a2.atBeat === b2.atBeat;
   function build(choice) {
     const { controller, name: name2, range, fine, coarse } = choice;
@@ -47301,8 +48097,8 @@ function createRollControllers(document2, { onEvents, place }) {
       return select.value === "velocity";
     },
     /** The roll's size in columns, and its events, as it is now. */
-    draw({ list, columns, perBeat }) {
-      events = list;
+    draw({ list: list2, columns, perBeat }) {
+      events = list2;
       steps = columns;
       stepsPerBeat = perBeat;
       const choice = chosen();
@@ -47372,7 +48168,7 @@ function createRollLoop(document2, { onLoop }) {
 }
 
 // src/ui/RollEuclid.js
-var STEPS3 = [["0.25", "a sixteenth"], ["0.5", "an eighth"], ["1", "a beat"], ["0.125", "a thirty-second"]];
+var STEPS4 = [["0.25", "a sixteenth"], ["0.5", "an eighth"], ["1", "a beat"], ["0.125", "a thirty-second"]];
 function createRollEuclid(document2, { onEuclid, nameOf }) {
   const element = document2.createElement("div");
   element.className = "piano-roll-euclid";
@@ -47400,7 +48196,7 @@ function createRollEuclid(document2, { onEuclid, nameOf }) {
   lengthWrap.append(document2.createTextNode("A step is "));
   const length = document2.createElement("select");
   length.id = "roll-euclid-length";
-  for (const [value2, text] of STEPS3) {
+  for (const [value2, text] of STEPS4) {
     const option = document2.createElement("option");
     option.value = value2;
     option.textContent = text;
@@ -47575,9 +48371,9 @@ function createRollTools(document2, { onTransform, getClip, getChosen, setChosen
 
 // src/ui/RollNotes.js
 var STEPS_PER_BEAT = 4;
-var NAMES4 = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+var NAMES5 = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
 function noteName4(pitch) {
-  return `${NAMES4[pitch % 12]}${Math.floor(pitch / 12) - 1}`;
+  return `${NAMES5[pitch % 12]}${Math.floor(pitch / 12) - 1}`;
 }
 function spokenName(pitch) {
   return noteName4(pitch).replace("#", " sharp ");
@@ -48008,7 +48804,7 @@ function createPianoRoll(document2, { onChange, onClose, onAudition = () => {
     max: 127,
     onSet: (item, velocity) => setVelocity(item.key, velocity)
   });
-  const lanes = onControllers ? createRollControllers(document2, { onEvents: (list) => onControllers(clip.id, list), place: (beat) => barBeat(beat, options.beatsPerBar) }) : null;
+  const lanes = onControllers ? createRollControllers(document2, { onEvents: (list2) => onControllers(clip.id, list2), place: (beat) => barBeat(beat, options.beatsPerBar) }) : null;
   scroller.append(grid2, velocityLane.element);
   if (lanes) scroller.append(lanes.host);
   const empty = document2.createElement("p");
@@ -48132,7 +48928,7 @@ function createPianoRoll(document2, { onChange, onClose, onAudition = () => {
     grid2.setAttribute("aria-colcount", String(steps() + 1));
     for (let pitch = low + VISIBLE_PITCHES - 1; pitch >= low; pitch--) {
       const row = document2.createElement("div");
-      row.className = `piano-roll-row${NAMES4[pitch % 12].includes("#") ? " black" : ""}`;
+      row.className = `piano-roll-row${NAMES5[pitch % 12].includes("#") ? " black" : ""}`;
       row.setAttribute("role", "row");
       row.setAttribute("aria-rowindex", String(PITCHES - pitch));
       const label = document2.createElement("span");
@@ -49193,20 +49989,20 @@ function createChainSummary(document2, { onShowPlugins }) {
   const element = document2.createElement("div");
   element.className = "chain-summary";
   const intro = document2.createElement("p");
-  const list = document2.createElement("ol");
-  list.setAttribute("aria-label", "Plugins in signal order");
+  const list2 = document2.createElement("ol");
+  list2.setAttribute("aria-label", "Plugins in signal order");
   const show = document2.createElement("button");
   show.type = "button";
   show.textContent = "Show plugins";
   show.addEventListener("click", () => onShowPlugins());
-  element.append(intro, list, show);
+  element.append(intro, list2, show);
   return {
     element,
     show({ label, nodes, labelOf: labelOf2, midiInputLabel = null, audioInputLabel = null, mixInputLabel = null }) {
       if (nodes.length === 0) {
         intro.textContent = `${label} has no plugins. Its clips, if any, play straight to its fader.`;
-        list.replaceChildren();
-        list.hidden = true;
+        list2.replaceChildren();
+        list2.hidden = true;
         show.hidden = true;
         return;
       }
@@ -49218,9 +50014,9 @@ function createChainSummary(document2, { onShowPlugins }) {
       ].filter(Boolean);
       const where2 = inputs.join("; ");
       intro.textContent = `${label}: ${many}${where2 ? `. ${where2[0].toUpperCase()}${where2.slice(1)}` : ""}.`;
-      list.hidden = false;
+      list2.hidden = false;
       show.hidden = false;
-      list.replaceChildren(...nodes.map((node) => {
+      list2.replaceChildren(...nodes.map((node) => {
         const item = document2.createElement("li");
         item.textContent = labelOf2(node);
         return item;
@@ -49396,9 +50192,9 @@ function createBulkTrackPanel(document2, { onChannel, onColor, onSize, onFolder,
 }
 
 // src/model/GroupChannel.js
-function describeLevelShift(project, trackIds, decibels2) {
-  if (!Number.isFinite(decibels2)) throw new Error(`decibels must be a number: ${decibels2}`);
-  const ratio = 10 ** (decibels2 / 20);
+function describeLevelShift(project, trackIds, decibels3) {
+  if (!Number.isFinite(decibels3)) throw new Error(`decibels must be a number: ${decibels3}`);
+  const ratio = 10 ** (decibels3 / 20);
   return tracksOf2(project, trackIds).map((track2) => ({ op: "setTrackChannel", track: track2.id, gain: track2.channel.gain * ratio }));
 }
 function describePanShift(project, trackIds, amount) {
@@ -49518,12 +50314,12 @@ function createNodeView(document2, { onDisconnect, onConnect, onShowPlugin, onAu
     const target2 = targets[toIndex];
     if (port && target2) onConnect({ from: port, to: target2.port, toNode: target2.node });
   });
-  let list = null;
+  let list2 = null;
   return {
     element,
     /** Redraw the open MIDI watches; the page calls this on a timer while the view is showing. */
     refreshMonitors() {
-      list?.refreshMonitors();
+      list2?.refreshMonitors();
     },
     /**
      * `node` is the model's node, `profile` its profile or undefined,
@@ -49537,7 +50333,7 @@ function createNodeView(document2, { onDisconnect, onConnect, onShowPlugin, onAu
       const ins = inputsOf(profile).filter((p) => p.portSymbol === void 0).map((p) => p.name);
       const outs = outputsOf(profile).map((p) => p.name);
       ports.textContent = profile ? `Takes: ${ins.join(", ") || "nothing"}. Gives: ${outs.join(", ") || "nothing"}.` : "Not loaded, so its ports are not known.";
-      list = createConnectionList(document2, {
+      list2 = createConnectionList(document2, {
         connections,
         labelFor: (id) => id === node.id ? label : labelFor(id),
         onRemove: onDisconnect,
@@ -49546,7 +50342,7 @@ function createNodeView(document2, { onDisconnect, onConnect, onShowPlugin, onAu
         // A plugin nothing else is joined to is not unconnected: what a track's last plugin gives goes to the track's own level and pan.
         emptyText: (profile?.audioOutputs ?? 0) > 0 ? `Not joined to another plugin. Its sound goes straight to the level and pan of ${trackLabel}, and on to the master. Choose an output, then an input, to route it elsewhere.` : "Not joined to another plugin. Choose an output, then an input, to connect it."
       });
-      listMount.replaceChildren(list);
+      listMount.replaceChildren(list2);
       const automatable = (profile?.ports ?? []).filter((p) => !p.trigger && Number.isFinite(p.minimum) && p.maximum > p.minimum && !automated.has(p.symbol));
       automateNode = node.id;
       automateChosen = automatable[0]?.symbol ?? null;
@@ -49592,9 +50388,9 @@ function createSendsPanel(document2, { onOutput, onAdd, onLevel, onTap, onRemove
   outLabel.append(output);
   const heading = document2.createElement("h3");
   heading.textContent = "Sends";
-  const list = document2.createElement("ul");
-  list.className = "send-list";
-  list.setAttribute("aria-label", "Sends from this track");
+  const list2 = document2.createElement("ul");
+  list2.className = "send-list";
+  list2.setAttribute("aria-label", "Sends from this track");
   const addForm = document2.createElement("form");
   addForm.className = "send-add";
   const kindLabel = document2.createElement("label");
@@ -49632,11 +50428,11 @@ function createSendsPanel(document2, { onOutput, onAdd, onLevel, onTap, onRemove
     if (addChoice !== null) onAdd(addChoice, chosenKind());
   });
   function drawTargets() {
-    const list2 = options[chosenKind()] ?? [];
-    fill(addTo, list2, list2[0]?.id);
-    addChoice = list2[0]?.id ?? null;
-    addButton.hidden = list2.length === 0;
-    addLabel.hidden = list2.length === 0;
+    const list3 = options[chosenKind()] ?? [];
+    fill(addTo, list3, list3[0]?.id);
+    addChoice = list3[0]?.id ?? null;
+    addButton.hidden = list3.length === 0;
+    addLabel.hidden = list3.length === 0;
   }
   const arrivals = document2.createElement("label");
   arrivals.className = "track-field";
@@ -49644,7 +50440,7 @@ function createSendsPanel(document2, { onOutput, onAdd, onLevel, onTap, onRemove
   receive.type = "checkbox";
   receive.addEventListener("change", () => onRoutedAudio?.(receive.checked));
   arrivals.append(receive, document2.createTextNode(" Receive routed audio"));
-  element.append(outLabel, arrivals, heading, list, addForm);
+  element.append(outLabel, arrivals, heading, list2, addForm);
   const rows = /* @__PURE__ */ new Map();
   function fill(select, options2, chosen, { blank = null } = {}) {
     const items = blank ? [{ id: "", label: blank }, ...options2] : options2;
@@ -49690,8 +50486,8 @@ function createSendsPanel(document2, { onOutput, onAdd, onLevel, onTap, onRemove
     tap.addEventListener("change", () => onTap(send.id, tap.value));
     remove.addEventListener("click", () => onRemove(send.id));
     const show = (n2) => {
-      value2.textContent = `${decibels(n2)} dB`;
-      input.setAttribute("aria-valuetext", `${decibels(n2)} decibels`);
+      value2.textContent = `${decibels2(n2)} dB`;
+      input.setAttribute("aria-valuetext", `${decibels2(n2)} decibels`);
     };
     li.append(name2, level, tap, remove);
     let range = null;
@@ -49738,9 +50534,9 @@ function createSendsPanel(document2, { onOutput, onAdd, onLevel, onTap, onRemove
         if (!midi2 && document2.activeElement !== row.input) row.input.value = String(send.level);
         if (!midi2) row.show(send.level);
         for (const option of row.tap.options) option.selected = option.value === send.tap;
-        list.append(row.li);
+        list2.append(row.li);
       }
-      list.hidden = sends.length === 0;
+      list2.hidden = sends.length === 0;
       heading.hidden = false;
       options = { audio: addOptions, midi: midiAddOptions };
       const kinds = [["audio", addOptions.length > 0], ["midi", midiAddOptions.length > 0]].filter(([, any2]) => any2).map(([k]) => k);
@@ -49805,7 +50601,7 @@ function createDockPanel(ctx2) {
       const result = ctx2.dispatcher.apply(ids.map((id) => ({ op: "setTrackChannel", track: id, ...change2 })));
       if (!result.ok) log2(result.message, "error");
     },
-    onLevelShift: (decibels2) => shift(describeLevelShift, decibels2),
+    onLevelShift: (decibels3) => shift(describeLevelShift, decibels3),
     onPanShift: (amount) => shift(describePanShift, amount),
     onColor: (color) => {
       for (const id of ctx2.selection.ids) layoutOf(id, { color });
@@ -49910,7 +50706,7 @@ function createDockPanel(ctx2) {
     },
     onColor: (id, color) => layoutOf(id, { color }),
     onFolder: (id, folder) => layoutOf(id, { folder }),
-    onGroupLevel: (id, decibels2) => shift(describeLevelShift, decibels2, groupMembers(ctx2.dispatcher.project, id)),
+    onGroupLevel: (id, decibels3) => shift(describeLevelShift, decibels3, groupMembers(ctx2.dispatcher.project, id)),
     onGroupPan: (id, amount) => shift(describePanShift, amount, groupMembers(ctx2.dispatcher.project, id)),
     onExportMidi: (id) => exportMidi([id]),
     onMove: (id, delta) => ctx2.dispatcher.project.moveTrack(id, delta),
@@ -50127,13 +50923,13 @@ function createRoutingMatrix(document2, { onConnect, onDisconnect }) {
         note.className = "matrix-ends";
         const lead = document2.createElement("p");
         lead.textContent = "Audio from these goes straight to their track's fader, because nothing is connected after them:";
-        const list = document2.createElement("ul");
+        const list2 = document2.createElement("ul");
         for (const end of ends2) {
           const item = document2.createElement("li");
           item.textContent = end.text;
-          list.append(item);
+          list2.append(item);
         }
-        note.append(lead, list);
+        note.append(lead, list2);
         return note;
       };
       if (rows.length === 0 || cols.length === 0) {
@@ -50308,13 +51104,13 @@ function askConsent(document2, request) {
     const heading = document2.createElement("h2");
     heading.textContent = `Run ${request.label}?`;
     dialog.append(heading);
-    const list = document2.createElement("ul");
+    const list2 = document2.createElement("ul");
     for (const statement2 of request.statements) {
       const item = document2.createElement("li");
       item.textContent = statement2;
-      list.append(item);
+      list2.append(item);
     }
-    dialog.append(list);
+    dialog.append(list2);
     const buttons = document2.createElement("div");
     buttons.className = "consent-buttons";
     const no = document2.createElement("button");
@@ -50403,7 +51199,7 @@ var NOTE_MAKERS = Object.freeze([
 ]);
 var directoryOf = (iri5) => (/\/plugins\/([^/]+)\/?$/.exec(iri5) ?? [])[1] ?? null;
 function noteMakersFrom({ instruments, generators }) {
-  const find = (list, directory) => list.find((item) => directoryOf(item.iri) === directory);
+  const find = (list2, directory) => list2.find((item) => directoryOf(item.iri) === directory);
   return NOTE_MAKERS.flatMap((recipe) => {
     const generator = find(generators, recipe.generator);
     const instrument = find(instruments, recipe.instrument);
@@ -50495,9 +51291,9 @@ function createSoundChooser(document2, { groups, onHear, onAdd, onEmpty, onCance
     const heading = document2.createElement("h3");
     heading.id = `sound-group-${index}`;
     heading.textContent = group.heading;
-    const list = document2.createElement("ul");
-    list.className = "sound-list";
-    list.setAttribute("aria-labelledby", heading.id);
+    const list2 = document2.createElement("ul");
+    list2.className = "sound-list";
+    list2.setAttribute("aria-labelledby", heading.id);
     for (const sound of group.sounds) {
       const item = document2.createElement("li");
       const words2 = document2.createElement("div");
@@ -50524,10 +51320,10 @@ function createSoundChooser(document2, { groups, onHear, onAdd, onEmpty, onCance
       add.setAttribute("aria-label", `Add ${sound.label}`);
       add.addEventListener("click", () => onAdd(sound));
       item.append(...[words2, hear, add].filter(Boolean));
-      list.append(item);
+      list2.append(item);
       rows.set(sound.iri, mark);
     }
-    section.append(heading, list);
+    section.append(heading, list2);
     return section;
   });
   const none = document2.createElement("p");
@@ -50857,9 +51653,9 @@ function createLoopBrowser(document2, { groups, sets = [], loops = [], canHear, 
     const heading = document2.createElement("h3");
     heading.id = "loop-sets";
     heading.textContent = "Starter sets";
-    const list = document2.createElement("ul");
-    list.className = "sound-list";
-    list.setAttribute("aria-labelledby", heading.id);
+    const list2 = document2.createElement("ul");
+    list2.className = "sound-list";
+    list2.setAttribute("aria-labelledby", heading.id);
     for (const set of sets) {
       const item = document2.createElement("li");
       const words2 = document2.createElement("div");
@@ -50879,9 +51675,9 @@ function createLoopBrowser(document2, { groups, sets = [], loops = [], canHear, 
       add.setAttribute("aria-label", `Add all of ${set.label}`);
       add.addEventListener("click", () => onAddSet(set));
       item.append(words2, add);
-      list.append(item);
+      list2.append(item);
     }
-    section.append(heading, list);
+    section.append(heading, list2);
     scroll.append(section);
   }
   groups.forEach((group, index) => {
@@ -50889,9 +51685,9 @@ function createLoopBrowser(document2, { groups, sets = [], loops = [], canHear, 
     const heading = document2.createElement("h3");
     heading.id = `loop-group-${index}`;
     heading.textContent = group.heading;
-    const list = document2.createElement("ul");
-    list.className = "sound-list";
-    list.setAttribute("aria-labelledby", heading.id);
+    const list2 = document2.createElement("ul");
+    list2.className = "sound-list";
+    list2.setAttribute("aria-labelledby", heading.id);
     for (const loop of group.loops) {
       const item = document2.createElement("li");
       const words2 = document2.createElement("div");
@@ -50921,9 +51717,9 @@ function createLoopBrowser(document2, { groups, sets = [], loops = [], canHear, 
       add.addEventListener("click", () => onAdd(loop));
       buttons2.push(add);
       item.append(words2, ...buttons2);
-      list.append(item);
+      list2.append(item);
     }
-    section.append(heading, list);
+    section.append(heading, list2);
     scroll.append(section);
   });
   if (groups.length === 0 && sets.length === 0) {
@@ -51130,8 +51926,8 @@ function indexOf(dataset2) {
     for (const quad3 of dataset2) {
       let predicates = index.get(quad3.subject.value);
       if (!predicates) index.set(quad3.subject.value, predicates = /* @__PURE__ */ new Map());
-      const list = predicates.get(quad3.predicate.value);
-      if (list) list.push(quad3.object);
+      const list2 = predicates.get(quad3.predicate.value);
+      if (list2) list2.push(quad3.object);
       else predicates.set(quad3.predicate.value, [quad3.object]);
     }
     indexes.set(dataset2, index);
@@ -51331,11 +52127,11 @@ function foldIntoTracks(nodes, connections) {
   }
   const tracks = [];
   const trackOf = /* @__PURE__ */ new Map();
-  for (const list of members.values()) {
+  for (const list2 of members.values()) {
     const id = `track-${tracks.length + 1}`;
-    const end = list.find((n2) => !feeds.has(n2.id)) ?? list[0];
+    const end = list2.find((n2) => !feeds.has(n2.id)) ?? list2[0];
     tracks.push({ id, label: end.label, channel: end.channel });
-    for (const node of list) trackOf.set(node.id, id);
+    for (const node of list2) trackOf.set(node.id, id);
   }
   return { tracks, trackOf };
 }
@@ -51633,7 +52429,7 @@ function same5(a2, b2) {
 }
 var plural2 = (n2, word) => `${n2} ${word}${n2 === 1 ? "" : "s"}`;
 var beats2 = (n2) => plural2(Number(n2.toFixed(3)), "beat");
-var byId2 = (list) => new Map(list.map((x2) => [x2.id, x2]));
+var byId2 = (list2) => new Map(list2.map((x2) => [x2.id, x2]));
 function paired(was, now) {
   const [before, after] = [byId2(was), byId2(now)];
   return {
@@ -51642,11 +52438,11 @@ function paired(was, now) {
     both: now.filter((x2) => before.has(x2.id)).map((x2) => [before.get(x2.id), x2])
   };
 }
-function extra(list, other2) {
+function extra(list2, other2) {
   const left = /* @__PURE__ */ new Map();
   const key = (item) => JSON.stringify(Object.keys(item).sort().map((k) => [k, typeof item[k] === "number" ? Number(item[k].toPrecision(9)) : item[k]]));
   for (const item of other2) left.set(key(item), (left.get(key(item)) ?? 0) + 1);
-  return list.filter((item) => {
+  return list2.filter((item) => {
     const n2 = left.get(key(item)) ?? 0;
     left.set(key(item), n2 - 1);
     return n2 <= 0;
@@ -51680,7 +52476,7 @@ function projectDifferences(was, now, { pluginName: pluginName2, parameter }) {
   }
   const change2 = (what, text) => (a2, b2) => `${what} ${text(a2)}, was ${text(b2)}`;
   const onOff = (on, off) => (a2) => a2 ? on : off;
-  const level = change2("level", (g2) => `${decibels(g2)} dB`);
+  const level = change2("level", (g2) => `${decibels2(g2)} dB`);
   const pan = change2("pan", panPosition);
   const range = ({ lowNote, highNote }) => `notes ${noteName(lowNote ?? 0)} to ${noteName(highNote ?? 127)}`;
   const tracks = paired(was.tracks, now.tracks);
@@ -51727,9 +52523,9 @@ function projectDifferences(was, now, { pluginName: pluginName2, parameter }) {
   }
   const clipName = (clip) => `${clip.label ? `\u201C${clip.label}\u201D` : clip.kind === "midi" ? "MIDI clip" : "audio clip"} at ${clip.scene === void 0 ? at2(clip.startBeat) : `scene ${clip.scene + 1}`}`;
   const clips = paired(was.clips, now.clips);
-  for (const [word, list] of [["Added", clips.come], ["Removed", clips.gone]]) {
-    for (const track2 of new Set(list.map((c3) => c3.track))) {
-      const own = list.filter((c3) => c3.track === track2);
+  for (const [word, list2] of [["Added", clips.come], ["Removed", clips.gone]]) {
+    for (const track2 of new Set(list2.map((c3) => c3.track))) {
+      const own = list2.filter((c3) => c3.track === track2);
       onTrack(track2).push(...own.length > MOST_LISTED ? [`${word} ${own.length} clips`] : own.map((c3) => `${word} ${clipName(c3)}`));
     }
   }
@@ -52085,15 +52881,15 @@ function createAudioFileList(document2, { onPlay, onAdd, onExport, onClose }) {
   }
   function draw2({ files, playing, where: where2 }) {
     const unused = files.filter((f2) => f2.clips === 0);
-    const size = (list) => sizeText(list.reduce((sum, f2) => sum + (f2.bytes ?? 0), 0));
+    const size = (list2) => sizeText(list2.reduce((sum, f2) => sum + (f2.bytes ?? 0), 0));
     help.textContent = files.length === 0 ? "This project has no audio files. Record or import some, and they are listed here." : `Save keeps all of these. Add puts one ${where2}.`;
     const focused = document2.activeElement?.id;
     const top = scroll.scrollTop;
     scroll.replaceChildren(...[
       ["unused", `Not used by any clip, ${size(unused)}`, unused],
       ["used", "Used", files.filter((f2) => f2.clips > 0)]
-    ].filter(([, , list]) => list.length > 0).map(([id, words2, list]) => {
-      const items = make("ul", { className: "sound-list" }, ...list.map((f2) => row(f2, f2.iri === playing)));
+    ].filter(([, , list2]) => list2.length > 0).map(([id, words2, list2]) => {
+      const items = make("ul", { className: "sound-list" }, ...list2.map((f2) => row(f2, f2.iri === playing)));
       items.setAttribute("aria-labelledby", `audio-files-${id}`);
       return make("section", {}, make("h3", { id: `audio-files-${id}`, textContent: words2 }), items);
     }));
@@ -52123,7 +52919,7 @@ var stem = (iri5) => fileName(iri5)?.replace(/\.[^.]*$/, "");
 function createMissingAudio(ctx2, { show }) {
   const { document: document2, log: log2 } = ctx2;
   const audioClips = () => (ctx2.dispatcher?.project.clips ?? []).filter((c3) => c3.kind === "audio");
-  function list() {
+  function list2() {
     const found = /* @__PURE__ */ new Map();
     for (const clip of audioClips()) {
       const failure = ctx2.clipPlayer.failure(clip.source);
@@ -52141,7 +52937,7 @@ function createMissingAudio(ctx2, { show }) {
     return ctx2.rack.trackLabel(tracks[at2], at2);
   };
   function tell() {
-    const missing = list();
+    const missing = list2();
     show(missing.length === 0 ? null : {
       names: missing.map((m2) => `${m2.name} on ${m2.tracks.map(labelOf2).join(" and ")}`),
       retry: check2,
@@ -52169,7 +52965,7 @@ function createMissingAudio(ctx2, { show }) {
       const bytes = new Uint8Array(await file.arrayBuffer());
       const hex2 = [...new Uint8Array(await crypto.subtle.digest("SHA-256", bytes))].map((b2) => b2.toString(16).padStart(2, "0")).join("");
       if (media.base !== base) throw new Error("Another session was opened, so the files were not used.");
-      const missing = list();
+      const missing = list2();
       const target2 = clipId !== null ? audioClips().find((c3) => c3.id === clipId)?.source : (missing.find((m2) => stem(m2.source) === hex2) ?? missing.find((m2) => fileName(m2.source) === file.name) ?? (missing.length === 1 && files.length === 1 ? missing[0] : null))?.source;
       if (!target2) {
         unmatched.push(file.name);
@@ -52218,13 +53014,13 @@ function createMissingAudio(ctx2, { show }) {
     picker.multiple = clipId === null;
     picker.click();
   }
-  return { list, check: check2, supply, choose };
+  return { list: list2, check: check2, supply, choose };
 }
 
 // web/app/AudioFiles.js
 function createAudioFiles(ctx2, { download = defaultDownload } = {}) {
   const { document: document2, log: log2 } = ctx2;
-  let list = null;
+  let list2 = null;
   let playing = null;
   let busy = false;
   const lengths = /* @__PURE__ */ new Map();
@@ -52255,10 +53051,10 @@ function createAudioFiles(ctx2, { download = defaultDownload } = {}) {
     return selection.kind === "track" ? dispatcher.project.track(selection.ids[0]) ?? null : null;
   };
   function draw2() {
-    if (!list) return;
+    if (!list2) return;
     const track2 = target2();
     const at2 = barBeat(ctx2.arrangement.playheadBeat(), barsOf(ctx2.dispatcher.project.transport));
-    list.draw({ files: files(), playing: playing?.iri ?? null, where: `${track2 ? `on ${labelOf2(track2)}` : "on a new track"} at the playhead, ${at2}` });
+    list2.draw({ files: files(), playing: playing?.iri ?? null, where: `${track2 ? `on ${labelOf2(track2)}` : "on a new track"} at the playhead, ${at2}` });
   }
   async function audioOf({ iri: iri5, clips }) {
     const held2 = clips > 0 ? await ctx2.clipPlayer.load(iri5) : ctx2.clipPlayer.buffer(iri5);
@@ -52292,11 +53088,11 @@ function createAudioFiles(ctx2, { download = defaultDownload } = {}) {
     }
   }
   async function read() {
-    const mine = list;
+    const mine = list2;
     await readNames();
     draw2();
     for (const file of files()) {
-      if (list !== mine) return;
+      if (list2 !== mine) return;
       await readLength(file);
       draw2();
     }
@@ -52357,7 +53153,7 @@ function createAudioFiles(ctx2, { download = defaultDownload } = {}) {
       source.start();
     } catch (error2) {
       if (playing === mine) playing = null;
-      list?.say(`${file.name} cannot be played: ${error2.message}`);
+      list2?.say(`${file.name} cannot be played: ${error2.message}`);
       draw2();
     }
   }
@@ -52365,9 +53161,9 @@ function createAudioFiles(ctx2, { download = defaultDownload } = {}) {
     if (busy) return;
     busy = true;
     try {
-      list?.say(await work());
+      list2?.say(await work());
     } catch (error2) {
-      list?.say(error2.message);
+      list2?.say(error2.message);
       log2(error2.message, "error");
     } finally {
       busy = false;
@@ -52397,21 +53193,21 @@ function createAudioFiles(ctx2, { download = defaultDownload } = {}) {
     return `Exported ${name2} with ${audioFiles} audio file${audioFiles === 1 ? "" : "s"}, without ${leftOut}. This project still has them all.`;
   });
   function close() {
-    if (!list) return;
-    const { element } = list;
-    list = null;
+    if (!list2) return;
+    const { element } = list2;
+    list2 = null;
     stop();
     if (element.open) element.close();
     element.remove();
   }
   async function open() {
     await ctx2.runtime.ensureRunning();
-    if (list) return;
-    list = createAudioFileList(document2, { onPlay: play, onAdd: add, onExport: exportUsed, onClose: close });
-    document2.body.append(list.element);
+    if (list2) return;
+    list2 = createAudioFileList(document2, { onPlay: play, onAdd: add, onExport: exportUsed, onClose: close });
+    document2.body.append(list2.element);
     draw2();
-    list.element.showModal();
-    list.element.querySelector("button:not([hidden])").focus();
+    list2.element.showModal();
+    list2.element.querySelector("button:not([hidden])").focus();
     await read();
   }
   return { open, close, forAgent };
@@ -52607,7 +53403,7 @@ function createChainShelf(ctx2, { trackId, run }) {
     instead.title = chain.effects && trackId !== MASTER_TRACK ? `${chain.name} takes the place of the effects on this track. An instrument stays.` : `${chain.name} takes the place of every plugin on this track`;
     for (const button of [after, instead, forget]) button.setAttribute("aria-label", `${button.textContent}: ${chain.name}`);
   }
-  async function list(choose = pick.value) {
+  async function list2(choose = pick.value) {
     listed = (await chains.list()).filter((chain) => trackId !== MASTER_TRACK || !chain.plays);
     pick.replaceChildren(...listed.map((chain) => make("option", { value: chain.name, textContent: `${chain.name}: ${chain.plugins.join(", ")}` })));
     const at2 = Math.max(0, listed.findIndex((chain) => chain.name === choose));
@@ -52629,7 +53425,7 @@ function createChainShelf(ctx2, { trackId, run }) {
       const result = await chains.keep(dispatcher, trackId, { name: name2.value, effectsOnly: only.checked });
       if (!result.ok) return `Not kept: ${result.message}.`;
       name2.value = "";
-      await list(result.name);
+      await list2(result.name);
       return `Kept ${result.name}: ${result.plugins.join(", ")}.`;
     }, name2);
   });
@@ -52651,15 +53447,15 @@ function createChainShelf(ctx2, { trackId, run }) {
     const chain = chosen();
     run(`Deleting ${chain.name}\u2026`, async () => {
       await chains.remove(chain.name);
-      await list();
+      await list2();
       return `Deleted the kept chain ${chain.name}. Tracks it is on are not touched.`;
     }, () => using.hidden ? saving.hidden ? null : name2 : pick);
   });
   pick.addEventListener("change", buttons);
   const stop = chains.subscribe(() => {
-    list().catch((error2) => ctx2.log(error2.message, "error"));
+    list2().catch((error2) => ctx2.log(error2.message, "error"));
   });
-  list().catch((error2) => {
+  list2().catch((error2) => {
     note.textContent = `The kept chains could not be read: ${error2.message}`;
   });
   return { element, draw: draw2, close: stop };
@@ -52714,7 +53510,7 @@ function openFxEditor(ctx2, trackId) {
   function report(result, message) {
     status.textContent = result.ok ? message : result.message;
   }
-  const list = createFxList(document2, {
+  const list2 = createFxList(document2, {
     id: "editor",
     embedded: true,
     menu,
@@ -52757,7 +53553,7 @@ function openFxEditor(ctx2, trackId) {
       }
     }
   });
-  chain.append(make("h3", "", "Signal order"), empty, list.element, shelf.element);
+  chain.append(make("h3", "", "Signal order"), empty, list2.element, shelf.element);
   picker.append(input, kind, results);
   const cancel = make("button", "fx-cancel", "Cancel replacement");
   cancel.onclick = () => choose(null);
@@ -52780,8 +53576,8 @@ function openFxEditor(ctx2, trackId) {
     }
     const signature = JSON.stringify(plugins);
     if (signature !== previous) {
-      const restore = preserveFocus(list.element);
-      list.update({ label, plugins });
+      const restore = preserveFocus(list2.element);
+      list2.update({ label, plugins });
       empty.hidden = plugins.length > 0;
       shelf.draw(plugins);
       previous = signature;
@@ -54015,18 +54811,18 @@ function createHistoryList(document2, { jump }) {
   const summary = document2.createElement("p");
   summary.className = "note";
   summary.setAttribute("role", "status");
-  const list = document2.createElement("ol");
-  list.setAttribute("aria-label", "Undo history, oldest first");
-  element.append(summary, list);
+  const list2 = document2.createElement("ol");
+  list2.setAttribute("aria-label", "Undo history, oldest first");
+  element.append(summary, list2);
   return {
     element,
     /** Draw the list for `{ done, undone }`. A step the person was on is kept in focus across the redraw it causes. */
     draw({ done, undone }) {
-      const focused = list.contains(document2.activeElement) ? [...list.children].indexOf(document2.activeElement.parentNode) : -1;
+      const focused = list2.contains(document2.activeElement) ? [...list2.children].indexOf(document2.activeElement.parentNode) : -1;
       const states = ["The start", ...done, ...undone];
       const now = done.length;
       summary.textContent = states.length === 1 ? "Nothing has been done yet." : `${done.length} edit${done.length === 1 ? "" : "s"} done, ${undone.length} undone.`;
-      list.replaceChildren(...states.map((label, i2) => {
+      list2.replaceChildren(...states.map((label, i2) => {
         const item = document2.createElement("li");
         const button = document2.createElement("button");
         button.type = "button";
@@ -54042,7 +54838,7 @@ function createHistoryList(document2, { jump }) {
         item.append(button);
         return item;
       }));
-      if (focused >= 0) list.children[focused]?.firstChild?.focus?.();
+      if (focused >= 0) list2.children[focused]?.firstChild?.focus?.();
     }
   };
 }
@@ -54050,7 +54846,7 @@ function createHistoryList(document2, { jump }) {
 // web/app/History.js
 function createHistory(ctx2) {
   const { document: document2, $: $3, log: log2 } = ctx2;
-  const list = createHistoryList(document2, { jump: (steps) => jump(steps) });
+  const list2 = createHistoryList(document2, { jump: (steps) => jump(steps) });
   async function jump(steps) {
     for (let i2 = 0; i2 < Math.abs(steps); i2++) {
       const result = await (steps < 0 ? ctx2.dispatcher.undo() : ctx2.dispatcher.redo());
@@ -54063,7 +54859,7 @@ function createHistory(ctx2) {
   function updateHistoryButtons() {
     $3("undo").disabled = !(ctx2.dispatcher?.canUndo() ?? false);
     $3("redo").disabled = !(ctx2.dispatcher?.canRedo() ?? false);
-    if (ctx2.dispatcher) list.draw(ctx2.dispatcher.history());
+    if (ctx2.dispatcher) list2.draw(ctx2.dispatcher.history());
   }
   async function undo() {
     const { dispatcher } = ctx2;
@@ -54078,8 +54874,8 @@ function createHistory(ctx2) {
     if (!result.ok) log2(result.message, "error");
   }
   function mount() {
-    $3("history-body").append(list.element);
-    list.draw({ done: [], undone: [] });
+    $3("history-body").append(list2.element);
+    list2.draw({ done: [], undone: [] });
     $3("undo").addEventListener("click", () => undo());
     $3("redo").addEventListener("click", () => redo());
     document2.addEventListener("keydown", (event) => {
@@ -55970,7 +56766,7 @@ function createMarkdown(document2) {
         return token.raw;
     }
   });
-  function list(token) {
+  function list2(token) {
     const items = token.items.map((item) => make("li", ...item.tokens.flatMap((t) => t.type === "text" ? inline(t.tokens ?? [t]) : t.type === "checkbox" ? [checkbox(t.checked)] : t.type === "space" ? [] : [block(t)])));
     const element = make(token.ordered ? "ol" : "ul", ...items);
     if (token.ordered && token.start !== 1) element.setAttribute("start", String(token.start));
@@ -56005,7 +56801,7 @@ function createMarkdown(document2) {
       case "hr":
         return make("hr");
       case "list":
-        return list(token);
+        return list2(token);
       case "table":
         return table(token);
       default:
@@ -56611,7 +57407,7 @@ function createBridgeLink(ctx2) {
 }
 
 // web/app/Layout.js
-function createLayout(ctx2) {
+function createLayout2(ctx2) {
   const { document: document2, window: window2, $: $3 } = ctx2;
   function show(open, { focus = false } = {}) {
     $3("browser").hidden = !open;
@@ -56788,7 +57584,7 @@ function createKeysOverlay(document2, { rows = KEY_ROWS, scopes = KEY_SCOPES } =
     const section = document2.createElement("section");
     const h3 = document2.createElement("h3");
     h3.textContent = title;
-    const list = document2.createElement("dl");
+    const list2 = document2.createElement("dl");
     for (const row of mine) {
       const term5 = document2.createElement("dt");
       const kbd = document2.createElement("kbd");
@@ -56796,9 +57592,9 @@ function createKeysOverlay(document2, { rows = KEY_ROWS, scopes = KEY_SCOPES } =
       term5.append(kbd);
       const detail = document2.createElement("dd");
       detail.textContent = row.does;
-      list.append(term5, detail);
+      list2.append(term5, detail);
     }
-    section.append(h3, list);
+    section.append(h3, list2);
     element.append(section);
   }
   element.append(close);
@@ -57257,8 +58053,8 @@ var SAID2 = {
 var STORE_KEY = "jigdaw.midi.off";
 function loadOff(window2) {
   try {
-    const list = JSON.parse(window2.localStorage.getItem(STORE_KEY) ?? "[]");
-    return Array.isArray(list) ? list.filter((id) => typeof id === "string") : [];
+    const list2 = JSON.parse(window2.localStorage.getItem(STORE_KEY) ?? "[]");
+    return Array.isArray(list2) ? list2.filter((id) => typeof id === "string") : [];
   } catch {
     return [];
   }
@@ -57279,9 +58075,9 @@ function createMidiIn(ctx2) {
   const legend = document2.createElement("legend");
   legend.textContent = "Play from";
   devices.append(legend);
-  function drawDevices(list) {
-    devices.hidden = list.length < 2;
-    const boxes = list.map((device) => {
+  function drawDevices(list2) {
+    devices.hidden = list2.length < 2;
+    const boxes = list2.map((device) => {
       const label = document2.createElement("label");
       const box = document2.createElement("input");
       box.type = "checkbox";
@@ -57296,11 +58092,11 @@ function createMidiIn(ctx2) {
     });
     devices.replaceChildren(legend, ...boxes);
   }
-  const say2 = ({ status, inputs, devices: list = [] }) => {
+  const say2 = ({ status, inputs, devices: list2 = [] }) => {
     $3("midi-in").setAttribute("aria-pressed", String(status === MIDI_STATUS.on));
-    const off = list.filter((d2) => !d2.enabled).length;
-    $3("midi-state").textContent = status === MIDI_STATUS.on ? inputs.length === 0 ? "MIDI in: no controller found." : `MIDI in: ${list.filter((d2) => d2.enabled).map((d2) => d2.name).join(", ") || "every controller is turned off"}${off > 0 ? `, ${off} turned off` : ""}.` : SAID2[status];
-    drawDevices(status === MIDI_STATUS.on ? list : []);
+    const off = list2.filter((d2) => !d2.enabled).length;
+    $3("midi-state").textContent = status === MIDI_STATUS.on ? inputs.length === 0 ? "MIDI in: no controller found." : `MIDI in: ${list2.filter((d2) => d2.enabled).map((d2) => d2.name).join(", ") || "every controller is turned off"}${off > 0 ? `, ${off} turned off` : ""}.` : SAID2[status];
+    drawDevices(status === MIDI_STATUS.on ? list2 : []);
   };
   function targets() {
     const project = ctx2.dispatcher?.project;
@@ -57401,9 +58197,9 @@ function createMicIn(ctx2, { getUserMedia, mediaDevices, available }) {
   }
   const chosen = () => [...select.options].find((o2) => o2.selected)?.value ?? null;
   async function drawDevices(current) {
-    const list = await listInputs(mediaDevices);
-    devices.hidden = list.length < 2;
-    select.replaceChildren(...list.map((d2) => {
+    const list2 = await listInputs(mediaDevices);
+    devices.hidden = list2.length < 2;
+    select.replaceChildren(...list2.map((d2) => {
       const option = document2.createElement("option");
       option.value = d2.id;
       option.textContent = d2.name;
@@ -57564,14 +58360,14 @@ function createLoudnessReadout(document2, { onReset }) {
   element.className = "loudness";
   element.setAttribute("role", "group");
   element.setAttribute("aria-label", "Loudness of the master");
-  const list = document2.createElement("dl");
+  const list2 = document2.createElement("dl");
   const values2 = new Map(ROWS2.map(({ key, term: term5, title }) => {
     const name2 = document2.createElement("dt");
     name2.textContent = term5;
     const value2 = document2.createElement("dd");
     value2.textContent = "none yet";
     for (const part of [name2, value2]) part.title = title;
-    list.append(name2, value2);
+    list2.append(name2, value2);
     return [key, value2];
   }));
   const reset = document2.createElement("button");
@@ -57582,7 +58378,7 @@ function createLoudnessReadout(document2, { onReset }) {
   reset.setAttribute("aria-label", "Reset the loudness of the master");
   reset.hidden = true;
   reset.addEventListener("click", () => onReset());
-  element.append(list, reset);
+  element.append(list2, reset);
   return {
     element,
     /** `figures` holds a number or null under each row's key. */
@@ -58317,9 +59113,9 @@ function nearest(word, candidates, count3 = 3) {
       let previous = row[0];
       row[0] = i2;
       for (let j = 1; j <= b2.length; j++) {
-        const above = row[j];
+        const above2 = row[j];
         row[j] = Math.min(row[j] + 1, row[j - 1] + 1, previous + (a2[i2 - 1] === b2[j - 1] ? 0 : 1));
-        previous = above;
+        previous = above2;
       }
     }
     return row[b2.length];
@@ -58591,6 +59387,7 @@ var NOT_SCRIPTABLE = Object.freeze({
   audio_list: "a query; a script cannot branch on a result",
   version_compare: "a query; a script cannot branch on a result",
   audio_measure: "a query; a script cannot branch on a result",
+  song_check: "a query; a script cannot branch on a result",
   audio_compare: "a query; a script cannot branch on a result",
   audio_preview: "plays a comparison, which a script does not make",
   track_render: "takes as long as the track is to render, and replaces what a script is playing",
@@ -59047,14 +59844,14 @@ function createScriptPanel(document2, { mount, onRun, onCheck, onStop, storage =
       else stop.setAttribute("hidden", "");
     },
     /** Problems with their lines, or nothing to take the section away. */
-    problems(list) {
+    problems(list2) {
       clear2(problemsList);
-      if (!list?.length) {
+      if (!list2?.length) {
         problems.setAttribute("hidden", "");
         return;
       }
-      problemsHeading.textContent = `Problems (${list.length})`;
-      for (const p of list) {
+      problemsHeading.textContent = `Problems (${list2.length})`;
+      for (const p of list2) {
         const where2 = p.line ? `Line ${p.line}${p.column ? `, column ${p.column}` : ""}: ` : "";
         const item = el("li", {}, el("span", { class: "script-error-word" }, "Error"), ` ${where2}${p.message} `);
         if (p.line) {
@@ -59236,7 +60033,7 @@ function createScript(ctx2) {
 }
 
 // src/ui/Show.js
-var STEPS4 = Object.freeze(["simple", "standard", "advanced"]);
+var STEPS5 = Object.freeze(["simple", "standard", "advanced"]);
 var STEP_LABELS = Object.freeze({ simple: "Simple", standard: "Standard", advanced: "Advanced" });
 var NARROW_QUERY = "(max-width: 760px)";
 var FROM = Object.freeze({
@@ -59303,14 +60100,14 @@ var FROM = Object.freeze({
   "#bridge": "advanced"
 });
 function drawnAt(step, from) {
-  const at2 = STEPS4.indexOf(step);
-  const first4 = STEPS4.indexOf(from);
+  const at2 = STEPS5.indexOf(step);
+  const first4 = STEPS5.indexOf(from);
   if (at2 === -1) throw new Error(`no such step: ${step}`);
   if (first4 === -1) throw new Error(`no such step: ${from}`);
   return at2 >= first4;
 }
 function asStep(value2) {
-  return STEPS4.includes(value2) ? value2 : null;
+  return STEPS5.includes(value2) ? value2 : null;
 }
 function defaultStep({ narrow, opening = false }) {
   return narrow || opening ? "simple" : "standard";
@@ -59359,7 +60156,7 @@ function createShow(ctx2) {
     $3("show-note").hidden = false;
   }
   function set(next, { remember: choose = false } = {}) {
-    if (!STEPS4.includes(next)) throw new Error(`no such step: ${next}`);
+    if (!STEPS5.includes(next)) throw new Error(`no such step: ${next}`);
     step = next;
     document2.documentElement.dataset.step = next;
     $3("show-step").value = next;
@@ -59369,8 +60166,8 @@ function createShow(ctx2) {
     tabs.element.hidden = drawn.length < 2;
     if (!drawn.includes(tabs.selected())) tabs.select(drawn[0]);
   }
-  function mount(list, tabsApi) {
-    tabList = list;
+  function mount(list2, tabsApi) {
+    tabList = list2;
     tabs = tabsApi;
     for (const [selector, from] of Object.entries(FROM)) {
       for (const element of document2.querySelectorAll(selector)) element.dataset.from = from;
@@ -59594,23 +60391,23 @@ function createPalette(document2, { actions: actions2, onRun, onClose = () => {
   field.setAttribute("aria-autocomplete", "list");
   const close = make("button", "", "Close");
   close.type = "button";
-  const list = make("ul");
-  list.id = "palette-list";
-  list.setAttribute("role", "listbox");
-  list.setAttribute("aria-label", "Actions");
+  const list2 = make("ul");
+  list2.id = "palette-list";
+  list2.setAttribute("role", "listbox");
+  list2.setAttribute("aria-label", "Actions");
   const status = make("p", "note");
   status.setAttribute("role", "status");
   const head = make("div", "palette-head");
   head.append(field, close);
-  element.append(label, head, list, status);
+  element.append(label, head, list2, status);
   let all = [...actions2];
   let shown = [];
   let at2 = 0;
   let gone = false;
   function mark(next, { scroll = true } = {}) {
-    list.children[at2]?.setAttribute("aria-selected", "false");
+    list2.children[at2]?.setAttribute("aria-selected", "false");
     at2 = next;
-    const row = list.children[at2];
+    const row = list2.children[at2];
     if (!row) {
       field.removeAttribute("aria-activedescendant");
       return;
@@ -59622,7 +60419,7 @@ function createPalette(document2, { actions: actions2, onRun, onClose = () => {
   function draw2() {
     const found = matching(all, field.value);
     shown = found.slice(0, MOST);
-    list.replaceChildren(...shown.map((action2, i2) => {
+    list2.replaceChildren(...shown.map((action2, i2) => {
       const row = make("li");
       row.id = `palette-${i2}`;
       row.setAttribute("role", "option");
@@ -59639,7 +60436,7 @@ function createPalette(document2, { actions: actions2, onRun, onClose = () => {
       row.addEventListener("click", () => run(action2));
       return row;
     }));
-    list.hidden = shown.length === 0;
+    list2.hidden = shown.length === 0;
     status.textContent = found.length === 0 ? `No action has the words "${field.value.trim()}".` : found.length > MOST ? `${MOST} of ${found.length} actions. Type more to narrow them.` : `${found.length} ${found.length === 1 ? "action" : "actions"}`;
     at2 = 0;
     mark(0);
@@ -59724,7 +60521,7 @@ var PANELS = [
   { selector: "#versions button", detail: "versions" },
   { selector: ".launcher-scene, .launcher-stop, #launcher-stop-all", tab: "launcher", detail: "launcher" }
 ];
-var NAMES5 = { position: "Go to a position" };
+var NAMES6 = { position: "Go to a position" };
 var squeeze = (text) => String(text ?? "").replace(/\s+/g, " ").trim();
 function labelOf(document2, field) {
   const label = field.id ? document2.querySelector(`label[for="${field.id}"]`) : null;
@@ -59753,7 +60550,7 @@ function createPaletteOpener(ctx2, { actions: actions2 }) {
   }
   function buttons(selector, { tab = null, detail = "", keys = {} } = {}) {
     return [...document2.querySelectorAll(selector)].filter((button) => button.id !== "palette-open" && !unusable(button)).map((button) => {
-      const label = NAMES5[button.id] ?? squeeze(button.getAttribute("aria-label") ?? button.textContent);
+      const label = NAMES6[button.id] ?? squeeze(button.getAttribute("aria-label") ?? button.textContent);
       const key = tab ? keys[button.id] : CONTROL_KEYS[button.id || button.dataset.icon];
       const from = leftOutUntil(button) ?? (tab ? leftOutUntil($3(`tab-${tab}`)) : null);
       const where2 = [detail, from && `drawn in ${STEP_LABELS[from]}`].filter(Boolean).join(", ");
@@ -59931,10 +60728,10 @@ function createVersions(ctx2) {
   function draw2() {
     const versions = ctx2.dispatcher?.versions.list() ?? [];
     $3("versions-count").textContent = versions.length ? String(versions.length) : "";
-    const list = $3("versions-list");
-    const restore = preserveFocus(list);
-    list.hidden = versions.length === 0;
-    list.replaceChildren(...versions.map((version) => {
+    const list2 = $3("versions-list");
+    const restore = preserveFocus(list2);
+    list2.hidden = versions.length === 0;
+    list2.replaceChildren(...versions.map((version) => {
       const item = document2.createElement("li");
       if (version.here) item.setAttribute("aria-current", "true");
       const text = document2.createElement("span");
@@ -60184,14 +60981,14 @@ function createPresetBars(ctx2) {
       name2.setAttribute("aria-label", `Name for this preset of ${label}`);
       save.setAttribute("aria-label", `Save preset of ${label}`);
       compare.setAttribute("aria-label", `Compare two settings of ${label}`);
-      const list = mine();
-      const names = [NONE3, ...list.map((preset) => preset.name)];
+      const list2 = mine();
+      const names = [NONE3, ...list2.map((preset) => preset.name)];
       if (names.join("\n") !== [...pick.options].map((o2) => o2.textContent).join("\n")) {
         pick.replaceChildren(...names.map((text, i2) => make("option", { textContent: text, value: String(i2) })));
       }
       const current = matching2();
-      pick.options[current ? list.indexOf(current) + 1 : 0].selected = true;
-      pick.hidden = list.length === 0;
+      pick.options[current ? list2.indexOf(current) + 1 : 0].selected = true;
+      pick.hidden = list2.length === 0;
       remove.hidden = current === null;
       if (current) remove.setAttribute("aria-label", `Delete the preset ${current.name}`);
       const side = ctx2.dispatcher.comparedSide(nodeId2);
@@ -60339,7 +61136,7 @@ ctx.templates = createTemplatesPanel(ctx);
 ctx.agent = createAgent(ctx);
 ctx.bridge = createBridgeLink(ctx);
 ctx.together = createTogether(ctx);
-ctx.layout = createLayout(ctx);
+ctx.layout = createLayout2(ctx);
 ctx.keys = createKeys(ctx);
 ctx.goTo = createGoTo(ctx);
 ctx.swap = createSwap(ctx);

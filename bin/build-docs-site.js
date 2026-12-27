@@ -68,6 +68,7 @@ const GROUP_OF = {
   'for-juce-developers': 'Guides',
   testbed: 'Guides',
   'jiggy-features': 'Guides',
+  'song-check': 'Guides',
   plan: 'Background',
   'first-thoughts': 'Background',
   'local-references': 'Background',

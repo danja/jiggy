@@ -16,6 +16,7 @@ import { readHostConfig } from '../../src/host/HostConfig.js'
 import { Metering } from '../../src/engine/Metering.js'
 import { createLevels } from './Levels.js'
 import { createAudioComparison } from './AudioComparison.js'
+import { createSongCheck } from './SongCheck.js'
 import { registerTools } from '../../src/mcp/adapter.js'
 import { createTools } from '../../src/mcp/tools.js'
 
@@ -135,6 +136,7 @@ export function createRuntime (ctx) {
       const registration = registerTools({
         dispatcher,
         comparison: createAudioComparison(ctx, dispatcher),
+        checkSong: createSongCheck(ctx, dispatcher),
         readLevels: createLevels(ctx, dispatcher),
         renderTrack: ({ trackId, mode, ...options }) => ctx.bounce.renderTrackAs(trackId, mode, options),
         listAudio: () => ctx.audioFiles.forAgent(),
