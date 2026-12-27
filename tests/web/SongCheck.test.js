@@ -48,6 +48,10 @@ describe('checking the open song', () => {
     expect(report.parts.map(p => [p.trackId, p.attacksFrom, p.derived, p.carries])).toEqual([['kick', 'notes', undefined, undefined], ['bus', 'sound', undefined, ['snare']], ['hall', undefined, true, undefined]])
     expect(report.parts[0].attacksPerBeat).toBe(1)
     expect(report.loudness.finished).toBe(true)
+    expect(report.parts[0].sections[0]).toMatchObject({ section: report.sections[0].name, attacksPerBeat: 1 })
+    const brief = await call({ sectionBars: 4, brief: true })
+    expect([brief.ok, brief.revision, brief.parts.map(p => p.trackId), asked.length]).toEqual([true, report.revision, ['kick', 'bus', 'hall'], 1])
+    expect(brief.parts[0]).not.toHaveProperty('sections')
   })
 
   it('goes by the sound where a plugin plays its own notes into the instrument, and tells tracks of one name apart', async () => {

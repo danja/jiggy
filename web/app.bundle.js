@@ -36772,6 +36772,26 @@ function createAudioComparison(ctx2, dispatcher) {
   return { compare: (options) => run(options, false), measure: (options) => run(options, true), audition };
 }
 
+// src/quality/Brief.js
+var MOST_CHANGES = 30;
+function briefReport({ bars, seconds, loudness, promises, comparison, hints, sections, parts }) {
+  const changes = comparison?.changes ?? [];
+  return {
+    ...promises && { promises },
+    ...comparison && { comparison: changes.length > MOST_CHANGES ? { ...comparison, changes: changes.slice(0, MOST_CHANGES), smallerChangesLeftOut: changes.length - MOST_CHANGES } : comparison },
+    hints,
+    bars,
+    seconds,
+    loudness,
+    sections: sections.map(({ name: name2, bars: bars2, loudnessLufs, attacksPerBeat, offBeatPercent, parts: parts2 }) => ({ name: name2, bars: bars2, loudnessLufs, attacksPerBeat, offBeatPercent, parts: parts2 })),
+    parts: parts.map(({ name: name2, derived, loudnessLufs, barsPlayed, attacksPerBeat, offBeatPercent, masking }) => ({
+      name: name2,
+      loudnessLufs,
+      ...derived ? { derived } : { barsPlayed, attacksPerBeat, offBeatPercent, coveredPercent: masking?.coveredPercent ?? null }
+    }))
+  };
+}
+
 // src/quality/Hearing.js
 var BARK_EDGES = Object.freeze([0, 100, 200, 300, 400, 510, 630, 770, 920, 1080, 1270, 1480, 1720, 2e3, 2320, 2700, 3150, 3700, 4400, 5300, 6400, 7700, 9500, 12e3, 15500]);
 var BARK_BANDS = BARK_EDGES.length - 1;
@@ -37284,16 +37304,36 @@ function checkSong({ bars, endSeconds, sections: given, parts, mix }) {
   const attacks = own.map((i2) => placed.get(i2).attacks);
   const hints = [];
   const hint3 = (check2, message, where2 = {}) => hints.push({ check: check2, ...where2, message });
-  const plays = (i2, { from, to }) => rows.get(i2).slice(from, to).some((n2) => n2 !== 0);
+  const barsPlayedIn = (i2, { from, to }) => {
+    const row = rows.get(i2).slice(from, to);
+    const { attacks: starts, from: known } = placed.get(i2);
+    const ringsOver = known === "notes" && from > 0 && to - from > 1 && row.findLastIndex((n2) => n2 !== 0) === 0 && starts.slice(from, to).every((bar) => bar.size === 0);
+    return ringsOver ? 0 : row.filter((n2) => n2 !== 0).length;
+  };
+  const plays = (i2, section) => barsPlayedIn(i2, section) > 0;
   const covered = (i2, from, to) => {
     const found = masking.share(i2, from, to);
     return found && { coveredPercent: percent(found.covered), by: found.by.filter((b2) => b2.share >= 0.05).map((b2) => ({ part: names[b2.part], percent: percent(b2.share) })), bandsPercent: Object.fromEntries(Object.entries(found.bands).map(([band, share]) => [band, percent(share)])) };
+  };
+  const within = (i2, { name: name2, from, to }) => {
+    const barsPlayed = barsPlayedIn(i2, { from, to });
+    if (barsPlayed === 0) return { section: name2, barsPlayed, attacksPerBeat: 0 };
+    const busy = density([placed.get(i2).attacks], layout, from, to);
+    return {
+      section: name2,
+      barsPlayed,
+      loudnessLufs: round2(integratedLoudness(slice(parts[i2].sound, layout, from, to))),
+      attacksPerBeat: round2(busy.attacksPerBeat, 2),
+      offBeatPercent: busy.offBeat === null ? null : percent(busy.offBeat),
+      coveredPercent: covered(i2, from, to)?.coveredPercent ?? null
+    };
   };
   const loudness = {
     integratedLufs: round2(integratedLoudness(mix.sound.energies)),
     rangeLu: round2(loudnessRange(mix.sound.energies)),
     truePeakDbTP: mix.finished && mix.sound.truePeak > 0 ? round2(20 * Math.log10(mix.sound.truePeak)) : null,
-    finished: mix.finished
+    finished: mix.finished,
+    sectionLevels: mix.sectionLevels === true
   };
   if (loudness.truePeakDbTP !== null && loudness.truePeakDbTP > LIMITS.truePeakDbTP) hint3("loudness", `The true peak is ${loudness.truePeakDbTP} dBTP, over ${LIMITS.truePeakDbTP}, so a lossy file or a converter may clip.`);
   for (const [i2, { sound: { nonFinite } }] of parts.entries()) if (nonFinite) hint3("loudness", `${names[i2]} has ${nonFinite} samples that are not numbers. They were measured as silence.`, { part: names[i2] });
@@ -37347,7 +37387,7 @@ function checkSong({ bars, endSeconds, sections: given, parts, mix }) {
     const heard = row.filter((n2) => n2 !== 0).length;
     if (heard === 0) {
       hint3("loudness", `${part.name} is silent all through.`, { part: part.name });
-      return { ...level, barsPlayed: 0 };
+      return { ...level, barsPlayed: 0, attacksPerBeat: 0, sections: sections.map((section) => within(i2, section)) };
     }
     const playedBars = row.flatMap((n2, bar) => n2 === 0 ? [] : [bar]);
     const busy = playedBars.map((bar) => density([placed.get(i2).attacks], layout, bar, bar + 1).attacksPerBeat);
@@ -37367,7 +37407,8 @@ function checkSong({ bars, endSeconds, sections: given, parts, mix }) {
       attacksPerBeat: round2(mean(busy), 2),
       offBeatPercent: all2.offBeat === null ? null : percent(all2.offBeat),
       attacksFrom: placed.get(i2).from,
-      masking: covered(i2, 0, layout.count)
+      masking: covered(i2, 0, layout.count),
+      sections: sections.map((section) => within(i2, section))
     };
   });
   const all = [...rows.values()];
@@ -37419,7 +37460,7 @@ function songLayout(project, secondsAtBeat, sectionBars) {
 function createSongCheck(ctx2, dispatcher) {
   const patienceMs = ctx2.hostConfig.bridgeCallTimeoutMs * 0.8;
   let job = null;
-  return async function ask({ sectionBars, expectedRevision } = {}) {
+  return async function ask({ sectionBars, brief = false, expectedRevision } = {}) {
     const { project } = dispatcher;
     const { revision } = project;
     if (expectedRevision !== void 0 && expectedRevision !== revision) throw new Error("Stale project revision");
@@ -37440,7 +37481,10 @@ function createSongCheck(ctx2, dispatcher) {
       timer = setTimeout(resolve, patienceMs, null);
     });
     const report = await Promise.race([asked.result, late]).finally(() => clearTimeout(timer));
-    return report ?? { pending: true, percent: asked.percent(), revision, message: "The song is still being rendered. Call song_check again with the same arguments for the result." };
+    if (!report) return { pending: true, percent: asked.percent(), revision, message: "The song is still being rendered. Call song_check again with the same arguments for the result." };
+    if (!brief) return report;
+    const short2 = briefReport(report);
+    return { revision: report.revision, ...short2, parts: short2.parts.map((part, i2) => ({ trackId: report.parts[i2].trackId, ...part })) };
   };
   async function check2(job2) {
     const { project, revision, sectionBars } = job2;
@@ -39334,6 +39378,7 @@ function audioTools({ dispatcher, comparison, checkSong: checkSong2, readLevels,
         type: "object",
         properties: {
           sectionBars: { type: "integer", minimum: 1, description: "Take every so many bars as a section, and not the regions" },
+          brief: { type: "boolean", description: "A shorter reply: the hints, and one line of figures for each section and part. Without it each part is also given section by section" },
           expectedRevision: { type: "integer" }
         }
       },

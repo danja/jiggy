@@ -111,7 +111,8 @@ const list = names => (names.length < 2 ? names.join('') : `${names.slice(0, -1)
  * - `bars`, `endSeconds`: as createLayout takes them. `sections`: `[{ name, fromBar, bars }]`, in order, or none.
  * - `parts`: `[{ name, sound, notes, derived }]`. `sound` is what a PartListener made of the part as the mix has it, faded and filtered. `notes` is `[{ startBeat, pitch }]` from
  *   the start of the song, or null where they are not known. `derived` is a return, such as a reverb: it covers others and is not checked itself.
- * - `mix`: `{ sound, finished }`. `finished` is false for parts only added up, whose peak and level say nothing about a file.
+ * - `mix`: `{ sound, finished, sectionLevels }`. `finished` is false for parts only added up, whose peak and level say nothing about a file, and `sectionLevels` true where
+ *   they were added up with a level for each section.
  */
 export function checkSong ({ bars, endSeconds, sections: given, parts, mix }) {
   if (!parts?.length) throw new Error('a song has at least one part')
@@ -129,16 +130,34 @@ export function checkSong ({ bars, endSeconds, sections: given, parts, mix }) {
   const hints = []
   const hint = (check, message, where = {}) => hints.push({ check, ...where, message })
 
-  const plays = (i, { from, to }) => rows.get(i).slice(from, to).some(n => n !== 0)
+  // A last note that rings over the line into the first bar of a section, where the part starts nothing, belongs to the section before.
+  const barsPlayedIn = (i, { from, to }) => {
+    const row = rows.get(i).slice(from, to)
+    const { attacks: starts, from: known } = placed.get(i)
+    const ringsOver = known === 'notes' && from > 0 && to - from > 1 && row.findLastIndex(n => n !== 0) === 0 && starts.slice(from, to).every(bar => bar.size === 0)
+    return ringsOver ? 0 : row.filter(n => n !== 0).length
+  }
+  const plays = (i, section) => barsPlayedIn(i, section) > 0
   const covered = (i, from, to) => {
     const found = masking.share(i, from, to)
     return found && { coveredPercent: percent(found.covered), by: found.by.filter(b => b.share >= 0.05).map(b => ({ part: names[b.part], percent: percent(b.share) })), bandsPercent: Object.fromEntries(Object.entries(found.bands).map(([band, share]) => [band, percent(share)])) }
   }
 
+  // One part in one section, over all its bars, so that a part which plays in half of them is half as busy.
+  const within = (i, { name, from, to }) => {
+    const barsPlayed = barsPlayedIn(i, { from, to })
+    if (barsPlayed === 0) return { section: name, barsPlayed, attacksPerBeat: 0 }
+    const busy = density([placed.get(i).attacks], layout, from, to)
+    return {
+      section: name, barsPlayed, loudnessLufs: round(integratedLoudness(slice(parts[i].sound, layout, from, to))), attacksPerBeat: round(busy.attacksPerBeat, 2),
+      offBeatPercent: busy.offBeat === null ? null : percent(busy.offBeat), coveredPercent: covered(i, from, to)?.coveredPercent ?? null
+    }
+  }
+
   // Loudness.
   const loudness = {
     integratedLufs: round(integratedLoudness(mix.sound.energies)), rangeLu: round(loudnessRange(mix.sound.energies)),
-    truePeakDbTP: mix.finished && mix.sound.truePeak > 0 ? round(20 * Math.log10(mix.sound.truePeak)) : null, finished: mix.finished
+    truePeakDbTP: mix.finished && mix.sound.truePeak > 0 ? round(20 * Math.log10(mix.sound.truePeak)) : null, finished: mix.finished, sectionLevels: mix.sectionLevels === true
   }
   if (loudness.truePeakDbTP !== null && loudness.truePeakDbTP > LIMITS.truePeakDbTP) hint('loudness', `The true peak is ${loudness.truePeakDbTP} dBTP, over ${LIMITS.truePeakDbTP}, so a lossy file or a converter may clip.`)
   for (const [i, { sound: { nonFinite } }] of parts.entries()) if (nonFinite) hint('loudness', `${names[i]} has ${nonFinite} samples that are not numbers. They were measured as silence.`, { part: names[i] })
@@ -187,7 +206,7 @@ export function checkSong ({ bars, endSeconds, sections: given, parts, mix }) {
     if (part.derived) return { ...level, derived: true }
     const row = rows.get(i)
     const heard = row.filter(n => n !== 0).length
-    if (heard === 0) { hint('loudness', `${part.name} is silent all through.`, { part: part.name }); return { ...level, barsPlayed: 0 } }
+    if (heard === 0) { hint('loudness', `${part.name} is silent all through.`, { part: part.name }); return { ...level, barsPlayed: 0, attacksPerBeat: 0, sections: sections.map(section => within(i, section)) } }
     const playedBars = row.flatMap((n, bar) => (n === 0 ? [] : [bar]))
     const busy = playedBars.map(bar => density([placed.get(i).attacks], layout, bar, bar + 1).attacksPerBeat)
     const all = density([placed.get(i).attacks], layout, 0, layout.count)
@@ -202,7 +221,7 @@ export function checkSong ({ bars, endSeconds, sections: given, parts, mix }) {
     return {
       ...level, barsPlayed: heard, differentBars: new Set(row.filter(n => n !== 0)).size, longestLoop: longestLoop([row]),
       attacksPerBeat: round(mean(busy), 2), offBeatPercent: all.offBeat === null ? null : percent(all.offBeat), attacksFrom: placed.get(i).from,
-      masking: covered(i, 0, layout.count)
+      masking: covered(i, 0, layout.count), sections: sections.map(section => within(i, section))
     }
   })
 

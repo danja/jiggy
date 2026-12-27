@@ -2,6 +2,7 @@
 //
 // The musical checks of the open song (src/quality/SongCheck.js), for an agent and for whoever else asks: every part and the mix from one offline render, measured as it is
 // made and not kept, with the notes from the project and the sections from its regions.
+import { briefReport } from '../../src/quality/Brief.js'
 import { PartListener } from '../../src/quality/PartListener.js'
 import { checkSong } from '../../src/quality/SongCheck.js'
 import { Transport } from '../../src/engine/Transport.js'
@@ -46,14 +47,14 @@ export function songLayout (project, secondsAtBeat, sectionBars) {
 }
 
 /**
- * Returns `check({ sectionBars, expectedRevision })`. A song takes longer to render than a caller through the bridge may wait, so one that is not ready in time resolves with
+ * Returns `check({ sectionBars, brief, expectedRevision })`. A song takes longer to render than a caller through the bridge may wait, so one that is not ready in time resolves with
  * `{ pending: true, percent }`, and asking again for the same waits for the same check.
  */
 export function createSongCheck (ctx, dispatcher) {
   const patienceMs = ctx.hostConfig.bridgeCallTimeoutMs * 0.8
   let job = null
 
-  return async function ask ({ sectionBars, expectedRevision } = {}) {
+  return async function ask ({ sectionBars, brief = false, expectedRevision } = {}) {
     const { project } = dispatcher
     const { revision } = project
     if (expectedRevision !== undefined && expectedRevision !== revision) throw new Error('Stale project revision')
@@ -69,7 +70,10 @@ export function createSongCheck (ctx, dispatcher) {
     let timer
     const late = new Promise(resolve => { timer = setTimeout(resolve, patienceMs, null) })
     const report = await Promise.race([asked.result, late]).finally(() => clearTimeout(timer))
-    return report ?? { pending: true, percent: asked.percent(), revision, message: 'The song is still being rendered. Call song_check again with the same arguments for the result.' }
+    if (!report) return { pending: true, percent: asked.percent(), revision, message: 'The song is still being rendered. Call song_check again with the same arguments for the result.' }
+    if (!brief) return report
+    const short = briefReport(report)
+    return { revision: report.revision, ...short, parts: short.parts.map((part, i) => ({ trackId: report.parts[i].trackId, ...part })) }
   }
 
   async function check (job) {

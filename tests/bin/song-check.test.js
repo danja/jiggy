@@ -3,7 +3,7 @@
 // The song check as a command, which is how Valis and reaper-mcp call it: run on real files in a real process.
 import { afterAll, describe, expect, it } from 'vitest'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { encodeWav } from '../../src/host/Wav.js'
@@ -56,9 +56,24 @@ describe('bin/song-check.js', () => {
     expect(report.loudness.truePeakDbTP).toBeCloseTo(-8, 0)
   })
 
+  it('tests promises, keeps the report and compares a later one with it', () => {
+    const promises = [{ part: 'loud', section: 'A', measure: 'attacksPerBeat', atMost: 0.3 }]
+    const first = run(song({ promises, save: 'checks/v1.json' })).report
+    expect(first.promises).toEqual([{ promise: 'loud in A: attacksPerBeat at most 0.3', status: 'broken', measured: 0.5 }])
+    expect(JSON.parse(readFileSync(join(folder, 'checks/v1.json'), 'utf8'))).toEqual(first)
+    const [quiet, loud] = song().parts
+    const later = run(song({ promises, before: 'checks/v1.json', brief: true, parts: [quiet, { ...loud, notes: loud.notes.slice(4) }] })).report
+    expect(later.promises[0].status).toBe('kept')
+    expect(later.comparison.changes).toContainEqual({ where: 'loud in A', measure: 'attacksPerBeat', before: 0.5, now: 0 })
+    expect(later).not.toHaveProperty('repetition')
+    expect(run(song({ save: 'checks/v1.json' })).stderr).toContain('already a report at')
+    expect(run(song({ before: 'checks/v1.json', sections: song().sections.map(s => ({ ...s, gainDb: 0 })) })).stderr).toContain("the parts at the sections' levels")
+  })
+
   it('says what is wrong, on stderr, with a status of 1', () => {
     for (const [what, reason] of [
       [song({ parts: [] }), 'no parts'], [song({ tempo: 120 }), 'the song has tempo, which is not known'], [song({ sections: null }), 'sections is a list'],
+      [song({ promises: [{ measure: 'joy', atLeast: 1 }] }), 'joy, which is not measured'], [song({ before: 'none.json' }), 'the earlier report could not be read'],
       [song({ parts: [{ name: 'x', audio: 'x.wav', pan: 1 }] }), 'part x has pan'], [song({ parts: [{ name: 'x', audio: 'missing.wav' }] }), 'missing.wav'],
       [song({ parts: [{ name: 'x', audio: 'broken.wav' }] }), 'broken.wav'], [song({ parts: [...song().parts, { name: 'other', audio: 'other.wav' }] }), 'other is at 8000 Hz']
     ]) {

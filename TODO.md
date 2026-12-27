@@ -701,6 +701,14 @@ video share one renderer, and a video from the command line, an agent or the pag
       (a person's job). They have been looked at over stretches of real tunes, as stills and not as they move.
 - [ ] Medley changes on a hit in the sound. In the window it could change at a bar line of the piece, which a video made from a WAV cannot know.
 
+### 9. Songs made by an agent
+
+Lessons from a song that a small local model made with Valis (2026-12-27). The song check in [song-check.md](docs/song-check.md) is shared with Valis and reaper-mcp.
+
+- [ ] **Promises and comparisons in Jiggy's own `song_check` and in reaper-mcp.** The core and the command have both, and Valis uses them. The two tools give each part
+      section by section but take no promises and keep no earlier report.
+- [ ] **A video that follows the sections.** The looks draw from the sound alone. Give `render-video.js` the song's section list, so that a look can change where the song does.
+
 ## Ardour review (2026-12-21, from ~/github/ardour menus/source)
 
 Reviewed Ardour 8's top-level menus (`gtk2_ardour/ardour.menus.in`) and action names to find features that make sense for Jiggy.

@@ -258,6 +258,8 @@ masking one another there. That is a reason to listen, not a finding. A band is 
 `song_check` renders the whole song once, up to 600 seconds, and returns its loudness and range, what changes from each section to the next, attacks in a beat,
 how much of each part the others cover, and what repeats. `hints` says in words what passed a limit. [song-check.md](song-check.md) says what each figure means.
 
+Each part is also given section by section, which makes a long reply; `brief` leaves that out.
+
 The sections are the regions of the project; `sectionBars` cuts equal lengths where there are none. The parts are the tracks that play straight to the master and are
 not silenced, so a bus stands for the tracks it `carries`. It changes nothing, and takes `expectedRevision`.
 

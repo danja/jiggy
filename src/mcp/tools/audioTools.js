@@ -91,6 +91,7 @@ export function audioTools ({ dispatcher, comparison, checkSong, readLevels, lis
         type: 'object',
         properties: {
           sectionBars: { type: 'integer', minimum: 1, description: 'Take every so many bars as a section, and not the regions' },
+          brief: { type: 'boolean', description: 'A shorter reply: the hints, and one line of figures for each section and part. Without it each part is also given section by section' },
           expectedRevision: { type: 'integer' }
         }
       },

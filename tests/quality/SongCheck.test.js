@@ -60,6 +60,17 @@ describe('contrast between sections', () => {
     expect(c.change).toMatchObject({ attacksPerBeat: -1, goOut: ['hat'] })
   })
 
+  it('does not count a last note that rings into the next section, but does count one held through it', () => {
+    const ending = decay => check({
+      bars: 8, sections: sections(4, 4), parts: { steady, bass: { bars: bar => (bar < 3 ? beats(0) : bar === 3 ? beats(1.5) : []), sound: { hz: 80, decay } } }
+    })
+    const [rings, held] = [ending(0.5), ending(5)]
+    expect(rings.parts[1].barsPlayed).toBe(5)
+    expect([rings.sections[1].parts, rings.sections[1].change.goOut]).toEqual([['steady'], ['bass']])
+    expect(rings.parts[1].sections[1]).toEqual({ section: 'B', barsPlayed: 0, attacksPerBeat: 0 })
+    expect(held.sections[1].parts).toEqual(['steady', 'bass'])
+  })
+
   it('says so where there are no sections', () => {
     expect(hints(check({ bars: 4, parts: { steady } }), 'contrast')[0]).toMatch(/not two sections/)
   })

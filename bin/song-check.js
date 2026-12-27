@@ -2,11 +2,14 @@
 //
 // The musical checks of a song (src/quality/SongCheck.js) from files: a WAV of each part, their notes, and where the bars and sections are. For programs that make songs outside
 // the browser. Valis (`valis-song quality`) and reaper-mcp (`check_song`) both call it, so that a figure means the same in each. The file it reads is docs/song-check.md, "From files".
-import { readFile } from 'node:fs/promises'
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { Worker } from 'node:worker_threads'
 import { readMidiFile } from '../src/model/MidiRead.js'
+import { briefReport } from '../src/quality/Brief.js'
+import { compareReports } from '../src/quality/Compare.js'
 import { PartListener } from '../src/quality/PartListener.js'
+import { checkPromises, testPromises } from '../src/quality/Promises.js'
 import { checkSong } from '../src/quality/SongCheck.js'
 import { isMain } from './is-main.js'
 
@@ -41,14 +44,28 @@ async function notesOf (part, path) {
   return midi.tracks.flatMap(t => t.notes).map(n => ({ startBeat: n.tick / midi.division, pitch: n.pitch }))
 }
 
+/** Refuse to write over an earlier report: it is there to be compared with. */
+async function refuseExisting (file) {
+  const there = await access(file).then(() => true, () => false)
+  if (there) throw new Error(`there is already a report at ${file}. Save this one under another name`)
+}
+
+async function readReport (file) {
+  try { return JSON.parse(await readFile(file, 'utf8')) } catch (error) { throw new Error(`the earlier report could not be read: ${error.message}`) }
+}
+
 /** The checks for a song described in `song`, whose files are read against `folder`. */
 export async function checkSongFiles (song, folder) {
-  known(song, ['bars', 'endSeconds', 'sections', 'parts', 'mix'], 'the song')
+  known(song, ['bars', 'endSeconds', 'sections', 'parts', 'mix', 'promises', 'before', 'save', 'brief'], 'the song')
   if (!Array.isArray(song.parts) || song.parts.length === 0) throw new Error('the song has no parts')
   if (!Array.isArray(song.sections)) throw new Error('sections is a list, empty for a song without them')
   const path = file => resolve(folder, file)
   for (const part of song.parts) known(part, ['name', 'audio', 'midi', 'notes', 'gain', 'highpassHz', 'derived'], `part ${part.name}`)
   for (const section of song.sections) known(section, ['name', 'fromBar', 'bars', 'gainDb'], `section ${section.name}`)
+  // What could be refused later is refused before the listening, which is the slow part.
+  if (song.promises !== undefined) checkPromises(song.promises)
+  const before = song.before === undefined ? null : await readReport(path(song.before))
+  if (song.save !== undefined) await refuseExisting(path(song.save))
   const { endSeconds } = song
 
   const heard = await each(song.parts, async part => {
@@ -64,7 +81,16 @@ export async function checkSongFiles (song, folder) {
   const sections = song.sections.map(({ name, fromBar, bars }) => ({ name, fromBar, bars }))
   const parts = heard.map(({ kept, ...part }) => part)
   const sound = song.mix ? (await listen({ file: path(song.mix), endSeconds, gain: [1, 1], highpassHz: 0, truePeak: true })).sound : addUp(song, heard, sampleRate)
-  return checkSong({ bars: song.bars, endSeconds, sections, parts, mix: { sound, finished: Boolean(song.mix) } })
+  const finished = Boolean(song.mix)
+  const report = checkSong({ bars: song.bars, endSeconds, sections, parts, mix: { sound, finished, sectionLevels: !finished && song.sections.some(s => s.gainDb !== undefined) } })
+  if (song.promises !== undefined) report.promises = testPromises(song.promises, report)
+  const comparison = before && compareReports(before, report)
+  if (song.save !== undefined) {
+    await mkdir(dirname(path(song.save)), { recursive: true })
+    await writeFile(path(song.save), `${JSON.stringify(report)}\n`, { flag: 'wx' })
+  }
+  const whole = comparison ? { ...report, comparison } : report
+  return song.brief === true ? briefReport(whole) : whole
 }
 
 /** The parts added up at the level each section has. It is not the finished mix, which may be compressed and brought to a loudness. */
