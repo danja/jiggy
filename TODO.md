@@ -705,6 +705,10 @@ video share one renderer, and a video from the command line, an agent or the pag
 
 Lessons from a song that a small local model made with Valis (2026-12-27). The song check in [song-check.md](docs/song-check.md) is shared with Valis and reaper-mcp.
 
+- [ ] **Check the joins between sections.** The check says only where a join is too flat. Measure a few seconds either side of each boundary for a hole or a
+      surge in level, a sudden jump, two bass lines at once, rhythms that do not line up, and keys that clash. The list of measures is from the
+      Smart Fade of [AudioMuse-AI](https://github.com/NeptuneHub/AudioMuse-AI), which scores the join between two tracks. That project is AGPL-3.0 and
+      Jiggy is Apache-2.0, so take the idea and write the code here. A drop before a chorus is meant, so these are hints and never faults.
 - [ ] **Promises and comparisons in Jiggy's own `song_check` and in reaper-mcp.** The core and the command have both, and Valis uses them. The two tools give each part
       section by section but take no promises and keep no earlier report.
 - [ ] **A video that follows the sections.** The looks draw from the sound alone. Give `render-video.js` the song's section list, so that a look can change where the song does.
